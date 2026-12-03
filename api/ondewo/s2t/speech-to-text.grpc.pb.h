@@ -43,7 +43,7 @@
 namespace ondewo {
 namespace s2t {
 
-// Speech-to-text service
+// <p>Speech-to-text service</p>
 class Speech2Text final {
  public:
   static constexpr char const* service_full_name() {

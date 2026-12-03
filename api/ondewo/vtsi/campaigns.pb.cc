@@ -25,6 +25,7 @@ namespace vtsi {
 PROTOBUF_CONSTEXPR Campaign::Campaign(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_.campaign_callers_)*/{}
+  , /*decltype(_impl_.outcome_configurations_)*/{}
   , /*decltype(_impl_.name_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
   , /*decltype(_impl_.campaign_id_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
   , /*decltype(_impl_.vtsi_project_name_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
@@ -87,6 +88,91 @@ struct CallingWindowSlotDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CallingWindowSlotDefaultTypeInternal _CallingWindowSlot_default_instance_;
+PROTOBUF_CONSTEXPR CampaignOutcomeConfiguration::CampaignOutcomeConfiguration(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.display_name_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.aggregation_)*/0
+  , /*decltype(_impl_.rule_)*/{}
+  , /*decltype(_impl_._cached_size_)*/{}
+  , /*decltype(_impl_._oneof_case_)*/{}} {}
+struct CampaignOutcomeConfigurationDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR CampaignOutcomeConfigurationDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~CampaignOutcomeConfigurationDefaultTypeInternal() {}
+  union {
+    CampaignOutcomeConfiguration _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CampaignOutcomeConfigurationDefaultTypeInternal _CampaignOutcomeConfiguration_default_instance_;
+PROTOBUF_CONSTEXPR CampaignOutcomeIntents::CampaignOutcomeIntents(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.intents_)*/{}
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct CampaignOutcomeIntentsDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR CampaignOutcomeIntentsDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~CampaignOutcomeIntentsDefaultTypeInternal() {}
+  union {
+    CampaignOutcomeIntents _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CampaignOutcomeIntentsDefaultTypeInternal _CampaignOutcomeIntents_default_instance_;
+PROTOBUF_CONSTEXPR CampaignOutcomeIntent::CampaignOutcomeIntent(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.name_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.display_name_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct CampaignOutcomeIntentDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR CampaignOutcomeIntentDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~CampaignOutcomeIntentDefaultTypeInternal() {}
+  union {
+    CampaignOutcomeIntent _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CampaignOutcomeIntentDefaultTypeInternal _CampaignOutcomeIntent_default_instance_;
+PROTOBUF_CONSTEXPR CampaignOutcomeRegex::CampaignOutcomeRegex(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.pattern_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct CampaignOutcomeRegexDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR CampaignOutcomeRegexDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~CampaignOutcomeRegexDefaultTypeInternal() {}
+  union {
+    CampaignOutcomeRegex _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CampaignOutcomeRegexDefaultTypeInternal _CampaignOutcomeRegex_default_instance_;
+PROTOBUF_CONSTEXPR CampaignOutcomeParameterValue::CampaignOutcomeParameterValue(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.context_name_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.parameter_name_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.parameter_value_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct CampaignOutcomeParameterValueDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR CampaignOutcomeParameterValueDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~CampaignOutcomeParameterValueDefaultTypeInternal() {}
+  union {
+    CampaignOutcomeParameterValue _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CampaignOutcomeParameterValueDefaultTypeInternal _CampaignOutcomeParameterValue_default_instance_;
+PROTOBUF_CONSTEXPR CampaignOutcomeLlmAnalysis::CampaignOutcomeLlmAnalysis(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.ccai_service_name_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.llm_prompt_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct CampaignOutcomeLlmAnalysisDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR CampaignOutcomeLlmAnalysisDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~CampaignOutcomeLlmAnalysisDefaultTypeInternal() {}
+  union {
+    CampaignOutcomeLlmAnalysis _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CampaignOutcomeLlmAnalysisDefaultTypeInternal _CampaignOutcomeLlmAnalysis_default_instance_;
 PROTOBUF_CONSTEXPR CampaignStatistics::CampaignStatistics(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_.campaign_name_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
@@ -599,8 +685,8 @@ struct CloneCampaignRequestDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CloneCampaignRequestDefaultTypeInternal _CloneCampaignRequest_default_instance_;
 }  // namespace vtsi
 }  // namespace ondewo
-static ::_pb::Metadata file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[31];
-static const ::_pb::EnumDescriptor* file_level_enum_descriptors_ondewo_2fvtsi_2fcampaigns_2eproto[8];
+static ::_pb::Metadata file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[37];
+static const ::_pb::EnumDescriptor* file_level_enum_descriptors_ondewo_2fvtsi_2fcampaigns_2eproto[9];
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_ondewo_2fvtsi_2fcampaigns_2eproto = nullptr;
 
 const uint32_t TableStruct_ondewo_2fvtsi_2fcampaigns_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
@@ -633,6 +719,7 @@ const uint32_t TableStruct_ondewo_2fvtsi_2fcampaigns_2eproto::offsets[] PROTOBUF
   PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::Campaign, _impl_.campaign_callers_truncated_),
   PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::Campaign, _impl_.calling_window_),
   PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::Campaign, _impl_.outside_calling_window_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::Campaign, _impl_.outcome_configurations_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::CampaignCallingWindow, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -651,6 +738,59 @@ const uint32_t TableStruct_ondewo_2fvtsi_2fcampaigns_2eproto::offsets[] PROTOBUF
   PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::CallingWindowSlot, _impl_.day_of_week_),
   PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::CallingWindowSlot, _impl_.start_minute_),
   PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::CallingWindowSlot, _impl_.end_minute_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::CampaignOutcomeConfiguration, _internal_metadata_),
+  ~0u,  // no _extensions_
+  PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::CampaignOutcomeConfiguration, _impl_._oneof_case_[0]),
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::CampaignOutcomeConfiguration, _impl_.display_name_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::CampaignOutcomeConfiguration, _impl_.aggregation_),
+  ::_pbi::kInvalidFieldOffsetTag,
+  ::_pbi::kInvalidFieldOffsetTag,
+  ::_pbi::kInvalidFieldOffsetTag,
+  ::_pbi::kInvalidFieldOffsetTag,
+  ::_pbi::kInvalidFieldOffsetTag,
+  PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::CampaignOutcomeConfiguration, _impl_.rule_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::CampaignOutcomeIntents, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::CampaignOutcomeIntents, _impl_.intents_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::CampaignOutcomeIntent, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::CampaignOutcomeIntent, _impl_.name_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::CampaignOutcomeIntent, _impl_.display_name_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::CampaignOutcomeRegex, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::CampaignOutcomeRegex, _impl_.pattern_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::CampaignOutcomeParameterValue, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::CampaignOutcomeParameterValue, _impl_.context_name_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::CampaignOutcomeParameterValue, _impl_.parameter_name_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::CampaignOutcomeParameterValue, _impl_.parameter_value_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::CampaignOutcomeLlmAnalysis, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::CampaignOutcomeLlmAnalysis, _impl_.ccai_service_name_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::CampaignOutcomeLlmAnalysis, _impl_.llm_prompt_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::ondewo::vtsi::CampaignStatistics, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -1022,42 +1162,54 @@ const uint32_t TableStruct_ondewo_2fvtsi_2fcampaigns_2eproto::offsets[] PROTOBUF
 };
 static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   { 0, -1, -1, sizeof(::ondewo::vtsi::Campaign)},
-  { 29, -1, -1, sizeof(::ondewo::vtsi::CampaignCallingWindow)},
-  { 38, -1, -1, sizeof(::ondewo::vtsi::CallingWindowSlot)},
-  { 47, -1, -1, sizeof(::ondewo::vtsi::CampaignStatistics)},
-  { 67, -1, -1, sizeof(::ondewo::vtsi::CampaignCallAttempt)},
-  { 82, -1, -1, sizeof(::ondewo::vtsi::CampaignCall)},
-  { 110, -1, -1, sizeof(::ondewo::vtsi::CampaignAssignment)},
-  { 121, -1, -1, sizeof(::ondewo::vtsi::CreateCampaignRequest)},
-  { 131, -1, -1, sizeof(::ondewo::vtsi::GetCampaignRequest)},
-  { 142, -1, -1, sizeof(::ondewo::vtsi::UpdateCampaignRequest)},
-  { 151, -1, -1, sizeof(::ondewo::vtsi::DeleteCampaignRequest)},
-  { 163, -1, -1, sizeof(::ondewo::vtsi::DeleteCampaignResponse)},
-  { 172, -1, -1, sizeof(::ondewo::vtsi::CampaignFilter)},
-  { 185, 197, -1, sizeof(::ondewo::vtsi::ListCampaignsRequest)},
-  { 203, -1, -1, sizeof(::ondewo::vtsi::ListCampaignsResponse)},
-  { 211, -1, -1, sizeof(::ondewo::vtsi::GetCampaignStatisticsRequest)},
-  { 221, 244, -1, sizeof(::ondewo::vtsi::ListCampaignCallsRequest)},
-  { 260, -1, -1, sizeof(::ondewo::vtsi::ListCampaignCallsResponse)},
-  { 268, -1, -1, sizeof(::ondewo::vtsi::StartCampaignRequest)},
-  { 279, -1, -1, sizeof(::ondewo::vtsi::StopCampaignRequest)},
-  { 290, -1, -1, sizeof(::ondewo::vtsi::HardStopCampaignRequest)},
-  { 301, -1, -1, sizeof(::ondewo::vtsi::ResumeCampaignRequest)},
-  { 312, -1, -1, sizeof(::ondewo::vtsi::StreamCampaignStatusRequest)},
-  { 323, -1, -1, sizeof(::ondewo::vtsi::StreamCampaignStatusResponse)},
-  { 335, -1, -1, sizeof(::ondewo::vtsi::GetCampaignCallRequest)},
-  { 344, -1, -1, sizeof(::ondewo::vtsi::CampaignCallRefusal)},
-  { 353, -1, -1, sizeof(::ondewo::vtsi::CancelCampaignCallsRequest)},
-  { 365, -1, -1, sizeof(::ondewo::vtsi::CancelCampaignCallsResponse)},
-  { 375, -1, -1, sizeof(::ondewo::vtsi::RetryCampaignCallsRequest)},
-  { 389, -1, -1, sizeof(::ondewo::vtsi::RetryCampaignCallsResponse)},
-  { 400, -1, -1, sizeof(::ondewo::vtsi::CloneCampaignRequest)},
+  { 30, -1, -1, sizeof(::ondewo::vtsi::CampaignCallingWindow)},
+  { 39, -1, -1, sizeof(::ondewo::vtsi::CallingWindowSlot)},
+  { 48, -1, -1, sizeof(::ondewo::vtsi::CampaignOutcomeConfiguration)},
+  { 62, -1, -1, sizeof(::ondewo::vtsi::CampaignOutcomeIntents)},
+  { 69, -1, -1, sizeof(::ondewo::vtsi::CampaignOutcomeIntent)},
+  { 77, -1, -1, sizeof(::ondewo::vtsi::CampaignOutcomeRegex)},
+  { 84, -1, -1, sizeof(::ondewo::vtsi::CampaignOutcomeParameterValue)},
+  { 93, -1, -1, sizeof(::ondewo::vtsi::CampaignOutcomeLlmAnalysis)},
+  { 101, -1, -1, sizeof(::ondewo::vtsi::CampaignStatistics)},
+  { 121, -1, -1, sizeof(::ondewo::vtsi::CampaignCallAttempt)},
+  { 136, -1, -1, sizeof(::ondewo::vtsi::CampaignCall)},
+  { 164, -1, -1, sizeof(::ondewo::vtsi::CampaignAssignment)},
+  { 175, -1, -1, sizeof(::ondewo::vtsi::CreateCampaignRequest)},
+  { 185, -1, -1, sizeof(::ondewo::vtsi::GetCampaignRequest)},
+  { 196, -1, -1, sizeof(::ondewo::vtsi::UpdateCampaignRequest)},
+  { 205, -1, -1, sizeof(::ondewo::vtsi::DeleteCampaignRequest)},
+  { 217, -1, -1, sizeof(::ondewo::vtsi::DeleteCampaignResponse)},
+  { 226, -1, -1, sizeof(::ondewo::vtsi::CampaignFilter)},
+  { 239, 251, -1, sizeof(::ondewo::vtsi::ListCampaignsRequest)},
+  { 257, -1, -1, sizeof(::ondewo::vtsi::ListCampaignsResponse)},
+  { 265, -1, -1, sizeof(::ondewo::vtsi::GetCampaignStatisticsRequest)},
+  { 275, 298, -1, sizeof(::ondewo::vtsi::ListCampaignCallsRequest)},
+  { 314, -1, -1, sizeof(::ondewo::vtsi::ListCampaignCallsResponse)},
+  { 322, -1, -1, sizeof(::ondewo::vtsi::StartCampaignRequest)},
+  { 333, -1, -1, sizeof(::ondewo::vtsi::StopCampaignRequest)},
+  { 344, -1, -1, sizeof(::ondewo::vtsi::HardStopCampaignRequest)},
+  { 355, -1, -1, sizeof(::ondewo::vtsi::ResumeCampaignRequest)},
+  { 366, -1, -1, sizeof(::ondewo::vtsi::StreamCampaignStatusRequest)},
+  { 377, -1, -1, sizeof(::ondewo::vtsi::StreamCampaignStatusResponse)},
+  { 389, -1, -1, sizeof(::ondewo::vtsi::GetCampaignCallRequest)},
+  { 398, -1, -1, sizeof(::ondewo::vtsi::CampaignCallRefusal)},
+  { 407, -1, -1, sizeof(::ondewo::vtsi::CancelCampaignCallsRequest)},
+  { 419, -1, -1, sizeof(::ondewo::vtsi::CancelCampaignCallsResponse)},
+  { 429, -1, -1, sizeof(::ondewo::vtsi::RetryCampaignCallsRequest)},
+  { 443, -1, -1, sizeof(::ondewo::vtsi::RetryCampaignCallsResponse)},
+  { 454, -1, -1, sizeof(::ondewo::vtsi::CloneCampaignRequest)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
   &::ondewo::vtsi::_Campaign_default_instance_._instance,
   &::ondewo::vtsi::_CampaignCallingWindow_default_instance_._instance,
   &::ondewo::vtsi::_CallingWindowSlot_default_instance_._instance,
+  &::ondewo::vtsi::_CampaignOutcomeConfiguration_default_instance_._instance,
+  &::ondewo::vtsi::_CampaignOutcomeIntents_default_instance_._instance,
+  &::ondewo::vtsi::_CampaignOutcomeIntent_default_instance_._instance,
+  &::ondewo::vtsi::_CampaignOutcomeRegex_default_instance_._instance,
+  &::ondewo::vtsi::_CampaignOutcomeParameterValue_default_instance_._instance,
+  &::ondewo::vtsi::_CampaignOutcomeLlmAnalysis_default_instance_._instance,
   &::ondewo::vtsi::_CampaignStatistics_default_instance_._instance,
   &::ondewo::vtsi::_CampaignCallAttempt_default_instance_._instance,
   &::ondewo::vtsi::_CampaignCall_default_instance_._instance,
@@ -1093,7 +1245,7 @@ const char descriptor_table_protodef_ondewo_2fvtsi_2fcampaigns_2eproto[] PROTOBU
   "si\032\036google/protobuf/duration.proto\032 goog"
   "le/protobuf/field_mask.proto\032\037google/pro"
   "tobuf/timestamp.proto\032\024ondewo/sip/sip.pr"
-  "oto\032\036ondewo/vtsi/call_configs.proto\"\372\006\n\010"
+  "oto\032\036ondewo/vtsi/call_configs.proto\"\305\007\n\010"
   "Campaign\022\014\n\004name\030\001 \001(\t\022\023\n\013campaign_id\030\002 "
   "\001(\t\022\031\n\021vtsi_project_name\030\003 \001(\t\022\024\n\014displa"
   "y_name\030\004 \001(\t\022\032\n\022max_parallel_calls\030\005 \001(\005"
@@ -1116,259 +1268,287 @@ const char descriptor_table_protodef_ondewo_2fvtsi_2fcampaigns_2eproto[] PROTOBU
   "\022\"\n\032campaign_callers_truncated\030\025 \001(\010\022:\n\016"
   "calling_window\030\026 \001(\0132\".ondewo.vtsi.Campa"
   "ignCallingWindow\022\036\n\026outside_calling_wind"
-  "ow\030\027 \001(\010\"\220\001\n\025CampaignCallingWindow\022\021\n\tti"
-  "me_zone\030\001 \001(\t\022-\n\005slots\030\002 \003(\0132\036.ondewo.vt"
-  "si.CallingWindowSlot\0225\n\021next_window_star"
-  "t\030\003 \001(\0132\032.google.protobuf.Timestamp\"w\n\021C"
-  "allingWindowSlot\0228\n\013day_of_week\030\001 \001(\0162#."
-  "ondewo.vtsi.CallingWindowDayOfWeek\022\024\n\014st"
-  "art_minute\030\002 \001(\005\022\022\n\nend_minute\030\003 \001(\005\"\370\002\n"
-  "\022CampaignStatistics\022\025\n\rcampaign_name\030\001 \001"
-  "(\t\022\r\n\005total\030\002 \001(\005\022\023\n\013not_started\030\003 \001(\005\022\023"
-  "\n\013in_progress\030\004 \001(\005\022\025\n\rretry_pending\030\005 \001"
-  "(\005\022\021\n\tcompleted\030\006 \001(\005\022\016\n\006failed\030\007 \001(\005\022\021\n"
-  "\tcancelled\030\010 \001(\005\022\026\n\016total_attempts\030\t \001(\005"
-  "\022\030\n\020progress_percent\030\n \001(\002\022\031\n\021scheduled_"
-  "not_due\030\013 \001(\005\022\025\n\rcalls_retried\030\014 \001(\005\022=\n\032"
-  "average_connected_duration\030\r \001(\0132\031.googl"
-  "e.protobuf.Duration\022\"\n\032answering_machine"
-  "_detected\030\016 \001(\005\"\337\002\n\023CampaignCallAttempt\022"
-  "\026\n\016attempt_number\030\001 \001(\005\022\023\n\013caller_name\030\002"
-  " \001(\t\022\021\n\tcall_name\030\003 \001(\t\022.\n\nstart_time\030\004 "
-  "\001(\0132\032.google.protobuf.Timestamp\022,\n\010end_t"
-  "ime\030\005 \001(\0132\032.google.protobuf.Timestamp\0228\n"
-  "\007outcome\030\006 \001(\0162\'.ondewo.vtsi.CampaignCal"
-  "lAttemptOutcome\0229\n\017sip_status_type\030\007 \001(\016"
-  "2 .ondewo.sip.SipStatus.StatusType\022\036\n\026si"
-  "p_status_description\030\010 \001(\t\022\025\n\rerror_mess"
-  "age\030\t \001(\t\"\300\006\n\014CampaignCall\022\014\n\004name\030\001 \001(\t"
-  "\022\025\n\rcampaign_name\030\002 \001(\t\022\020\n\010position\030\003 \001("
-  "\005\022-\n\005state\030\004 \001(\0162\036.ondewo.vtsi.CampaignC"
-  "allState\022\024\n\014phone_number\030\005 \001(\t\022/\n\006source"
-  "\030\006 \001(\0162\037.ondewo.vtsi.CampaignCallSource\022"
-  "\035\n\025scheduled_caller_name\030\007 \001(\t\0222\n\016schedu"
-  "led_time\030\010 \001(\0132\032.google.protobuf.Timesta"
-  "mp\022\020\n\010attempts\030\t \001(\005\022\024\n\014max_attempts\030\n \001"
-  "(\005\022\023\n\013caller_name\030\013 \001(\t\022\021\n\tcall_name\030\014 \001"
-  "(\t\0229\n\017sip_status_type\030\r \001(\0162 .ondewo.sip"
-  ".SipStatus.StatusType\022\036\n\026sip_status_desc"
-  "ription\030\016 \001(\t\022\022\n\nlast_error\030\017 \001(\t\0225\n\021nex"
-  "t_attempt_time\030\020 \001(\0132\032.google.protobuf.T"
-  "imestamp\0226\n\022first_attempt_time\030\021 \001(\0132\032.g"
-  "oogle.protobuf.Timestamp\0225\n\021last_attempt"
-  "_time\030\022 \001(\0132\032.google.protobuf.Timestamp\022"
-  "/\n\013finish_time\030\023 \001(\0132\032.google.protobuf.T"
-  "imestamp\022.\n\ncreated_at\030\024 \001(\0132\032.google.pr"
-  "otobuf.Timestamp\022/\n\013modified_at\030\025 \001(\0132\032."
-  "google.protobuf.Timestamp\0229\n\017attempt_his"
-  "tory\030\026 \003(\0132 .ondewo.vtsi.CampaignCallAtt"
-  "empt\"\332\001\n\022CampaignAssignment\022\027\n\rcampaign_"
-  "name\030\001 \001(\tH\000\022-\n\014new_campaign\030\002 \001(\0132\025.ond"
-  "ewo.vtsi.CampaignH\000\022\026\n\014display_name\030\005 \001("
-  "\tH\000\0222\n\nstart_mode\030\003 \001(\0162\036.ondewo.vtsi.Ca"
-  "mpaignStartModeB\023\n\021campaign_selectorJ\004\010\004"
-  "\020\005R\025campaign_display_name\"\244\001\n\025CreateCamp"
-  "aignRequest\022\031\n\021vtsi_project_name\030\001 \001(\t\022\'"
-  "\n\010campaign\030\002 \001(\0132\025.ondewo.vtsi.Campaign\022"
-  ".\n\nfield_mask\030\003 \001(\0132\032.google.protobuf.Fi"
-  "eldMask\022\027\n\017idempotency_key\030\004 \001(\t\"\231\001\n\022Get"
+  "ow\030\027 \001(\010\022I\n\026outcome_configurations\030\030 \003(\013"
+  "2).ondewo.vtsi.CampaignOutcomeConfigurat"
+  "ion\"\220\001\n\025CampaignCallingWindow\022\021\n\ttime_zo"
+  "ne\030\001 \001(\t\022-\n\005slots\030\002 \003(\0132\036.ondewo.vtsi.Ca"
+  "llingWindowSlot\0225\n\021next_window_start\030\003 \001"
+  "(\0132\032.google.protobuf.Timestamp\"w\n\021Callin"
+  "gWindowSlot\0228\n\013day_of_week\030\001 \001(\0162#.ondew"
+  "o.vtsi.CallingWindowDayOfWeek\022\024\n\014start_m"
+  "inute\030\002 \001(\005\022\022\n\nend_minute\030\003 \001(\005\"\311\003\n\034Camp"
+  "aignOutcomeConfiguration\022\024\n\014display_name"
+  "\030\001 \001(\t\022<\n\013aggregation\030\002 \001(\0162\'.ondewo.vts"
+  "i.CampaignOutcomeAggregation\022\?\n\020specific"
+  "_intents\030\003 \001(\0132#.ondewo.vtsi.CampaignOut"
+  "comeIntentsH\000\022=\n\020regex_user_input\030\004 \001(\0132"
+  "!.ondewo.vtsi.CampaignOutcomeRegexH\000\022=\n\020"
+  "regex_bot_answer\030\005 \001(\0132!.ondewo.vtsi.Cam"
+  "paignOutcomeRegexH\000\022M\n\027matched_parameter"
+  "_value\030\006 \001(\0132*.ondewo.vtsi.CampaignOutco"
+  "meParameterValueH\000\022\?\n\014llm_analysis\030\007 \001(\013"
+  "2\'.ondewo.vtsi.CampaignOutcomeLlmAnalysi"
+  "sH\000B\006\n\004rule\"M\n\026CampaignOutcomeIntents\0223\n"
+  "\007intents\030\001 \003(\0132\".ondewo.vtsi.CampaignOut"
+  "comeIntent\";\n\025CampaignOutcomeIntent\022\014\n\004n"
+  "ame\030\001 \001(\t\022\024\n\014display_name\030\002 \001(\t\"\'\n\024Campa"
+  "ignOutcomeRegex\022\017\n\007pattern\030\001 \001(\t\"f\n\035Camp"
+  "aignOutcomeParameterValue\022\024\n\014context_nam"
+  "e\030\001 \001(\t\022\026\n\016parameter_name\030\002 \001(\t\022\027\n\017param"
+  "eter_value\030\003 \001(\t\"K\n\032CampaignOutcomeLlmAn"
+  "alysis\022\031\n\021ccai_service_name\030\001 \001(\t\022\022\n\nllm"
+  "_prompt\030\002 \001(\t\"\370\002\n\022CampaignStatistics\022\025\n\r"
+  "campaign_name\030\001 \001(\t\022\r\n\005total\030\002 \001(\005\022\023\n\013no"
+  "t_started\030\003 \001(\005\022\023\n\013in_progress\030\004 \001(\005\022\025\n\r"
+  "retry_pending\030\005 \001(\005\022\021\n\tcompleted\030\006 \001(\005\022\016"
+  "\n\006failed\030\007 \001(\005\022\021\n\tcancelled\030\010 \001(\005\022\026\n\016tot"
+  "al_attempts\030\t \001(\005\022\030\n\020progress_percent\030\n "
+  "\001(\002\022\031\n\021scheduled_not_due\030\013 \001(\005\022\025\n\rcalls_"
+  "retried\030\014 \001(\005\022=\n\032average_connected_durat"
+  "ion\030\r \001(\0132\031.google.protobuf.Duration\022\"\n\032"
+  "answering_machine_detected\030\016 \001(\005\"\337\002\n\023Cam"
+  "paignCallAttempt\022\026\n\016attempt_number\030\001 \001(\005"
+  "\022\023\n\013caller_name\030\002 \001(\t\022\021\n\tcall_name\030\003 \001(\t"
+  "\022.\n\nstart_time\030\004 \001(\0132\032.google.protobuf.T"
+  "imestamp\022,\n\010end_time\030\005 \001(\0132\032.google.prot"
+  "obuf.Timestamp\0228\n\007outcome\030\006 \001(\0162\'.ondewo"
+  ".vtsi.CampaignCallAttemptOutcome\0229\n\017sip_"
+  "status_type\030\007 \001(\0162 .ondewo.sip.SipStatus"
+  ".StatusType\022\036\n\026sip_status_description\030\010 "
+  "\001(\t\022\025\n\rerror_message\030\t \001(\t\"\300\006\n\014CampaignC"
+  "all\022\014\n\004name\030\001 \001(\t\022\025\n\rcampaign_name\030\002 \001(\t"
+  "\022\020\n\010position\030\003 \001(\005\022-\n\005state\030\004 \001(\0162\036.onde"
+  "wo.vtsi.CampaignCallState\022\024\n\014phone_numbe"
+  "r\030\005 \001(\t\022/\n\006source\030\006 \001(\0162\037.ondewo.vtsi.Ca"
+  "mpaignCallSource\022\035\n\025scheduled_caller_nam"
+  "e\030\007 \001(\t\0222\n\016scheduled_time\030\010 \001(\0132\032.google"
+  ".protobuf.Timestamp\022\020\n\010attempts\030\t \001(\005\022\024\n"
+  "\014max_attempts\030\n \001(\005\022\023\n\013caller_name\030\013 \001(\t"
+  "\022\021\n\tcall_name\030\014 \001(\t\0229\n\017sip_status_type\030\r"
+  " \001(\0162 .ondewo.sip.SipStatus.StatusType\022\036"
+  "\n\026sip_status_description\030\016 \001(\t\022\022\n\nlast_e"
+  "rror\030\017 \001(\t\0225\n\021next_attempt_time\030\020 \001(\0132\032."
+  "google.protobuf.Timestamp\0226\n\022first_attem"
+  "pt_time\030\021 \001(\0132\032.google.protobuf.Timestam"
+  "p\0225\n\021last_attempt_time\030\022 \001(\0132\032.google.pr"
+  "otobuf.Timestamp\022/\n\013finish_time\030\023 \001(\0132\032."
+  "google.protobuf.Timestamp\022.\n\ncreated_at\030"
+  "\024 \001(\0132\032.google.protobuf.Timestamp\022/\n\013mod"
+  "ified_at\030\025 \001(\0132\032.google.protobuf.Timesta"
+  "mp\0229\n\017attempt_history\030\026 \003(\0132 .ondewo.vts"
+  "i.CampaignCallAttempt\"\332\001\n\022CampaignAssign"
+  "ment\022\027\n\rcampaign_name\030\001 \001(\tH\000\022-\n\014new_cam"
+  "paign\030\002 \001(\0132\025.ondewo.vtsi.CampaignH\000\022\026\n\014"
+  "display_name\030\005 \001(\tH\000\0222\n\nstart_mode\030\003 \001(\016"
+  "2\036.ondewo.vtsi.CampaignStartModeB\023\n\021camp"
+  "aign_selectorJ\004\010\004\020\005R\025campaign_display_na"
+  "me\"\244\001\n\025CreateCampaignRequest\022\031\n\021vtsi_pro"
+  "ject_name\030\001 \001(\t\022\'\n\010campaign\030\002 \001(\0132\025.onde"
+  "wo.vtsi.Campaign\022.\n\nfield_mask\030\003 \001(\0132\032.g"
+  "oogle.protobuf.FieldMask\022\027\n\017idempotency_"
+  "key\030\004 \001(\t\"\231\001\n\022GetCampaignRequest\022\016\n\004name"
+  "\030\001 \001(\tH\000\022\026\n\014display_name\030\003 \001(\tH\000\022\031\n\021vtsi"
+  "_project_name\030\004 \001(\t\022.\n\nfield_mask\030\005 \001(\0132"
+  "\032.google.protobuf.FieldMaskB\n\n\010campaignJ"
+  "\004\010\002\020\003\"\241\001\n\025UpdateCampaignRequest\022\'\n\010campa"
+  "ign\030\001 \001(\0132\025.ondewo.vtsi.Campaign\022/\n\013upda"
+  "te_mask\030\002 \001(\0132\032.google.protobuf.FieldMas"
+  "k\022.\n\nfield_mask\030\003 \001(\0132\032.google.protobuf."
+  "FieldMask\"\253\001\n\025DeleteCampaignRequest\022\016\n\004n"
+  "ame\030\001 \001(\tH\000\022\026\n\014display_name\030\003 \001(\tH\000\022\031\n\021v"
+  "tsi_project_name\030\004 \001(\t\022.\n\nfield_mask\030\005 \001"
+  "(\0132\032.google.protobuf.FieldMask\022\r\n\005force\030"
+  "\006 \001(\010B\n\n\010campaignJ\004\010\002\020\003\"u\n\026DeleteCampaig"
+  "nResponse\022\014\n\004name\030\001 \001(\t\022#\n\033deleted_campa"
+  "ign_call_count\030\002 \001(\005\022(\n cancelled_schedu"
+  "led_caller_count\030\003 \001(\005\"\240\002\n\016CampaignFilte"
+  "r\022*\n\006states\030\001 \003(\0162\032.ondewo.vtsi.Campaign"
+  "State\022\035\n\025display_name_contains\030\002 \001(\t\022\024\n\014"
+  "display_name\030\003 \001(\t\0221\n\rcreated_after\030\004 \001("
+  "\0132\032.google.protobuf.Timestamp\0222\n\016created"
+  "_before\030\005 \001(\0132\032.google.protobuf.Timestam"
+  "p\022\022\n\ncreated_by\030\006 \001(\t\0222\n\016modified_since\030"
+  "\007 \001(\0132\032.google.protobuf.Timestamp\"\371\001\n\024Li"
+  "stCampaignsRequest\022\031\n\021vtsi_project_name\030"
+  "\001 \001(\t\022+\n\006filter\030\002 \001(\0132\033.ondewo.vtsi.Camp"
+  "aignFilter\022\021\n\tpage_size\030\003 \001(\005\022\027\n\npage_to"
+  "ken\030\004 \001(\tH\000\210\001\001\022.\n\nfield_mask\030\005 \001(\0132\032.goo"
+  "gle.protobuf.FieldMask\022.\n\010order_by\030\006 \001(\016"
+  "2\034.ondewo.vtsi.CampaignOrderByB\r\n\013_page_"
+  "token\"Z\n\025ListCampaignsResponse\022(\n\tcampai"
+  "gns\030\001 \003(\0132\025.ondewo.vtsi.Campaign\022\027\n\017next"
+  "_page_token\030\002 \001(\t\"s\n\034GetCampaignStatisti"
+  "csRequest\022\016\n\004name\030\001 \001(\tH\000\022\026\n\014display_nam"
+  "e\030\003 \001(\tH\000\022\031\n\021vtsi_project_name\030\004 \001(\tB\n\n\010"
+  "campaignJ\004\010\002\020\003\"\364\004\n\030ListCampaignCallsRequ"
+  "est\022\027\n\rcampaign_name\030\001 \001(\tH\000\022\026\n\014display_"
+  "name\030\010 \001(\tH\000\022\031\n\021vtsi_project_name\030\t \001(\t\022"
+  ".\n\006states\030\002 \003(\0162\036.ondewo.vtsi.CampaignCa"
+  "llState\022\024\n\014phone_number\030\003 \001(\t\022\021\n\tpage_si"
+  "ze\030\004 \001(\005\022\027\n\npage_token\030\005 \001(\tH\001\210\001\001\022\030\n\020inc"
+  "lude_attempts\030\006 \001(\010\022.\n\nfield_mask\030\n \001(\0132"
+  "\032.google.protobuf.FieldMask\022\025\n\rphone_num"
+  "bers\030\013 \003(\t\0220\n\007sources\030\014 \003(\0162\037.ondewo.vts"
+  "i.CampaignCallSource\0223\n\017finish_time_min\030"
+  "\r \001(\0132\032.google.protobuf.Timestamp\0223\n\017fin"
+  "ish_time_max\030\016 \001(\0132\032.google.protobuf.Tim"
+  "estamp\0222\n\016modified_since\030\017 \001(\0132\032.google."
+  "protobuf.Timestamp\022\024\n\014min_attempts\030\020 \001(\005"
+  "\022\033\n\023campaign_call_names\030\021 \003(\tB\n\n\010campaig"
+  "nB\r\n\013_page_tokenJ\004\010\007\020\010R\025campaign_display"
+  "_name\"g\n\031ListCampaignCallsResponse\0221\n\016ca"
+  "mpaign_calls\030\001 \003(\0132\031.ondewo.vtsi.Campaig"
+  "nCall\022\027\n\017next_page_token\030\002 \001(\t\"\233\001\n\024Start"
   "CampaignRequest\022\016\n\004name\030\001 \001(\tH\000\022\026\n\014displ"
   "ay_name\030\003 \001(\tH\000\022\031\n\021vtsi_project_name\030\004 \001"
   "(\t\022.\n\nfield_mask\030\005 \001(\0132\032.google.protobuf"
-  ".FieldMaskB\n\n\010campaignJ\004\010\002\020\003\"\241\001\n\025UpdateC"
-  "ampaignRequest\022\'\n\010campaign\030\001 \001(\0132\025.ondew"
-  "o.vtsi.Campaign\022/\n\013update_mask\030\002 \001(\0132\032.g"
-  "oogle.protobuf.FieldMask\022.\n\nfield_mask\030\003"
-  " \001(\0132\032.google.protobuf.FieldMask\"\253\001\n\025Del"
-  "eteCampaignRequest\022\016\n\004name\030\001 \001(\tH\000\022\026\n\014di"
-  "splay_name\030\003 \001(\tH\000\022\031\n\021vtsi_project_name\030"
-  "\004 \001(\t\022.\n\nfield_mask\030\005 \001(\0132\032.google.proto"
-  "buf.FieldMask\022\r\n\005force\030\006 \001(\010B\n\n\010campaign"
-  "J\004\010\002\020\003\"u\n\026DeleteCampaignResponse\022\014\n\004name"
-  "\030\001 \001(\t\022#\n\033deleted_campaign_call_count\030\002 "
-  "\001(\005\022(\n cancelled_scheduled_caller_count\030"
-  "\003 \001(\005\"\240\002\n\016CampaignFilter\022*\n\006states\030\001 \003(\016"
-  "2\032.ondewo.vtsi.CampaignState\022\035\n\025display_"
-  "name_contains\030\002 \001(\t\022\024\n\014display_name\030\003 \001("
-  "\t\0221\n\rcreated_after\030\004 \001(\0132\032.google.protob"
-  "uf.Timestamp\0222\n\016created_before\030\005 \001(\0132\032.g"
-  "oogle.protobuf.Timestamp\022\022\n\ncreated_by\030\006"
-  " \001(\t\0222\n\016modified_since\030\007 \001(\0132\032.google.pr"
-  "otobuf.Timestamp\"\371\001\n\024ListCampaignsReques"
-  "t\022\031\n\021vtsi_project_name\030\001 \001(\t\022+\n\006filter\030\002"
-  " \001(\0132\033.ondewo.vtsi.CampaignFilter\022\021\n\tpag"
-  "e_size\030\003 \001(\005\022\027\n\npage_token\030\004 \001(\tH\000\210\001\001\022.\n"
-  "\nfield_mask\030\005 \001(\0132\032.google.protobuf.Fiel"
-  "dMask\022.\n\010order_by\030\006 \001(\0162\034.ondewo.vtsi.Ca"
-  "mpaignOrderByB\r\n\013_page_token\"Z\n\025ListCamp"
-  "aignsResponse\022(\n\tcampaigns\030\001 \003(\0132\025.ondew"
-  "o.vtsi.Campaign\022\027\n\017next_page_token\030\002 \001(\t"
-  "\"s\n\034GetCampaignStatisticsRequest\022\016\n\004name"
-  "\030\001 \001(\tH\000\022\026\n\014display_name\030\003 \001(\tH\000\022\031\n\021vtsi"
-  "_project_name\030\004 \001(\tB\n\n\010campaignJ\004\010\002\020\003\"\364\004"
-  "\n\030ListCampaignCallsRequest\022\027\n\rcampaign_n"
-  "ame\030\001 \001(\tH\000\022\026\n\014display_name\030\010 \001(\tH\000\022\031\n\021v"
-  "tsi_project_name\030\t \001(\t\022.\n\006states\030\002 \003(\0162\036"
-  ".ondewo.vtsi.CampaignCallState\022\024\n\014phone_"
-  "number\030\003 \001(\t\022\021\n\tpage_size\030\004 \001(\005\022\027\n\npage_"
-  "token\030\005 \001(\tH\001\210\001\001\022\030\n\020include_attempts\030\006 \001"
-  "(\010\022.\n\nfield_mask\030\n \001(\0132\032.google.protobuf"
-  ".FieldMask\022\025\n\rphone_numbers\030\013 \003(\t\0220\n\007sou"
-  "rces\030\014 \003(\0162\037.ondewo.vtsi.CampaignCallSou"
-  "rce\0223\n\017finish_time_min\030\r \001(\0132\032.google.pr"
-  "otobuf.Timestamp\0223\n\017finish_time_max\030\016 \001("
-  "\0132\032.google.protobuf.Timestamp\0222\n\016modifie"
-  "d_since\030\017 \001(\0132\032.google.protobuf.Timestam"
-  "p\022\024\n\014min_attempts\030\020 \001(\005\022\033\n\023campaign_call"
-  "_names\030\021 \003(\tB\n\n\010campaignB\r\n\013_page_tokenJ"
-  "\004\010\007\020\010R\025campaign_display_name\"g\n\031ListCamp"
-  "aignCallsResponse\0221\n\016campaign_calls\030\001 \003("
-  "\0132\031.ondewo.vtsi.CampaignCall\022\027\n\017next_pag"
-  "e_token\030\002 \001(\t\"\233\001\n\024StartCampaignRequest\022\016"
-  "\n\004name\030\001 \001(\tH\000\022\026\n\014display_name\030\003 \001(\tH\000\022\031"
-  "\n\021vtsi_project_name\030\004 \001(\t\022.\n\nfield_mask\030"
-  "\005 \001(\0132\032.google.protobuf.FieldMaskB\n\n\010cam"
-  "paignJ\004\010\002\020\003\"\232\001\n\023StopCampaignRequest\022\016\n\004n"
-  "ame\030\001 \001(\tH\000\022\026\n\014display_name\030\003 \001(\tH\000\022\031\n\021v"
-  "tsi_project_name\030\004 \001(\t\022.\n\nfield_mask\030\005 \001"
-  "(\0132\032.google.protobuf.FieldMaskB\n\n\010campai"
-  "gnJ\004\010\002\020\003\"\236\001\n\027HardStopCampaignRequest\022\016\n\004"
-  "name\030\001 \001(\tH\000\022\026\n\014display_name\030\003 \001(\tH\000\022\031\n\021"
-  "vtsi_project_name\030\004 \001(\t\022.\n\nfield_mask\030\005 "
-  "\001(\0132\032.google.protobuf.FieldMaskB\n\n\010campa"
-  "ignJ\004\010\002\020\003\"\234\001\n\025ResumeCampaignRequest\022\016\n\004n"
-  "ame\030\001 \001(\tH\000\022\026\n\014display_name\030\003 \001(\tH\000\022\031\n\021v"
-  "tsi_project_name\030\004 \001(\t\022.\n\nfield_mask\030\005 \001"
-  "(\0132\032.google.protobuf.FieldMaskB\n\n\010campai"
-  "gnJ\004\010\002\020\003\"\263\001\n\033StreamCampaignStatusRequest"
-  "\022\031\n\021vtsi_project_name\030\001 \001(\t\022\026\n\016campaign_"
-  "names\030\002 \003(\t\022\036\n\026campaign_display_names\030\004 "
-  "\003(\t\022\025\n\rinclude_calls\030\003 \001(\010\022*\n\006states\030\005 \003"
-  "(\0162\032.ondewo.vtsi.CampaignState\"\370\001\n\034Strea"
-  "mCampaignStatusResponse\022(\n\tcampaigns\030\001 \003"
-  "(\0132\025.ondewo.vtsi.Campaign\0221\n\016campaign_ca"
-  "lls\030\002 \003(\0132\031.ondewo.vtsi.CampaignCall\022\036\n\026"
-  "deleted_campaign_names\030\003 \003(\t\022\020\n\010snapshot"
-  "\030\004 \001(\010\022\022\n\nend_reason\030\005 \001(\t\0225\n\017end_reason"
-  "_type\030\006 \001(\0162\034.ondewo.vtsi.StreamEndReaso"
-  "n\"p\n\026GetCampaignCallRequest\022\014\n\004name\030\001 \001("
-  "\t\022\030\n\020include_attempts\030\002 \001(\010\022.\n\nfield_mas"
-  "k\030\003 \001(\0132\032.google.protobuf.FieldMask\"p\n\023C"
-  "ampaignCallRefusal\022\032\n\022campaign_call_name"
-  "\030\001 \001(\t\022-\n\005state\030\002 \001(\0162\036.ondewo.vtsi.Camp"
-  "aignCallState\022\016\n\006reason\030\003 \001(\t\"\270\001\n\032Cancel"
-  "CampaignCallsRequest\022\016\n\004name\030\001 \001(\tH\000\022\026\n\014"
-  "display_name\030\002 \001(\tH\000\022\031\n\021vtsi_project_nam"
-  "e\030\003 \001(\t\022\033\n\023campaign_call_names\030\004 \003(\t\022.\n\006"
-  "states\030\005 \003(\0162\036.ondewo.vtsi.CampaignCallS"
-  "tateB\n\n\010campaign\"\247\001\n\033CancelCampaignCalls"
-  "Response\022\025\n\rcampaign_name\030\001 \001(\t\022%\n\035cance"
-  "lled_campaign_call_names\030\002 \003(\t\0221\n\007refuse"
-  "d\030\003 \003(\0132 .ondewo.vtsi.CampaignCallRefusa"
-  "l\022\027\n\017remaining_count\030\004 \001(\005\"\204\002\n\031RetryCamp"
-  "aignCallsRequest\022\016\n\004name\030\001 \001(\tH\000\022\026\n\014disp"
-  "lay_name\030\002 \001(\tH\000\022\031\n\021vtsi_project_name\030\003 "
-  "\001(\t\022\033\n\023campaign_call_names\030\004 \003(\t\022.\n\006stat"
-  "es\030\005 \003(\0162\036.ondewo.vtsi.CampaignCallState"
-  "\022\033\n\023additional_attempts\030\006 \001(\005\022.\n\nnot_bef"
-  "ore\030\007 \001(\0132\032.google.protobuf.TimestampB\n\n"
-  "\010campaign\"\331\001\n\032RetryCampaignCallsResponse"
-  "\022\025\n\rcampaign_name\030\001 \001(\t\022$\n\034requeued_camp"
-  "aign_call_names\030\002 \003(\t\0221\n\007refused\030\003 \003(\0132 "
-  ".ondewo.vtsi.CampaignCallRefusal\022\027\n\017rema"
-  "ining_count\030\004 \001(\005\0222\n\016campaign_state\030\005 \001("
-  "\0162\032.ondewo.vtsi.CampaignState\"\240\002\n\024CloneC"
-  "ampaignRequest\022\025\n\013source_name\030\001 \001(\tH\000\022\035\n"
-  "\023source_display_name\030\002 \001(\tH\000\022\031\n\021vtsi_pro"
-  "ject_name\030\003 \001(\t\022\030\n\020new_display_name\030\004 \001("
-  "\t\022\025\n\rinclude_calls\030\005 \001(\010\0223\n\013call_states\030"
-  "\006 \003(\0162\036.ondewo.vtsi.CampaignCallState\022.\n"
-  "\nfield_mask\030\007 \001(\0132\032.google.protobuf.Fiel"
-  "dMask\022\027\n\017idempotency_key\030\010 \001(\tB\010\n\006source"
-  "*\201\002\n\rCampaignState\022\036\n\032CAMPAIGN_STATE_UNS"
-  "PECIFIED\020\000\022\032\n\026CAMPAIGN_STATE_CREATED\020\001\022\032"
-  "\n\026CAMPAIGN_STATE_RUNNING\020\002\022\033\n\027CAMPAIGN_S"
-  "TATE_STOPPING\020\003\022\032\n\026CAMPAIGN_STATE_STOPPE"
-  "D\020\004\022 \n\034CAMPAIGN_STATE_HARD_STOPPING\020\005\022\037\n"
-  "\033CAMPAIGN_STATE_HARD_STOPPED\020\006\022\034\n\030CAMPAI"
-  "GN_STATE_COMPLETED\020\007*\264\002\n\021CampaignCallSta"
-  "te\022#\n\037CAMPAIGN_CALL_STATE_UNSPECIFIED\020\000\022"
-  "#\n\037CAMPAIGN_CALL_STATE_NOT_STARTED\020\001\022#\n\037"
-  "CAMPAIGN_CALL_STATE_DISPATCHING\020\002\022#\n\037CAM"
-  "PAIGN_CALL_STATE_IN_PROGRESS\020\003\022%\n!CAMPAI"
-  "GN_CALL_STATE_RETRY_PENDING\020\004\022!\n\035CAMPAIG"
-  "N_CALL_STATE_COMPLETED\020\005\022\036\n\032CAMPAIGN_CAL"
-  "L_STATE_FAILED\020\006\022!\n\035CAMPAIGN_CALL_STATE_"
-  "CANCELLED\020\007*}\n\021CampaignStartMode\022#\n\037CAMP"
-  "AIGN_START_MODE_UNSPECIFIED\020\000\022\035\n\031CAMPAIG"
-  "N_START_MODE_START\020\001\022$\n CAMPAIGN_START_M"
-  "ODE_DO_NOT_START\020\002*\206\001\n\022CampaignCallSourc"
-  "e\022$\n CAMPAIGN_CALL_SOURCE_UNSPECIFIED\020\000\022"
-  "\037\n\033CAMPAIGN_CALL_SOURCE_CALLER\020\001\022)\n%CAMP"
-  "AIGN_CALL_SOURCE_SCHEDULED_CALLER\020\002*\376\001\n\032"
-  "CampaignCallAttemptOutcome\022-\n)CAMPAIGN_C"
-  "ALL_ATTEMPT_OUTCOME_UNSPECIFIED\020\000\022-\n)CAM"
-  "PAIGN_CALL_ATTEMPT_OUTCOME_IN_PROGRESS\020\001"
-  "\022+\n\'CAMPAIGN_CALL_ATTEMPT_OUTCOME_COMPLE"
-  "TED\020\002\022(\n$CAMPAIGN_CALL_ATTEMPT_OUTCOME_F"
-  "AILED\020\003\022+\n\'CAMPAIGN_CALL_ATTEMPT_OUTCOME"
-  "_CANCELLED\020\004*\335\002\n\026CallingWindowDayOfWeek\022"
-  "*\n&CALLING_WINDOW_DAY_OF_WEEK_UNSPECIFIE"
-  "D\020\000\022%\n!CALLING_WINDOW_DAY_OF_WEEK_MONDAY"
-  "\020\001\022&\n\"CALLING_WINDOW_DAY_OF_WEEK_TUESDAY"
-  "\020\002\022(\n$CALLING_WINDOW_DAY_OF_WEEK_WEDNESD"
-  "AY\020\003\022\'\n#CALLING_WINDOW_DAY_OF_WEEK_THURS"
-  "DAY\020\004\022%\n!CALLING_WINDOW_DAY_OF_WEEK_FRID"
-  "AY\020\005\022\'\n#CALLING_WINDOW_DAY_OF_WEEK_SATUR"
-  "DAY\020\006\022%\n!CALLING_WINDOW_DAY_OF_WEEK_SUND"
-  "AY\020\007*\253\001\n\017CampaignOrderBy\022!\n\035CAMPAIGN_ORD"
-  "ER_BY_UNSPECIFIED\020\000\022%\n!CAMPAIGN_ORDER_BY"
-  "_CREATED_AT_DESC\020\001\022&\n\"CAMPAIGN_ORDER_BY_"
-  "MODIFIED_AT_DESC\020\002\022&\n\"CAMPAIGN_ORDER_BY_"
-  "DISPLAY_NAME_ASC\020\003*\246\002\n\017StreamEndReason\022!"
-  "\n\035STREAM_END_REASON_UNSPECIFIED\020\000\022\"\n\036STR"
-  "EAM_END_REASON_MAX_DURATION\020\001\022%\n!STREAM_"
-  "END_REASON_CLIENT_TOO_SLOW\020\002\022*\n&STREAM_E"
-  "ND_REASON_SUBSCRIPTION_DELETED\020\003\022+\n\'STRE"
-  "AM_END_REASON_SUBSCRIPTION_DISABLED\020\004\022%\n"
-  "!STREAM_END_REASON_PROJECT_DELETED\020\005\022%\n!"
-  "STREAM_END_REASON_SERVER_SHUTDOWN\020\0062\370\n\n\t"
-  "Campaigns\022K\n\016CreateCampaign\022\".ondewo.vts"
-  "i.CreateCampaignRequest\032\025.ondewo.vtsi.Ca"
-  "mpaign\022E\n\013GetCampaign\022\037.ondewo.vtsi.GetC"
-  "ampaignRequest\032\025.ondewo.vtsi.Campaign\022K\n"
-  "\016UpdateCampaign\022\".ondewo.vtsi.UpdateCamp"
-  "aignRequest\032\025.ondewo.vtsi.Campaign\022Y\n\016De"
-  "leteCampaign\022\".ondewo.vtsi.DeleteCampaig"
-  "nRequest\032#.ondewo.vtsi.DeleteCampaignRes"
-  "ponse\022V\n\rListCampaigns\022!.ondewo.vtsi.Lis"
-  "tCampaignsRequest\032\".ondewo.vtsi.ListCamp"
-  "aignsResponse\022c\n\025GetCampaignStatistics\022)"
-  ".ondewo.vtsi.GetCampaignStatisticsReques"
-  "t\032\037.ondewo.vtsi.CampaignStatistics\022b\n\021Li"
-  "stCampaignCalls\022%.ondewo.vtsi.ListCampai"
-  "gnCallsRequest\032&.ondewo.vtsi.ListCampaig"
-  "nCallsResponse\022I\n\rStartCampaign\022!.ondewo"
-  ".vtsi.StartCampaignRequest\032\025.ondewo.vtsi"
-  ".Campaign\022G\n\014StopCampaign\022 .ondewo.vtsi."
-  "StopCampaignRequest\032\025.ondewo.vtsi.Campai"
-  "gn\022O\n\020HardStopCampaign\022$.ondewo.vtsi.Har"
-  "dStopCampaignRequest\032\025.ondewo.vtsi.Campa"
-  "ign\022K\n\016ResumeCampaign\022\".ondewo.vtsi.Resu"
-  "meCampaignRequest\032\025.ondewo.vtsi.Campaign"
-  "\022m\n\024StreamCampaignStatus\022(.ondewo.vtsi.S"
-  "treamCampaignStatusRequest\032).ondewo.vtsi"
-  ".StreamCampaignStatusResponse0\001\022Q\n\017GetCa"
-  "mpaignCall\022#.ondewo.vtsi.GetCampaignCall"
-  "Request\032\031.ondewo.vtsi.CampaignCall\022h\n\023Ca"
-  "ncelCampaignCalls\022\'.ondewo.vtsi.CancelCa"
-  "mpaignCallsRequest\032(.ondewo.vtsi.CancelC"
-  "ampaignCallsResponse\022e\n\022RetryCampaignCal"
-  "ls\022&.ondewo.vtsi.RetryCampaignCallsReque"
-  "st\032\'.ondewo.vtsi.RetryCampaignCallsRespo"
-  "nse\022I\n\rCloneCampaign\022!.ondewo.vtsi.Clone"
-  "CampaignRequest\032\025.ondewo.vtsi.Campaignb\006"
-  "proto3"
+  ".FieldMaskB\n\n\010campaignJ\004\010\002\020\003\"\232\001\n\023StopCam"
+  "paignRequest\022\016\n\004name\030\001 \001(\tH\000\022\026\n\014display_"
+  "name\030\003 \001(\tH\000\022\031\n\021vtsi_project_name\030\004 \001(\t\022"
+  ".\n\nfield_mask\030\005 \001(\0132\032.google.protobuf.Fi"
+  "eldMaskB\n\n\010campaignJ\004\010\002\020\003\"\236\001\n\027HardStopCa"
+  "mpaignRequest\022\016\n\004name\030\001 \001(\tH\000\022\026\n\014display"
+  "_name\030\003 \001(\tH\000\022\031\n\021vtsi_project_name\030\004 \001(\t"
+  "\022.\n\nfield_mask\030\005 \001(\0132\032.google.protobuf.F"
+  "ieldMaskB\n\n\010campaignJ\004\010\002\020\003\"\234\001\n\025ResumeCam"
+  "paignRequest\022\016\n\004name\030\001 \001(\tH\000\022\026\n\014display_"
+  "name\030\003 \001(\tH\000\022\031\n\021vtsi_project_name\030\004 \001(\t\022"
+  ".\n\nfield_mask\030\005 \001(\0132\032.google.protobuf.Fi"
+  "eldMaskB\n\n\010campaignJ\004\010\002\020\003\"\263\001\n\033StreamCamp"
+  "aignStatusRequest\022\031\n\021vtsi_project_name\030\001"
+  " \001(\t\022\026\n\016campaign_names\030\002 \003(\t\022\036\n\026campaign"
+  "_display_names\030\004 \003(\t\022\025\n\rinclude_calls\030\003 "
+  "\001(\010\022*\n\006states\030\005 \003(\0162\032.ondewo.vtsi.Campai"
+  "gnState\"\370\001\n\034StreamCampaignStatusResponse"
+  "\022(\n\tcampaigns\030\001 \003(\0132\025.ondewo.vtsi.Campai"
+  "gn\0221\n\016campaign_calls\030\002 \003(\0132\031.ondewo.vtsi"
+  ".CampaignCall\022\036\n\026deleted_campaign_names\030"
+  "\003 \003(\t\022\020\n\010snapshot\030\004 \001(\010\022\022\n\nend_reason\030\005 "
+  "\001(\t\0225\n\017end_reason_type\030\006 \001(\0162\034.ondewo.vt"
+  "si.StreamEndReason\"p\n\026GetCampaignCallReq"
+  "uest\022\014\n\004name\030\001 \001(\t\022\030\n\020include_attempts\030\002"
+  " \001(\010\022.\n\nfield_mask\030\003 \001(\0132\032.google.protob"
+  "uf.FieldMask\"p\n\023CampaignCallRefusal\022\032\n\022c"
+  "ampaign_call_name\030\001 \001(\t\022-\n\005state\030\002 \001(\0162\036"
+  ".ondewo.vtsi.CampaignCallState\022\016\n\006reason"
+  "\030\003 \001(\t\"\270\001\n\032CancelCampaignCallsRequest\022\016\n"
+  "\004name\030\001 \001(\tH\000\022\026\n\014display_name\030\002 \001(\tH\000\022\031\n"
+  "\021vtsi_project_name\030\003 \001(\t\022\033\n\023campaign_cal"
+  "l_names\030\004 \003(\t\022.\n\006states\030\005 \003(\0162\036.ondewo.v"
+  "tsi.CampaignCallStateB\n\n\010campaign\"\247\001\n\033Ca"
+  "ncelCampaignCallsResponse\022\025\n\rcampaign_na"
+  "me\030\001 \001(\t\022%\n\035cancelled_campaign_call_name"
+  "s\030\002 \003(\t\0221\n\007refused\030\003 \003(\0132 .ondewo.vtsi.C"
+  "ampaignCallRefusal\022\027\n\017remaining_count\030\004 "
+  "\001(\005\"\204\002\n\031RetryCampaignCallsRequest\022\016\n\004nam"
+  "e\030\001 \001(\tH\000\022\026\n\014display_name\030\002 \001(\tH\000\022\031\n\021vts"
+  "i_project_name\030\003 \001(\t\022\033\n\023campaign_call_na"
+  "mes\030\004 \003(\t\022.\n\006states\030\005 \003(\0162\036.ondewo.vtsi."
+  "CampaignCallState\022\033\n\023additional_attempts"
+  "\030\006 \001(\005\022.\n\nnot_before\030\007 \001(\0132\032.google.prot"
+  "obuf.TimestampB\n\n\010campaign\"\331\001\n\032RetryCamp"
+  "aignCallsResponse\022\025\n\rcampaign_name\030\001 \001(\t"
+  "\022$\n\034requeued_campaign_call_names\030\002 \003(\t\0221"
+  "\n\007refused\030\003 \003(\0132 .ondewo.vtsi.CampaignCa"
+  "llRefusal\022\027\n\017remaining_count\030\004 \001(\005\0222\n\016ca"
+  "mpaign_state\030\005 \001(\0162\032.ondewo.vtsi.Campaig"
+  "nState\"\240\002\n\024CloneCampaignRequest\022\025\n\013sourc"
+  "e_name\030\001 \001(\tH\000\022\035\n\023source_display_name\030\002 "
+  "\001(\tH\000\022\031\n\021vtsi_project_name\030\003 \001(\t\022\030\n\020new_"
+  "display_name\030\004 \001(\t\022\025\n\rinclude_calls\030\005 \001("
+  "\010\0223\n\013call_states\030\006 \003(\0162\036.ondewo.vtsi.Cam"
+  "paignCallState\022.\n\nfield_mask\030\007 \001(\0132\032.goo"
+  "gle.protobuf.FieldMask\022\027\n\017idempotency_ke"
+  "y\030\010 \001(\tB\010\n\006source*\201\002\n\rCampaignState\022\036\n\032C"
+  "AMPAIGN_STATE_UNSPECIFIED\020\000\022\032\n\026CAMPAIGN_"
+  "STATE_CREATED\020\001\022\032\n\026CAMPAIGN_STATE_RUNNIN"
+  "G\020\002\022\033\n\027CAMPAIGN_STATE_STOPPING\020\003\022\032\n\026CAMP"
+  "AIGN_STATE_STOPPED\020\004\022 \n\034CAMPAIGN_STATE_H"
+  "ARD_STOPPING\020\005\022\037\n\033CAMPAIGN_STATE_HARD_ST"
+  "OPPED\020\006\022\034\n\030CAMPAIGN_STATE_COMPLETED\020\007*\264\002"
+  "\n\021CampaignCallState\022#\n\037CAMPAIGN_CALL_STA"
+  "TE_UNSPECIFIED\020\000\022#\n\037CAMPAIGN_CALL_STATE_"
+  "NOT_STARTED\020\001\022#\n\037CAMPAIGN_CALL_STATE_DIS"
+  "PATCHING\020\002\022#\n\037CAMPAIGN_CALL_STATE_IN_PRO"
+  "GRESS\020\003\022%\n!CAMPAIGN_CALL_STATE_RETRY_PEN"
+  "DING\020\004\022!\n\035CAMPAIGN_CALL_STATE_COMPLETED\020"
+  "\005\022\036\n\032CAMPAIGN_CALL_STATE_FAILED\020\006\022!\n\035CAM"
+  "PAIGN_CALL_STATE_CANCELLED\020\007*}\n\021Campaign"
+  "StartMode\022#\n\037CAMPAIGN_START_MODE_UNSPECI"
+  "FIED\020\000\022\035\n\031CAMPAIGN_START_MODE_START\020\001\022$\n"
+  " CAMPAIGN_START_MODE_DO_NOT_START\020\002*\206\001\n\022"
+  "CampaignCallSource\022$\n CAMPAIGN_CALL_SOUR"
+  "CE_UNSPECIFIED\020\000\022\037\n\033CAMPAIGN_CALL_SOURCE"
+  "_CALLER\020\001\022)\n%CAMPAIGN_CALL_SOURCE_SCHEDU"
+  "LED_CALLER\020\002*\376\001\n\032CampaignCallAttemptOutc"
+  "ome\022-\n)CAMPAIGN_CALL_ATTEMPT_OUTCOME_UNS"
+  "PECIFIED\020\000\022-\n)CAMPAIGN_CALL_ATTEMPT_OUTC"
+  "OME_IN_PROGRESS\020\001\022+\n\'CAMPAIGN_CALL_ATTEM"
+  "PT_OUTCOME_COMPLETED\020\002\022(\n$CAMPAIGN_CALL_"
+  "ATTEMPT_OUTCOME_FAILED\020\003\022+\n\'CAMPAIGN_CAL"
+  "L_ATTEMPT_OUTCOME_CANCELLED\020\004*\335\002\n\026Callin"
+  "gWindowDayOfWeek\022*\n&CALLING_WINDOW_DAY_O"
+  "F_WEEK_UNSPECIFIED\020\000\022%\n!CALLING_WINDOW_D"
+  "AY_OF_WEEK_MONDAY\020\001\022&\n\"CALLING_WINDOW_DA"
+  "Y_OF_WEEK_TUESDAY\020\002\022(\n$CALLING_WINDOW_DA"
+  "Y_OF_WEEK_WEDNESDAY\020\003\022\'\n#CALLING_WINDOW_"
+  "DAY_OF_WEEK_THURSDAY\020\004\022%\n!CALLING_WINDOW"
+  "_DAY_OF_WEEK_FRIDAY\020\005\022\'\n#CALLING_WINDOW_"
+  "DAY_OF_WEEK_SATURDAY\020\006\022%\n!CALLING_WINDOW"
+  "_DAY_OF_WEEK_SUNDAY\020\007*\253\001\n\017CampaignOrderB"
+  "y\022!\n\035CAMPAIGN_ORDER_BY_UNSPECIFIED\020\000\022%\n!"
+  "CAMPAIGN_ORDER_BY_CREATED_AT_DESC\020\001\022&\n\"C"
+  "AMPAIGN_ORDER_BY_MODIFIED_AT_DESC\020\002\022&\n\"C"
+  "AMPAIGN_ORDER_BY_DISPLAY_NAME_ASC\020\003*\246\002\n\017"
+  "StreamEndReason\022!\n\035STREAM_END_REASON_UNS"
+  "PECIFIED\020\000\022\"\n\036STREAM_END_REASON_MAX_DURA"
+  "TION\020\001\022%\n!STREAM_END_REASON_CLIENT_TOO_S"
+  "LOW\020\002\022*\n&STREAM_END_REASON_SUBSCRIPTION_"
+  "DELETED\020\003\022+\n\'STREAM_END_REASON_SUBSCRIPT"
+  "ION_DISABLED\020\004\022%\n!STREAM_END_REASON_PROJ"
+  "ECT_DELETED\020\005\022%\n!STREAM_END_REASON_SERVE"
+  "R_SHUTDOWN\020\006*\353\001\n\032CampaignOutcomeAggregat"
+  "ion\022,\n(CAMPAIGN_OUTCOME_AGGREGATION_UNSP"
+  "ECIFIED\020\000\022(\n$CAMPAIGN_OUTCOME_AGGREGATIO"
+  "N_AVERAGE\020\001\022\'\n#CAMPAIGN_OUTCOME_AGGREGAT"
+  "ION_MEDIAN\020\002\022$\n CAMPAIGN_OUTCOME_AGGREGA"
+  "TION_SUM\020\003\022&\n\"CAMPAIGN_OUTCOME_AGGREGATI"
+  "ON_COUNT\020\0042\370\n\n\tCampaigns\022K\n\016CreateCampai"
+  "gn\022\".ondewo.vtsi.CreateCampaignRequest\032\025"
+  ".ondewo.vtsi.Campaign\022E\n\013GetCampaign\022\037.o"
+  "ndewo.vtsi.GetCampaignRequest\032\025.ondewo.v"
+  "tsi.Campaign\022K\n\016UpdateCampaign\022\".ondewo."
+  "vtsi.UpdateCampaignRequest\032\025.ondewo.vtsi"
+  ".Campaign\022Y\n\016DeleteCampaign\022\".ondewo.vts"
+  "i.DeleteCampaignRequest\032#.ondewo.vtsi.De"
+  "leteCampaignResponse\022V\n\rListCampaigns\022!."
+  "ondewo.vtsi.ListCampaignsRequest\032\".ondew"
+  "o.vtsi.ListCampaignsResponse\022c\n\025GetCampa"
+  "ignStatistics\022).ondewo.vtsi.GetCampaignS"
+  "tatisticsRequest\032\037.ondewo.vtsi.CampaignS"
+  "tatistics\022b\n\021ListCampaignCalls\022%.ondewo."
+  "vtsi.ListCampaignCallsRequest\032&.ondewo.v"
+  "tsi.ListCampaignCallsResponse\022I\n\rStartCa"
+  "mpaign\022!.ondewo.vtsi.StartCampaignReques"
+  "t\032\025.ondewo.vtsi.Campaign\022G\n\014StopCampaign"
+  "\022 .ondewo.vtsi.StopCampaignRequest\032\025.ond"
+  "ewo.vtsi.Campaign\022O\n\020HardStopCampaign\022$."
+  "ondewo.vtsi.HardStopCampaignRequest\032\025.on"
+  "dewo.vtsi.Campaign\022K\n\016ResumeCampaign\022\".o"
+  "ndewo.vtsi.ResumeCampaignRequest\032\025.ondew"
+  "o.vtsi.Campaign\022m\n\024StreamCampaignStatus\022"
+  "(.ondewo.vtsi.StreamCampaignStatusReques"
+  "t\032).ondewo.vtsi.StreamCampaignStatusResp"
+  "onse0\001\022Q\n\017GetCampaignCall\022#.ondewo.vtsi."
+  "GetCampaignCallRequest\032\031.ondewo.vtsi.Cam"
+  "paignCall\022h\n\023CancelCampaignCalls\022\'.ondew"
+  "o.vtsi.CancelCampaignCallsRequest\032(.onde"
+  "wo.vtsi.CancelCampaignCallsResponse\022e\n\022R"
+  "etryCampaignCalls\022&.ondewo.vtsi.RetryCam"
+  "paignCallsRequest\032\'.ondewo.vtsi.RetryCam"
+  "paignCallsResponse\022I\n\rCloneCampaign\022!.on"
+  "dewo.vtsi.CloneCampaignRequest\032\025.ondewo."
+  "vtsi.Campaignb\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_deps[5] = {
   &::descriptor_table_google_2fprotobuf_2fduration_2eproto,
@@ -1379,9 +1559,9 @@ static const ::_pbi::DescriptorTable* const descriptor_table_ondewo_2fvtsi_2fcam
 };
 static ::_pbi::once_flag descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto = {
-    false, false, 11166, descriptor_table_protodef_ondewo_2fvtsi_2fcampaigns_2eproto,
+    false, false, 12301, descriptor_table_protodef_ondewo_2fvtsi_2fcampaigns_2eproto,
     "ondewo/vtsi/campaigns.proto",
-    &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once, descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_deps, 5, 31,
+    &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once, descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_deps, 5, 37,
     schemas, file_default_instances, TableStruct_ondewo_2fvtsi_2fcampaigns_2eproto::offsets,
     file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto, file_level_enum_descriptors_ondewo_2fvtsi_2fcampaigns_2eproto,
     file_level_service_descriptors_ondewo_2fvtsi_2fcampaigns_2eproto,
@@ -1536,6 +1716,23 @@ bool StreamEndReason_IsValid(int value) {
   }
 }
 
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* CampaignOutcomeAggregation_descriptor() {
+  ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto);
+  return file_level_enum_descriptors_ondewo_2fvtsi_2fcampaigns_2eproto[8];
+}
+bool CampaignOutcomeAggregation_IsValid(int value) {
+  switch (value) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+      return true;
+    default:
+      return false;
+  }
+}
+
 
 // ===================================================================
 
@@ -1652,6 +1849,7 @@ Campaign::Campaign(const Campaign& from)
   Campaign* const _this = this; (void)_this;
   new (&_impl_) Impl_{
       decltype(_impl_.campaign_callers_){from._impl_.campaign_callers_}
+    , decltype(_impl_.outcome_configurations_){from._impl_.outcome_configurations_}
     , decltype(_impl_.name_){}
     , decltype(_impl_.campaign_id_){}
     , decltype(_impl_.vtsi_project_name_){}
@@ -1775,6 +1973,7 @@ inline void Campaign::SharedCtor(
   (void)is_message_owned;
   new (&_impl_) Impl_{
       decltype(_impl_.campaign_callers_){arena}
+    , decltype(_impl_.outcome_configurations_){arena}
     , decltype(_impl_.name_){}
     , decltype(_impl_.campaign_id_){}
     , decltype(_impl_.vtsi_project_name_){}
@@ -1841,6 +2040,7 @@ Campaign::~Campaign() {
 inline void Campaign::SharedDtor() {
   GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
   _impl_.campaign_callers_.~RepeatedPtrField();
+  _impl_.outcome_configurations_.~RepeatedPtrField();
   _impl_.name_.Destroy();
   _impl_.campaign_id_.Destroy();
   _impl_.vtsi_project_name_.Destroy();
@@ -1871,6 +2071,7 @@ void Campaign::Clear() {
   (void) cached_has_bits;
 
   _impl_.campaign_callers_.Clear();
+  _impl_.outcome_configurations_.Clear();
   _impl_.name_.ClearToEmpty();
   _impl_.campaign_id_.ClearToEmpty();
   _impl_.vtsi_project_name_.ClearToEmpty();
@@ -2136,6 +2337,19 @@ const char* Campaign::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx)
         } else
           goto handle_unusual;
         continue;
+      // repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;
+      case 24:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 194)) {
+          ptr -= 2;
+          do {
+            ptr += 2;
+            ptr = ctx->ParseMessage(_internal_add_outcome_configurations(), ptr);
+            CHK_(ptr);
+            if (!ctx->DataAvailable(ptr)) break;
+          } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<194>(ptr));
+        } else
+          goto handle_unusual;
+        continue;
       default:
         goto handle_unusual;
     }  // switch
@@ -2346,6 +2560,14 @@ uint8_t* Campaign::_InternalSerialize(
     target = ::_pbi::WireFormatLite::WriteBoolToArray(23, this->_internal_outside_calling_window(), target);
   }
 
+  // repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;
+  for (unsigned i = 0,
+      n = static_cast<unsigned>(this->_internal_outcome_configurations_size()); i < n; i++) {
+    const auto& repfield = this->_internal_outcome_configurations(i);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+        InternalWriteMessage(24, repfield, repfield.GetCachedSize(), target, stream);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -2368,6 +2590,13 @@ size_t Campaign::ByteSizeLong() const {
   for (int i = 0, n = _impl_.campaign_callers_.size(); i < n; i++) {
     total_size += ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
       _impl_.campaign_callers_.Get(i));
+  }
+
+  // repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;
+  total_size += 2UL * this->_internal_outcome_configurations_size();
+  for (const auto& msg : this->_impl_.outcome_configurations_) {
+    total_size +=
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
   }
 
   // string name = 1;
@@ -2534,6 +2763,7 @@ void Campaign::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTO
   (void) cached_has_bits;
 
   _this->_impl_.campaign_callers_.MergeFrom(from._impl_.campaign_callers_);
+  _this->_impl_.outcome_configurations_.MergeFrom(from._impl_.outcome_configurations_);
   if (!from._internal_name().empty()) {
     _this->_internal_set_name(from._internal_name());
   }
@@ -2630,6 +2860,7 @@ void Campaign::InternalSwap(Campaign* other) {
   auto* rhs_arena = other->GetArenaForAllocation();
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   _impl_.campaign_callers_.InternalSwap(&other->_impl_.campaign_callers_);
+  _impl_.outcome_configurations_.InternalSwap(&other->_impl_.outcome_configurations_);
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
       &_impl_.name_, lhs_arena,
       &other->_impl_.name_, rhs_arena
@@ -3197,6 +3428,1764 @@ void CallingWindowSlot::InternalSwap(CallingWindowSlot* other) {
 
 // ===================================================================
 
+class CampaignOutcomeConfiguration::_Internal {
+ public:
+  static const ::ondewo::vtsi::CampaignOutcomeIntents& specific_intents(const CampaignOutcomeConfiguration* msg);
+  static const ::ondewo::vtsi::CampaignOutcomeRegex& regex_user_input(const CampaignOutcomeConfiguration* msg);
+  static const ::ondewo::vtsi::CampaignOutcomeRegex& regex_bot_answer(const CampaignOutcomeConfiguration* msg);
+  static const ::ondewo::vtsi::CampaignOutcomeParameterValue& matched_parameter_value(const CampaignOutcomeConfiguration* msg);
+  static const ::ondewo::vtsi::CampaignOutcomeLlmAnalysis& llm_analysis(const CampaignOutcomeConfiguration* msg);
+};
+
+const ::ondewo::vtsi::CampaignOutcomeIntents&
+CampaignOutcomeConfiguration::_Internal::specific_intents(const CampaignOutcomeConfiguration* msg) {
+  return *msg->_impl_.rule_.specific_intents_;
+}
+const ::ondewo::vtsi::CampaignOutcomeRegex&
+CampaignOutcomeConfiguration::_Internal::regex_user_input(const CampaignOutcomeConfiguration* msg) {
+  return *msg->_impl_.rule_.regex_user_input_;
+}
+const ::ondewo::vtsi::CampaignOutcomeRegex&
+CampaignOutcomeConfiguration::_Internal::regex_bot_answer(const CampaignOutcomeConfiguration* msg) {
+  return *msg->_impl_.rule_.regex_bot_answer_;
+}
+const ::ondewo::vtsi::CampaignOutcomeParameterValue&
+CampaignOutcomeConfiguration::_Internal::matched_parameter_value(const CampaignOutcomeConfiguration* msg) {
+  return *msg->_impl_.rule_.matched_parameter_value_;
+}
+const ::ondewo::vtsi::CampaignOutcomeLlmAnalysis&
+CampaignOutcomeConfiguration::_Internal::llm_analysis(const CampaignOutcomeConfiguration* msg) {
+  return *msg->_impl_.rule_.llm_analysis_;
+}
+void CampaignOutcomeConfiguration::set_allocated_specific_intents(::ondewo::vtsi::CampaignOutcomeIntents* specific_intents) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  clear_rule();
+  if (specific_intents) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+      ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(specific_intents);
+    if (message_arena != submessage_arena) {
+      specific_intents = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, specific_intents, submessage_arena);
+    }
+    set_has_specific_intents();
+    _impl_.rule_.specific_intents_ = specific_intents;
+  }
+  // @@protoc_insertion_point(field_set_allocated:ondewo.vtsi.CampaignOutcomeConfiguration.specific_intents)
+}
+void CampaignOutcomeConfiguration::set_allocated_regex_user_input(::ondewo::vtsi::CampaignOutcomeRegex* regex_user_input) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  clear_rule();
+  if (regex_user_input) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+      ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(regex_user_input);
+    if (message_arena != submessage_arena) {
+      regex_user_input = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, regex_user_input, submessage_arena);
+    }
+    set_has_regex_user_input();
+    _impl_.rule_.regex_user_input_ = regex_user_input;
+  }
+  // @@protoc_insertion_point(field_set_allocated:ondewo.vtsi.CampaignOutcomeConfiguration.regex_user_input)
+}
+void CampaignOutcomeConfiguration::set_allocated_regex_bot_answer(::ondewo::vtsi::CampaignOutcomeRegex* regex_bot_answer) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  clear_rule();
+  if (regex_bot_answer) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+      ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(regex_bot_answer);
+    if (message_arena != submessage_arena) {
+      regex_bot_answer = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, regex_bot_answer, submessage_arena);
+    }
+    set_has_regex_bot_answer();
+    _impl_.rule_.regex_bot_answer_ = regex_bot_answer;
+  }
+  // @@protoc_insertion_point(field_set_allocated:ondewo.vtsi.CampaignOutcomeConfiguration.regex_bot_answer)
+}
+void CampaignOutcomeConfiguration::set_allocated_matched_parameter_value(::ondewo::vtsi::CampaignOutcomeParameterValue* matched_parameter_value) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  clear_rule();
+  if (matched_parameter_value) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+      ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(matched_parameter_value);
+    if (message_arena != submessage_arena) {
+      matched_parameter_value = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, matched_parameter_value, submessage_arena);
+    }
+    set_has_matched_parameter_value();
+    _impl_.rule_.matched_parameter_value_ = matched_parameter_value;
+  }
+  // @@protoc_insertion_point(field_set_allocated:ondewo.vtsi.CampaignOutcomeConfiguration.matched_parameter_value)
+}
+void CampaignOutcomeConfiguration::set_allocated_llm_analysis(::ondewo::vtsi::CampaignOutcomeLlmAnalysis* llm_analysis) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  clear_rule();
+  if (llm_analysis) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+      ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(llm_analysis);
+    if (message_arena != submessage_arena) {
+      llm_analysis = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, llm_analysis, submessage_arena);
+    }
+    set_has_llm_analysis();
+    _impl_.rule_.llm_analysis_ = llm_analysis;
+  }
+  // @@protoc_insertion_point(field_set_allocated:ondewo.vtsi.CampaignOutcomeConfiguration.llm_analysis)
+}
+CampaignOutcomeConfiguration::CampaignOutcomeConfiguration(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:ondewo.vtsi.CampaignOutcomeConfiguration)
+}
+CampaignOutcomeConfiguration::CampaignOutcomeConfiguration(const CampaignOutcomeConfiguration& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  CampaignOutcomeConfiguration* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.display_name_){}
+    , decltype(_impl_.aggregation_){}
+    , decltype(_impl_.rule_){}
+    , /*decltype(_impl_._cached_size_)*/{}
+    , /*decltype(_impl_._oneof_case_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _impl_.display_name_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.display_name_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_display_name().empty()) {
+    _this->_impl_.display_name_.Set(from._internal_display_name(), 
+      _this->GetArenaForAllocation());
+  }
+  _this->_impl_.aggregation_ = from._impl_.aggregation_;
+  clear_has_rule();
+  switch (from.rule_case()) {
+    case kSpecificIntents: {
+      _this->_internal_mutable_specific_intents()->::ondewo::vtsi::CampaignOutcomeIntents::MergeFrom(
+          from._internal_specific_intents());
+      break;
+    }
+    case kRegexUserInput: {
+      _this->_internal_mutable_regex_user_input()->::ondewo::vtsi::CampaignOutcomeRegex::MergeFrom(
+          from._internal_regex_user_input());
+      break;
+    }
+    case kRegexBotAnswer: {
+      _this->_internal_mutable_regex_bot_answer()->::ondewo::vtsi::CampaignOutcomeRegex::MergeFrom(
+          from._internal_regex_bot_answer());
+      break;
+    }
+    case kMatchedParameterValue: {
+      _this->_internal_mutable_matched_parameter_value()->::ondewo::vtsi::CampaignOutcomeParameterValue::MergeFrom(
+          from._internal_matched_parameter_value());
+      break;
+    }
+    case kLlmAnalysis: {
+      _this->_internal_mutable_llm_analysis()->::ondewo::vtsi::CampaignOutcomeLlmAnalysis::MergeFrom(
+          from._internal_llm_analysis());
+      break;
+    }
+    case RULE_NOT_SET: {
+      break;
+    }
+  }
+  // @@protoc_insertion_point(copy_constructor:ondewo.vtsi.CampaignOutcomeConfiguration)
+}
+
+inline void CampaignOutcomeConfiguration::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.display_name_){}
+    , decltype(_impl_.aggregation_){0}
+    , decltype(_impl_.rule_){}
+    , /*decltype(_impl_._cached_size_)*/{}
+    , /*decltype(_impl_._oneof_case_)*/{}
+  };
+  _impl_.display_name_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.display_name_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  clear_has_rule();
+}
+
+CampaignOutcomeConfiguration::~CampaignOutcomeConfiguration() {
+  // @@protoc_insertion_point(destructor:ondewo.vtsi.CampaignOutcomeConfiguration)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void CampaignOutcomeConfiguration::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.display_name_.Destroy();
+  if (has_rule()) {
+    clear_rule();
+  }
+}
+
+void CampaignOutcomeConfiguration::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void CampaignOutcomeConfiguration::clear_rule() {
+// @@protoc_insertion_point(one_of_clear_start:ondewo.vtsi.CampaignOutcomeConfiguration)
+  switch (rule_case()) {
+    case kSpecificIntents: {
+      if (GetArenaForAllocation() == nullptr) {
+        delete _impl_.rule_.specific_intents_;
+      }
+      break;
+    }
+    case kRegexUserInput: {
+      if (GetArenaForAllocation() == nullptr) {
+        delete _impl_.rule_.regex_user_input_;
+      }
+      break;
+    }
+    case kRegexBotAnswer: {
+      if (GetArenaForAllocation() == nullptr) {
+        delete _impl_.rule_.regex_bot_answer_;
+      }
+      break;
+    }
+    case kMatchedParameterValue: {
+      if (GetArenaForAllocation() == nullptr) {
+        delete _impl_.rule_.matched_parameter_value_;
+      }
+      break;
+    }
+    case kLlmAnalysis: {
+      if (GetArenaForAllocation() == nullptr) {
+        delete _impl_.rule_.llm_analysis_;
+      }
+      break;
+    }
+    case RULE_NOT_SET: {
+      break;
+    }
+  }
+  _impl_._oneof_case_[0] = RULE_NOT_SET;
+}
+
+
+void CampaignOutcomeConfiguration::Clear() {
+// @@protoc_insertion_point(message_clear_start:ondewo.vtsi.CampaignOutcomeConfiguration)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.display_name_.ClearToEmpty();
+  _impl_.aggregation_ = 0;
+  clear_rule();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* CampaignOutcomeConfiguration::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // string display_name = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 10)) {
+          auto str = _internal_mutable_display_name();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "ondewo.vtsi.CampaignOutcomeConfiguration.display_name"));
+        } else
+          goto handle_unusual;
+        continue;
+      // .ondewo.vtsi.CampaignOutcomeAggregation aggregation = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 16)) {
+          uint64_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+          _internal_set_aggregation(static_cast<::ondewo::vtsi::CampaignOutcomeAggregation>(val));
+        } else
+          goto handle_unusual;
+        continue;
+      // .ondewo.vtsi.CampaignOutcomeIntents specific_intents = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 26)) {
+          ptr = ctx->ParseMessage(_internal_mutable_specific_intents(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .ondewo.vtsi.CampaignOutcomeRegex regex_user_input = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 34)) {
+          ptr = ctx->ParseMessage(_internal_mutable_regex_user_input(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .ondewo.vtsi.CampaignOutcomeRegex regex_bot_answer = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 42)) {
+          ptr = ctx->ParseMessage(_internal_mutable_regex_bot_answer(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .ondewo.vtsi.CampaignOutcomeParameterValue matched_parameter_value = 6;
+      case 6:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 50)) {
+          ptr = ctx->ParseMessage(_internal_mutable_matched_parameter_value(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .ondewo.vtsi.CampaignOutcomeLlmAnalysis llm_analysis = 7;
+      case 7:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 58)) {
+          ptr = ctx->ParseMessage(_internal_mutable_llm_analysis(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* CampaignOutcomeConfiguration::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:ondewo.vtsi.CampaignOutcomeConfiguration)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // string display_name = 1;
+  if (!this->_internal_display_name().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_display_name().data(), static_cast<int>(this->_internal_display_name().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "ondewo.vtsi.CampaignOutcomeConfiguration.display_name");
+    target = stream->WriteStringMaybeAliased(
+        1, this->_internal_display_name(), target);
+  }
+
+  // .ondewo.vtsi.CampaignOutcomeAggregation aggregation = 2;
+  if (this->_internal_aggregation() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteEnumToArray(
+      2, this->_internal_aggregation(), target);
+  }
+
+  // .ondewo.vtsi.CampaignOutcomeIntents specific_intents = 3;
+  if (_internal_has_specific_intents()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(3, _Internal::specific_intents(this),
+        _Internal::specific_intents(this).GetCachedSize(), target, stream);
+  }
+
+  // .ondewo.vtsi.CampaignOutcomeRegex regex_user_input = 4;
+  if (_internal_has_regex_user_input()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(4, _Internal::regex_user_input(this),
+        _Internal::regex_user_input(this).GetCachedSize(), target, stream);
+  }
+
+  // .ondewo.vtsi.CampaignOutcomeRegex regex_bot_answer = 5;
+  if (_internal_has_regex_bot_answer()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(5, _Internal::regex_bot_answer(this),
+        _Internal::regex_bot_answer(this).GetCachedSize(), target, stream);
+  }
+
+  // .ondewo.vtsi.CampaignOutcomeParameterValue matched_parameter_value = 6;
+  if (_internal_has_matched_parameter_value()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(6, _Internal::matched_parameter_value(this),
+        _Internal::matched_parameter_value(this).GetCachedSize(), target, stream);
+  }
+
+  // .ondewo.vtsi.CampaignOutcomeLlmAnalysis llm_analysis = 7;
+  if (_internal_has_llm_analysis()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(7, _Internal::llm_analysis(this),
+        _Internal::llm_analysis(this).GetCachedSize(), target, stream);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:ondewo.vtsi.CampaignOutcomeConfiguration)
+  return target;
+}
+
+size_t CampaignOutcomeConfiguration::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:ondewo.vtsi.CampaignOutcomeConfiguration)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // string display_name = 1;
+  if (!this->_internal_display_name().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_display_name());
+  }
+
+  // .ondewo.vtsi.CampaignOutcomeAggregation aggregation = 2;
+  if (this->_internal_aggregation() != 0) {
+    total_size += 1 +
+      ::_pbi::WireFormatLite::EnumSize(this->_internal_aggregation());
+  }
+
+  switch (rule_case()) {
+    // .ondewo.vtsi.CampaignOutcomeIntents specific_intents = 3;
+    case kSpecificIntents: {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+          *_impl_.rule_.specific_intents_);
+      break;
+    }
+    // .ondewo.vtsi.CampaignOutcomeRegex regex_user_input = 4;
+    case kRegexUserInput: {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+          *_impl_.rule_.regex_user_input_);
+      break;
+    }
+    // .ondewo.vtsi.CampaignOutcomeRegex regex_bot_answer = 5;
+    case kRegexBotAnswer: {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+          *_impl_.rule_.regex_bot_answer_);
+      break;
+    }
+    // .ondewo.vtsi.CampaignOutcomeParameterValue matched_parameter_value = 6;
+    case kMatchedParameterValue: {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+          *_impl_.rule_.matched_parameter_value_);
+      break;
+    }
+    // .ondewo.vtsi.CampaignOutcomeLlmAnalysis llm_analysis = 7;
+    case kLlmAnalysis: {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+          *_impl_.rule_.llm_analysis_);
+      break;
+    }
+    case RULE_NOT_SET: {
+      break;
+    }
+  }
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData CampaignOutcomeConfiguration::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    CampaignOutcomeConfiguration::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CampaignOutcomeConfiguration::GetClassData() const { return &_class_data_; }
+
+
+void CampaignOutcomeConfiguration::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<CampaignOutcomeConfiguration*>(&to_msg);
+  auto& from = static_cast<const CampaignOutcomeConfiguration&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:ondewo.vtsi.CampaignOutcomeConfiguration)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (!from._internal_display_name().empty()) {
+    _this->_internal_set_display_name(from._internal_display_name());
+  }
+  if (from._internal_aggregation() != 0) {
+    _this->_internal_set_aggregation(from._internal_aggregation());
+  }
+  switch (from.rule_case()) {
+    case kSpecificIntents: {
+      _this->_internal_mutable_specific_intents()->::ondewo::vtsi::CampaignOutcomeIntents::MergeFrom(
+          from._internal_specific_intents());
+      break;
+    }
+    case kRegexUserInput: {
+      _this->_internal_mutable_regex_user_input()->::ondewo::vtsi::CampaignOutcomeRegex::MergeFrom(
+          from._internal_regex_user_input());
+      break;
+    }
+    case kRegexBotAnswer: {
+      _this->_internal_mutable_regex_bot_answer()->::ondewo::vtsi::CampaignOutcomeRegex::MergeFrom(
+          from._internal_regex_bot_answer());
+      break;
+    }
+    case kMatchedParameterValue: {
+      _this->_internal_mutable_matched_parameter_value()->::ondewo::vtsi::CampaignOutcomeParameterValue::MergeFrom(
+          from._internal_matched_parameter_value());
+      break;
+    }
+    case kLlmAnalysis: {
+      _this->_internal_mutable_llm_analysis()->::ondewo::vtsi::CampaignOutcomeLlmAnalysis::MergeFrom(
+          from._internal_llm_analysis());
+      break;
+    }
+    case RULE_NOT_SET: {
+      break;
+    }
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void CampaignOutcomeConfiguration::CopyFrom(const CampaignOutcomeConfiguration& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:ondewo.vtsi.CampaignOutcomeConfiguration)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool CampaignOutcomeConfiguration::IsInitialized() const {
+  return true;
+}
+
+void CampaignOutcomeConfiguration::InternalSwap(CampaignOutcomeConfiguration* other) {
+  using std::swap;
+  auto* lhs_arena = GetArenaForAllocation();
+  auto* rhs_arena = other->GetArenaForAllocation();
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.display_name_, lhs_arena,
+      &other->_impl_.display_name_, rhs_arena
+  );
+  swap(_impl_.aggregation_, other->_impl_.aggregation_);
+  swap(_impl_.rule_, other->_impl_.rule_);
+  swap(_impl_._oneof_case_[0], other->_impl_._oneof_case_[0]);
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata CampaignOutcomeConfiguration::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[3]);
+}
+
+// ===================================================================
+
+class CampaignOutcomeIntents::_Internal {
+ public:
+};
+
+CampaignOutcomeIntents::CampaignOutcomeIntents(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:ondewo.vtsi.CampaignOutcomeIntents)
+}
+CampaignOutcomeIntents::CampaignOutcomeIntents(const CampaignOutcomeIntents& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  CampaignOutcomeIntents* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.intents_){from._impl_.intents_}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  // @@protoc_insertion_point(copy_constructor:ondewo.vtsi.CampaignOutcomeIntents)
+}
+
+inline void CampaignOutcomeIntents::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.intents_){arena}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+}
+
+CampaignOutcomeIntents::~CampaignOutcomeIntents() {
+  // @@protoc_insertion_point(destructor:ondewo.vtsi.CampaignOutcomeIntents)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void CampaignOutcomeIntents::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.intents_.~RepeatedPtrField();
+}
+
+void CampaignOutcomeIntents::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void CampaignOutcomeIntents::Clear() {
+// @@protoc_insertion_point(message_clear_start:ondewo.vtsi.CampaignOutcomeIntents)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.intents_.Clear();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* CampaignOutcomeIntents::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 10)) {
+          ptr -= 1;
+          do {
+            ptr += 1;
+            ptr = ctx->ParseMessage(_internal_add_intents(), ptr);
+            CHK_(ptr);
+            if (!ctx->DataAvailable(ptr)) break;
+          } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<10>(ptr));
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* CampaignOutcomeIntents::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:ondewo.vtsi.CampaignOutcomeIntents)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;
+  for (unsigned i = 0,
+      n = static_cast<unsigned>(this->_internal_intents_size()); i < n; i++) {
+    const auto& repfield = this->_internal_intents(i);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+        InternalWriteMessage(1, repfield, repfield.GetCachedSize(), target, stream);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:ondewo.vtsi.CampaignOutcomeIntents)
+  return target;
+}
+
+size_t CampaignOutcomeIntents::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:ondewo.vtsi.CampaignOutcomeIntents)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;
+  total_size += 1UL * this->_internal_intents_size();
+  for (const auto& msg : this->_impl_.intents_) {
+    total_size +=
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData CampaignOutcomeIntents::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    CampaignOutcomeIntents::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CampaignOutcomeIntents::GetClassData() const { return &_class_data_; }
+
+
+void CampaignOutcomeIntents::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<CampaignOutcomeIntents*>(&to_msg);
+  auto& from = static_cast<const CampaignOutcomeIntents&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:ondewo.vtsi.CampaignOutcomeIntents)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  _this->_impl_.intents_.MergeFrom(from._impl_.intents_);
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void CampaignOutcomeIntents::CopyFrom(const CampaignOutcomeIntents& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:ondewo.vtsi.CampaignOutcomeIntents)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool CampaignOutcomeIntents::IsInitialized() const {
+  return true;
+}
+
+void CampaignOutcomeIntents::InternalSwap(CampaignOutcomeIntents* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  _impl_.intents_.InternalSwap(&other->_impl_.intents_);
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata CampaignOutcomeIntents::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[4]);
+}
+
+// ===================================================================
+
+class CampaignOutcomeIntent::_Internal {
+ public:
+};
+
+CampaignOutcomeIntent::CampaignOutcomeIntent(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:ondewo.vtsi.CampaignOutcomeIntent)
+}
+CampaignOutcomeIntent::CampaignOutcomeIntent(const CampaignOutcomeIntent& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  CampaignOutcomeIntent* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.name_){}
+    , decltype(_impl_.display_name_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _impl_.name_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.name_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_name().empty()) {
+    _this->_impl_.name_.Set(from._internal_name(), 
+      _this->GetArenaForAllocation());
+  }
+  _impl_.display_name_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.display_name_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_display_name().empty()) {
+    _this->_impl_.display_name_.Set(from._internal_display_name(), 
+      _this->GetArenaForAllocation());
+  }
+  // @@protoc_insertion_point(copy_constructor:ondewo.vtsi.CampaignOutcomeIntent)
+}
+
+inline void CampaignOutcomeIntent::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.name_){}
+    , decltype(_impl_.display_name_){}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+  _impl_.name_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.name_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.display_name_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.display_name_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+}
+
+CampaignOutcomeIntent::~CampaignOutcomeIntent() {
+  // @@protoc_insertion_point(destructor:ondewo.vtsi.CampaignOutcomeIntent)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void CampaignOutcomeIntent::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.name_.Destroy();
+  _impl_.display_name_.Destroy();
+}
+
+void CampaignOutcomeIntent::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void CampaignOutcomeIntent::Clear() {
+// @@protoc_insertion_point(message_clear_start:ondewo.vtsi.CampaignOutcomeIntent)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.name_.ClearToEmpty();
+  _impl_.display_name_.ClearToEmpty();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* CampaignOutcomeIntent::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // string name = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 10)) {
+          auto str = _internal_mutable_name();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "ondewo.vtsi.CampaignOutcomeIntent.name"));
+        } else
+          goto handle_unusual;
+        continue;
+      // string display_name = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
+          auto str = _internal_mutable_display_name();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "ondewo.vtsi.CampaignOutcomeIntent.display_name"));
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* CampaignOutcomeIntent::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:ondewo.vtsi.CampaignOutcomeIntent)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // string name = 1;
+  if (!this->_internal_name().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_name().data(), static_cast<int>(this->_internal_name().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "ondewo.vtsi.CampaignOutcomeIntent.name");
+    target = stream->WriteStringMaybeAliased(
+        1, this->_internal_name(), target);
+  }
+
+  // string display_name = 2;
+  if (!this->_internal_display_name().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_display_name().data(), static_cast<int>(this->_internal_display_name().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "ondewo.vtsi.CampaignOutcomeIntent.display_name");
+    target = stream->WriteStringMaybeAliased(
+        2, this->_internal_display_name(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:ondewo.vtsi.CampaignOutcomeIntent)
+  return target;
+}
+
+size_t CampaignOutcomeIntent::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:ondewo.vtsi.CampaignOutcomeIntent)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // string name = 1;
+  if (!this->_internal_name().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_name());
+  }
+
+  // string display_name = 2;
+  if (!this->_internal_display_name().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_display_name());
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData CampaignOutcomeIntent::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    CampaignOutcomeIntent::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CampaignOutcomeIntent::GetClassData() const { return &_class_data_; }
+
+
+void CampaignOutcomeIntent::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<CampaignOutcomeIntent*>(&to_msg);
+  auto& from = static_cast<const CampaignOutcomeIntent&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:ondewo.vtsi.CampaignOutcomeIntent)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (!from._internal_name().empty()) {
+    _this->_internal_set_name(from._internal_name());
+  }
+  if (!from._internal_display_name().empty()) {
+    _this->_internal_set_display_name(from._internal_display_name());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void CampaignOutcomeIntent::CopyFrom(const CampaignOutcomeIntent& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:ondewo.vtsi.CampaignOutcomeIntent)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool CampaignOutcomeIntent::IsInitialized() const {
+  return true;
+}
+
+void CampaignOutcomeIntent::InternalSwap(CampaignOutcomeIntent* other) {
+  using std::swap;
+  auto* lhs_arena = GetArenaForAllocation();
+  auto* rhs_arena = other->GetArenaForAllocation();
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.name_, lhs_arena,
+      &other->_impl_.name_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.display_name_, lhs_arena,
+      &other->_impl_.display_name_, rhs_arena
+  );
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata CampaignOutcomeIntent::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[5]);
+}
+
+// ===================================================================
+
+class CampaignOutcomeRegex::_Internal {
+ public:
+};
+
+CampaignOutcomeRegex::CampaignOutcomeRegex(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:ondewo.vtsi.CampaignOutcomeRegex)
+}
+CampaignOutcomeRegex::CampaignOutcomeRegex(const CampaignOutcomeRegex& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  CampaignOutcomeRegex* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.pattern_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _impl_.pattern_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.pattern_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_pattern().empty()) {
+    _this->_impl_.pattern_.Set(from._internal_pattern(), 
+      _this->GetArenaForAllocation());
+  }
+  // @@protoc_insertion_point(copy_constructor:ondewo.vtsi.CampaignOutcomeRegex)
+}
+
+inline void CampaignOutcomeRegex::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.pattern_){}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+  _impl_.pattern_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.pattern_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+}
+
+CampaignOutcomeRegex::~CampaignOutcomeRegex() {
+  // @@protoc_insertion_point(destructor:ondewo.vtsi.CampaignOutcomeRegex)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void CampaignOutcomeRegex::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.pattern_.Destroy();
+}
+
+void CampaignOutcomeRegex::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void CampaignOutcomeRegex::Clear() {
+// @@protoc_insertion_point(message_clear_start:ondewo.vtsi.CampaignOutcomeRegex)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.pattern_.ClearToEmpty();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* CampaignOutcomeRegex::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // string pattern = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 10)) {
+          auto str = _internal_mutable_pattern();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "ondewo.vtsi.CampaignOutcomeRegex.pattern"));
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* CampaignOutcomeRegex::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:ondewo.vtsi.CampaignOutcomeRegex)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // string pattern = 1;
+  if (!this->_internal_pattern().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_pattern().data(), static_cast<int>(this->_internal_pattern().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "ondewo.vtsi.CampaignOutcomeRegex.pattern");
+    target = stream->WriteStringMaybeAliased(
+        1, this->_internal_pattern(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:ondewo.vtsi.CampaignOutcomeRegex)
+  return target;
+}
+
+size_t CampaignOutcomeRegex::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:ondewo.vtsi.CampaignOutcomeRegex)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // string pattern = 1;
+  if (!this->_internal_pattern().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_pattern());
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData CampaignOutcomeRegex::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    CampaignOutcomeRegex::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CampaignOutcomeRegex::GetClassData() const { return &_class_data_; }
+
+
+void CampaignOutcomeRegex::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<CampaignOutcomeRegex*>(&to_msg);
+  auto& from = static_cast<const CampaignOutcomeRegex&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:ondewo.vtsi.CampaignOutcomeRegex)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (!from._internal_pattern().empty()) {
+    _this->_internal_set_pattern(from._internal_pattern());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void CampaignOutcomeRegex::CopyFrom(const CampaignOutcomeRegex& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:ondewo.vtsi.CampaignOutcomeRegex)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool CampaignOutcomeRegex::IsInitialized() const {
+  return true;
+}
+
+void CampaignOutcomeRegex::InternalSwap(CampaignOutcomeRegex* other) {
+  using std::swap;
+  auto* lhs_arena = GetArenaForAllocation();
+  auto* rhs_arena = other->GetArenaForAllocation();
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.pattern_, lhs_arena,
+      &other->_impl_.pattern_, rhs_arena
+  );
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata CampaignOutcomeRegex::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[6]);
+}
+
+// ===================================================================
+
+class CampaignOutcomeParameterValue::_Internal {
+ public:
+};
+
+CampaignOutcomeParameterValue::CampaignOutcomeParameterValue(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:ondewo.vtsi.CampaignOutcomeParameterValue)
+}
+CampaignOutcomeParameterValue::CampaignOutcomeParameterValue(const CampaignOutcomeParameterValue& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  CampaignOutcomeParameterValue* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.context_name_){}
+    , decltype(_impl_.parameter_name_){}
+    , decltype(_impl_.parameter_value_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _impl_.context_name_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.context_name_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_context_name().empty()) {
+    _this->_impl_.context_name_.Set(from._internal_context_name(), 
+      _this->GetArenaForAllocation());
+  }
+  _impl_.parameter_name_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.parameter_name_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_parameter_name().empty()) {
+    _this->_impl_.parameter_name_.Set(from._internal_parameter_name(), 
+      _this->GetArenaForAllocation());
+  }
+  _impl_.parameter_value_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.parameter_value_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_parameter_value().empty()) {
+    _this->_impl_.parameter_value_.Set(from._internal_parameter_value(), 
+      _this->GetArenaForAllocation());
+  }
+  // @@protoc_insertion_point(copy_constructor:ondewo.vtsi.CampaignOutcomeParameterValue)
+}
+
+inline void CampaignOutcomeParameterValue::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.context_name_){}
+    , decltype(_impl_.parameter_name_){}
+    , decltype(_impl_.parameter_value_){}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+  _impl_.context_name_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.context_name_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.parameter_name_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.parameter_name_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.parameter_value_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.parameter_value_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+}
+
+CampaignOutcomeParameterValue::~CampaignOutcomeParameterValue() {
+  // @@protoc_insertion_point(destructor:ondewo.vtsi.CampaignOutcomeParameterValue)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void CampaignOutcomeParameterValue::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.context_name_.Destroy();
+  _impl_.parameter_name_.Destroy();
+  _impl_.parameter_value_.Destroy();
+}
+
+void CampaignOutcomeParameterValue::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void CampaignOutcomeParameterValue::Clear() {
+// @@protoc_insertion_point(message_clear_start:ondewo.vtsi.CampaignOutcomeParameterValue)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.context_name_.ClearToEmpty();
+  _impl_.parameter_name_.ClearToEmpty();
+  _impl_.parameter_value_.ClearToEmpty();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* CampaignOutcomeParameterValue::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // string context_name = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 10)) {
+          auto str = _internal_mutable_context_name();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "ondewo.vtsi.CampaignOutcomeParameterValue.context_name"));
+        } else
+          goto handle_unusual;
+        continue;
+      // string parameter_name = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
+          auto str = _internal_mutable_parameter_name();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "ondewo.vtsi.CampaignOutcomeParameterValue.parameter_name"));
+        } else
+          goto handle_unusual;
+        continue;
+      // string parameter_value = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 26)) {
+          auto str = _internal_mutable_parameter_value();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "ondewo.vtsi.CampaignOutcomeParameterValue.parameter_value"));
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* CampaignOutcomeParameterValue::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:ondewo.vtsi.CampaignOutcomeParameterValue)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // string context_name = 1;
+  if (!this->_internal_context_name().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_context_name().data(), static_cast<int>(this->_internal_context_name().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "ondewo.vtsi.CampaignOutcomeParameterValue.context_name");
+    target = stream->WriteStringMaybeAliased(
+        1, this->_internal_context_name(), target);
+  }
+
+  // string parameter_name = 2;
+  if (!this->_internal_parameter_name().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_parameter_name().data(), static_cast<int>(this->_internal_parameter_name().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "ondewo.vtsi.CampaignOutcomeParameterValue.parameter_name");
+    target = stream->WriteStringMaybeAliased(
+        2, this->_internal_parameter_name(), target);
+  }
+
+  // string parameter_value = 3;
+  if (!this->_internal_parameter_value().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_parameter_value().data(), static_cast<int>(this->_internal_parameter_value().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "ondewo.vtsi.CampaignOutcomeParameterValue.parameter_value");
+    target = stream->WriteStringMaybeAliased(
+        3, this->_internal_parameter_value(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:ondewo.vtsi.CampaignOutcomeParameterValue)
+  return target;
+}
+
+size_t CampaignOutcomeParameterValue::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:ondewo.vtsi.CampaignOutcomeParameterValue)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // string context_name = 1;
+  if (!this->_internal_context_name().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_context_name());
+  }
+
+  // string parameter_name = 2;
+  if (!this->_internal_parameter_name().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_parameter_name());
+  }
+
+  // string parameter_value = 3;
+  if (!this->_internal_parameter_value().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_parameter_value());
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData CampaignOutcomeParameterValue::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    CampaignOutcomeParameterValue::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CampaignOutcomeParameterValue::GetClassData() const { return &_class_data_; }
+
+
+void CampaignOutcomeParameterValue::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<CampaignOutcomeParameterValue*>(&to_msg);
+  auto& from = static_cast<const CampaignOutcomeParameterValue&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:ondewo.vtsi.CampaignOutcomeParameterValue)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (!from._internal_context_name().empty()) {
+    _this->_internal_set_context_name(from._internal_context_name());
+  }
+  if (!from._internal_parameter_name().empty()) {
+    _this->_internal_set_parameter_name(from._internal_parameter_name());
+  }
+  if (!from._internal_parameter_value().empty()) {
+    _this->_internal_set_parameter_value(from._internal_parameter_value());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void CampaignOutcomeParameterValue::CopyFrom(const CampaignOutcomeParameterValue& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:ondewo.vtsi.CampaignOutcomeParameterValue)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool CampaignOutcomeParameterValue::IsInitialized() const {
+  return true;
+}
+
+void CampaignOutcomeParameterValue::InternalSwap(CampaignOutcomeParameterValue* other) {
+  using std::swap;
+  auto* lhs_arena = GetArenaForAllocation();
+  auto* rhs_arena = other->GetArenaForAllocation();
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.context_name_, lhs_arena,
+      &other->_impl_.context_name_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.parameter_name_, lhs_arena,
+      &other->_impl_.parameter_name_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.parameter_value_, lhs_arena,
+      &other->_impl_.parameter_value_, rhs_arena
+  );
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata CampaignOutcomeParameterValue::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[7]);
+}
+
+// ===================================================================
+
+class CampaignOutcomeLlmAnalysis::_Internal {
+ public:
+};
+
+CampaignOutcomeLlmAnalysis::CampaignOutcomeLlmAnalysis(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:ondewo.vtsi.CampaignOutcomeLlmAnalysis)
+}
+CampaignOutcomeLlmAnalysis::CampaignOutcomeLlmAnalysis(const CampaignOutcomeLlmAnalysis& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  CampaignOutcomeLlmAnalysis* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.ccai_service_name_){}
+    , decltype(_impl_.llm_prompt_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _impl_.ccai_service_name_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.ccai_service_name_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_ccai_service_name().empty()) {
+    _this->_impl_.ccai_service_name_.Set(from._internal_ccai_service_name(), 
+      _this->GetArenaForAllocation());
+  }
+  _impl_.llm_prompt_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.llm_prompt_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_llm_prompt().empty()) {
+    _this->_impl_.llm_prompt_.Set(from._internal_llm_prompt(), 
+      _this->GetArenaForAllocation());
+  }
+  // @@protoc_insertion_point(copy_constructor:ondewo.vtsi.CampaignOutcomeLlmAnalysis)
+}
+
+inline void CampaignOutcomeLlmAnalysis::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.ccai_service_name_){}
+    , decltype(_impl_.llm_prompt_){}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+  _impl_.ccai_service_name_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.ccai_service_name_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.llm_prompt_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.llm_prompt_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+}
+
+CampaignOutcomeLlmAnalysis::~CampaignOutcomeLlmAnalysis() {
+  // @@protoc_insertion_point(destructor:ondewo.vtsi.CampaignOutcomeLlmAnalysis)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void CampaignOutcomeLlmAnalysis::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.ccai_service_name_.Destroy();
+  _impl_.llm_prompt_.Destroy();
+}
+
+void CampaignOutcomeLlmAnalysis::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void CampaignOutcomeLlmAnalysis::Clear() {
+// @@protoc_insertion_point(message_clear_start:ondewo.vtsi.CampaignOutcomeLlmAnalysis)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.ccai_service_name_.ClearToEmpty();
+  _impl_.llm_prompt_.ClearToEmpty();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* CampaignOutcomeLlmAnalysis::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // string ccai_service_name = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 10)) {
+          auto str = _internal_mutable_ccai_service_name();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "ondewo.vtsi.CampaignOutcomeLlmAnalysis.ccai_service_name"));
+        } else
+          goto handle_unusual;
+        continue;
+      // string llm_prompt = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
+          auto str = _internal_mutable_llm_prompt();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "ondewo.vtsi.CampaignOutcomeLlmAnalysis.llm_prompt"));
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* CampaignOutcomeLlmAnalysis::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:ondewo.vtsi.CampaignOutcomeLlmAnalysis)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // string ccai_service_name = 1;
+  if (!this->_internal_ccai_service_name().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_ccai_service_name().data(), static_cast<int>(this->_internal_ccai_service_name().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "ondewo.vtsi.CampaignOutcomeLlmAnalysis.ccai_service_name");
+    target = stream->WriteStringMaybeAliased(
+        1, this->_internal_ccai_service_name(), target);
+  }
+
+  // string llm_prompt = 2;
+  if (!this->_internal_llm_prompt().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_llm_prompt().data(), static_cast<int>(this->_internal_llm_prompt().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "ondewo.vtsi.CampaignOutcomeLlmAnalysis.llm_prompt");
+    target = stream->WriteStringMaybeAliased(
+        2, this->_internal_llm_prompt(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:ondewo.vtsi.CampaignOutcomeLlmAnalysis)
+  return target;
+}
+
+size_t CampaignOutcomeLlmAnalysis::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:ondewo.vtsi.CampaignOutcomeLlmAnalysis)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // string ccai_service_name = 1;
+  if (!this->_internal_ccai_service_name().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_ccai_service_name());
+  }
+
+  // string llm_prompt = 2;
+  if (!this->_internal_llm_prompt().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_llm_prompt());
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData CampaignOutcomeLlmAnalysis::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    CampaignOutcomeLlmAnalysis::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CampaignOutcomeLlmAnalysis::GetClassData() const { return &_class_data_; }
+
+
+void CampaignOutcomeLlmAnalysis::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<CampaignOutcomeLlmAnalysis*>(&to_msg);
+  auto& from = static_cast<const CampaignOutcomeLlmAnalysis&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:ondewo.vtsi.CampaignOutcomeLlmAnalysis)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (!from._internal_ccai_service_name().empty()) {
+    _this->_internal_set_ccai_service_name(from._internal_ccai_service_name());
+  }
+  if (!from._internal_llm_prompt().empty()) {
+    _this->_internal_set_llm_prompt(from._internal_llm_prompt());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void CampaignOutcomeLlmAnalysis::CopyFrom(const CampaignOutcomeLlmAnalysis& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:ondewo.vtsi.CampaignOutcomeLlmAnalysis)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool CampaignOutcomeLlmAnalysis::IsInitialized() const {
+  return true;
+}
+
+void CampaignOutcomeLlmAnalysis::InternalSwap(CampaignOutcomeLlmAnalysis* other) {
+  using std::swap;
+  auto* lhs_arena = GetArenaForAllocation();
+  auto* rhs_arena = other->GetArenaForAllocation();
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.ccai_service_name_, lhs_arena,
+      &other->_impl_.ccai_service_name_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.llm_prompt_, lhs_arena,
+      &other->_impl_.llm_prompt_, rhs_arena
+  );
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata CampaignOutcomeLlmAnalysis::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[8]);
+}
+
+// ===================================================================
+
 class CampaignStatistics::_Internal {
  public:
   static const ::PROTOBUF_NAMESPACE_ID::Duration& average_connected_duration(const CampaignStatistics* msg);
@@ -3754,7 +5743,7 @@ void CampaignStatistics::InternalSwap(CampaignStatistics* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CampaignStatistics::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[3]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[9]);
 }
 
 // ===================================================================
@@ -4291,7 +6280,7 @@ void CampaignCallAttempt::InternalSwap(CampaignCallAttempt* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CampaignCallAttempt::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[4]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[10]);
 }
 
 // ===================================================================
@@ -5372,7 +7361,7 @@ void CampaignCall::InternalSwap(CampaignCall* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CampaignCall::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[5]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[11]);
 }
 
 // ===================================================================
@@ -5727,7 +7716,7 @@ void CampaignAssignment::InternalSwap(CampaignAssignment* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CampaignAssignment::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[6]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[12]);
 }
 
 // ===================================================================
@@ -6074,7 +8063,7 @@ void CreateCampaignRequest::InternalSwap(CreateCampaignRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CreateCampaignRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[7]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[13]);
 }
 
 // ===================================================================
@@ -6441,7 +8430,7 @@ void GetCampaignRequest::InternalSwap(GetCampaignRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata GetCampaignRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[8]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[14]);
 }
 
 // ===================================================================
@@ -6733,7 +8722,7 @@ void UpdateCampaignRequest::InternalSwap(UpdateCampaignRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata UpdateCampaignRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[9]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[15]);
 }
 
 // ===================================================================
@@ -7131,7 +9120,7 @@ void DeleteCampaignRequest::InternalSwap(DeleteCampaignRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata DeleteCampaignRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[10]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[16]);
 }
 
 // ===================================================================
@@ -7394,7 +9383,7 @@ void DeleteCampaignResponse::InternalSwap(DeleteCampaignResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata DeleteCampaignResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[11]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[17]);
 }
 
 // ===================================================================
@@ -7890,7 +9879,7 @@ void CampaignFilter::InternalSwap(CampaignFilter* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CampaignFilter::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[12]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[18]);
 }
 
 // ===================================================================
@@ -8308,7 +10297,7 @@ void ListCampaignsRequest::InternalSwap(ListCampaignsRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListCampaignsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[13]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[19]);
 }
 
 // ===================================================================
@@ -8545,7 +10534,7 @@ void ListCampaignsResponse::InternalSwap(ListCampaignsResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListCampaignsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[14]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[20]);
 }
 
 // ===================================================================
@@ -8864,7 +10853,7 @@ void GetCampaignStatisticsRequest::InternalSwap(GetCampaignStatisticsRequest* ot
 ::PROTOBUF_NAMESPACE_ID::Metadata GetCampaignStatisticsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[15]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[21]);
 }
 
 // ===================================================================
@@ -9741,7 +11730,7 @@ void ListCampaignCallsRequest::InternalSwap(ListCampaignCallsRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListCampaignCallsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[16]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[22]);
 }
 
 // ===================================================================
@@ -9978,7 +11967,7 @@ void ListCampaignCallsResponse::InternalSwap(ListCampaignCallsResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListCampaignCallsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[17]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[23]);
 }
 
 // ===================================================================
@@ -10345,7 +12334,7 @@ void StartCampaignRequest::InternalSwap(StartCampaignRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata StartCampaignRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[18]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[24]);
 }
 
 // ===================================================================
@@ -10712,7 +12701,7 @@ void StopCampaignRequest::InternalSwap(StopCampaignRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata StopCampaignRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[19]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[25]);
 }
 
 // ===================================================================
@@ -11079,7 +13068,7 @@ void HardStopCampaignRequest::InternalSwap(HardStopCampaignRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata HardStopCampaignRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[20]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[26]);
 }
 
 // ===================================================================
@@ -11446,7 +13435,7 @@ void ResumeCampaignRequest::InternalSwap(ResumeCampaignRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ResumeCampaignRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[21]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[27]);
 }
 
 // ===================================================================
@@ -11800,7 +13789,7 @@ void StreamCampaignStatusRequest::InternalSwap(StreamCampaignStatusRequest* othe
 ::PROTOBUF_NAMESPACE_ID::Metadata StreamCampaignStatusRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[22]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[28]);
 }
 
 // ===================================================================
@@ -12173,7 +14162,7 @@ void StreamCampaignStatusResponse::InternalSwap(StreamCampaignStatusResponse* ot
 ::PROTOBUF_NAMESPACE_ID::Metadata StreamCampaignStatusResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[23]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[29]);
 }
 
 // ===================================================================
@@ -12455,7 +14444,7 @@ void GetCampaignCallRequest::InternalSwap(GetCampaignCallRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata GetCampaignCallRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[24]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[30]);
 }
 
 // ===================================================================
@@ -12738,7 +14727,7 @@ void CampaignCallRefusal::InternalSwap(CampaignCallRefusal* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CampaignCallRefusal::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[25]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[31]);
 }
 
 // ===================================================================
@@ -13142,7 +15131,7 @@ void CancelCampaignCallsRequest::InternalSwap(CancelCampaignCallsRequest* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata CancelCampaignCallsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[26]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[32]);
 }
 
 // ===================================================================
@@ -13445,7 +15434,7 @@ void CancelCampaignCallsResponse::InternalSwap(CancelCampaignCallsResponse* othe
 ::PROTOBUF_NAMESPACE_ID::Metadata CancelCampaignCallsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[27]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[33]);
 }
 
 // ===================================================================
@@ -13928,7 +15917,7 @@ void RetryCampaignCallsRequest::InternalSwap(RetryCampaignCallsRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata RetryCampaignCallsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[28]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[34]);
 }
 
 // ===================================================================
@@ -14267,7 +16256,7 @@ void RetryCampaignCallsResponse::InternalSwap(RetryCampaignCallsResponse* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata RetryCampaignCallsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[29]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[35]);
 }
 
 // ===================================================================
@@ -14811,7 +16800,7 @@ void CloneCampaignRequest::InternalSwap(CloneCampaignRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CloneCampaignRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_getter, &descriptor_table_ondewo_2fvtsi_2fcampaigns_2eproto_once,
-      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[30]);
+      file_level_metadata_ondewo_2fvtsi_2fcampaigns_2eproto[36]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
@@ -14829,6 +16818,30 @@ Arena::CreateMaybeMessage< ::ondewo::vtsi::CampaignCallingWindow >(Arena* arena)
 template<> PROTOBUF_NOINLINE ::ondewo::vtsi::CallingWindowSlot*
 Arena::CreateMaybeMessage< ::ondewo::vtsi::CallingWindowSlot >(Arena* arena) {
   return Arena::CreateMessageInternal< ::ondewo::vtsi::CallingWindowSlot >(arena);
+}
+template<> PROTOBUF_NOINLINE ::ondewo::vtsi::CampaignOutcomeConfiguration*
+Arena::CreateMaybeMessage< ::ondewo::vtsi::CampaignOutcomeConfiguration >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::ondewo::vtsi::CampaignOutcomeConfiguration >(arena);
+}
+template<> PROTOBUF_NOINLINE ::ondewo::vtsi::CampaignOutcomeIntents*
+Arena::CreateMaybeMessage< ::ondewo::vtsi::CampaignOutcomeIntents >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::ondewo::vtsi::CampaignOutcomeIntents >(arena);
+}
+template<> PROTOBUF_NOINLINE ::ondewo::vtsi::CampaignOutcomeIntent*
+Arena::CreateMaybeMessage< ::ondewo::vtsi::CampaignOutcomeIntent >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::ondewo::vtsi::CampaignOutcomeIntent >(arena);
+}
+template<> PROTOBUF_NOINLINE ::ondewo::vtsi::CampaignOutcomeRegex*
+Arena::CreateMaybeMessage< ::ondewo::vtsi::CampaignOutcomeRegex >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::ondewo::vtsi::CampaignOutcomeRegex >(arena);
+}
+template<> PROTOBUF_NOINLINE ::ondewo::vtsi::CampaignOutcomeParameterValue*
+Arena::CreateMaybeMessage< ::ondewo::vtsi::CampaignOutcomeParameterValue >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::ondewo::vtsi::CampaignOutcomeParameterValue >(arena);
+}
+template<> PROTOBUF_NOINLINE ::ondewo::vtsi::CampaignOutcomeLlmAnalysis*
+Arena::CreateMaybeMessage< ::ondewo::vtsi::CampaignOutcomeLlmAnalysis >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::ondewo::vtsi::CampaignOutcomeLlmAnalysis >(arena);
 }
 template<> PROTOBUF_NOINLINE ::ondewo::vtsi::CampaignStatistics*
 Arena::CreateMaybeMessage< ::ondewo::vtsi::CampaignStatistics >(Arena* arena) {
