@@ -1,7 +1,8 @@
 # The GitHub CLI every release step that talks to GitHub runs in (GH_IMAGE in the Makefile): the
-# token check of `make release_preflight`, the GitHub release of `make build_gh_release` and the
-# asset check of `make release_verify`. The release host therefore needs no gh of its own - only
-# docker, make, git and perl - and every release uses the same, pinned gh.
+# token check of `make release_preflight`, the GitHub release of `make build_gh_release` (with the
+# release archive attached) and the asset check of `make release_verify`. The release host
+# therefore needs no gh of its own - only docker, make, git and perl - and every release uses the
+# same, pinned gh.
 #
 # Same digest-pinned base as toolchain.Dockerfile. gh is the upstream release tarball, pinned by
 # version AND by its sha256 from gh_<version>_checksums.txt, so the image cannot change under a

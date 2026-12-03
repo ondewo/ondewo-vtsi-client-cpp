@@ -59,10 +59,14 @@ protobuf C++ gives
 [no cross-version guarantee](https://protobuf.dev/support/cross-version-runtime-guarantee/) between generated
 code and runtime - they must match **exactly**. The stubs in `api/` are generated against the protobuf and gRPC
 versions pinned by `ondewo-proto-compiler/cpp/Dockerfile` (`ARG PROTOBUF_VERSION` / `ARG GRPC_VERSION`), which
-are the versions Debian stable and Ubuntu 24.04 ship. If your distribution ships a different protobuf, rebuild
-the stubs against it with `make build` rather than linking the committed ones.
+are the versions Debian stable and Ubuntu 24.04 ship. If your distribution ships a different protobuf, the
+committed stubs do not compile against it, and `make build` does not change that: it always regenerates them with
+the compiler image's pinned `protoc` and compiles them in the `toolchain.Dockerfile` image (Ubuntu 24.04) against
+the same pinned versions.
 
-To **regenerate** the stubs you additionally need Docker.
+To **regenerate, build, test or release** the client from this repository you need only `make`, `git`, Docker
+and `perl`: code generation runs in the `ondewo-cpp-proto-compiler` image, CMake, protobuf/gRPC and GoogleTest
+come from the `toolchain.Dockerfile` image and `gh` from the `gh.Dockerfile` image, each run as your user.
 
 ## Setup
 
@@ -446,12 +450,19 @@ That is the whole pipeline, and each step is also a target of its own:
 3. `make build_compiler` - build `ondewo-cpp-proto-compiler:<version>` from the `ondewo-proto-compiler` submodule,
    tagged with the version pinned in `ONDEWO_PROTO_COMPILER_GIT_BRANCH` (never an implicit `:latest`)
 4. `make generate_ondewo_protos` - run the image over the `.proto` tree
-5. `make build_library` - configure, compile and install the library with CMake on the host
+5. `make in_toolchain_build_library` - configure, compile and install the library with CMake inside the
+   `toolchain.Dockerfile` image (`make build_library` does the same natively, on a machine that has the
+   toolchain installed)
 
 Step 4 is the contract with the compiler image, and it is a single `docker run`:
 
 ```shell
 docker run --rm \
+  --user "$(id -u):$(id -g)" \
+  -e HOME=/tmp \
+  -e TEMP_SRC_DIRECTORY=/tmp/ondewo-src \
+  -e BUILD_DIRECTORY=/tmp/ondewo-build \
+  -e INSTALL_DIRECTORY=/tmp/ondewo-install \
   -v "$(pwd)/ondewo-vtsi-api:/input-volume/ondewo-vtsi-api:ro" \
   -v "$(pwd)/CMakeLists.txt:/input-volume/CMakeLists.txt:ro" \
   -v "$(pwd)/ondewo-client-config.cmake.in:/input-volume/ondewo-client-config.cmake.in:ro" \
@@ -481,9 +492,9 @@ Notes on the volumes:
 - `CMakeLists.txt` and `ondewo-client-config.cmake.in` are never overwritten once they exist. The versions used
   for the current build are written to `api/CMakeLists.txt.generated` and
   `api/ondewo-client-config.cmake.in.generated` instead, so you can diff and adopt them after a compiler bump.
-- The container runs as root, so `make generate_ondewo_protos` calls `make fix_file_ownership` afterwards,
-  which `chown`s the generated files back to you. It may prompt for `sudo`; it is a labelled no-op when you
-  are already root or `sudo` is not installed, and never fails the build.
+- The container runs as your user, so everything it writes is owned by you and nothing needs `sudo`
+  afterwards. The image's scripts default their scratch, build and install trees to the root-owned
+  `/image-data`; the three `*_DIRECTORY` variables move them to `/tmp` inside the container.
 
 There is no `-it` anywhere in the codegen invocation - it breaks every non-interactive caller with
 `cannot attach stdin to a TTY-enabled container because stdin is not a terminal`. Keep it only for the
@@ -494,6 +505,11 @@ interactive `--entrypoint /bin/bash` debug command.
 ```shell
 make test
 ```
+
+`make test` runs `check_stubs` and `check_build` on the host (they only read files) and then `unit_test`,
+`smoke_test` and `publish_dry_run` inside the toolchain image, against the library `make build` installed.
+Called on their own, those three run natively and need CMake, protobuf/gRPC and GoogleTest on the machine. CI
+(`.github/workflows/ci.yml`) runs them natively on its Ubuntu 24.04 runner.
 
 - `check_build` asserts that every `.proto` under `ondewo-vtsi-api/ondewo` produced a matching `.pb.h`.
 - `smoke_test` writes a throwaway project that does `find_package(ondewo_vtsi_client CONFIG REQUIRED)`,
@@ -540,20 +556,21 @@ the built archive attached to it. The steps, in this order (pinned by `tests/tes
      (`gh api repos/ondewo/ondewo-vtsi-client-cpp --jq .permissions.push` is `true`);
    - the version is neither a tag nor a `release/<version>` branch on origin (`git ls-remote --exit-code`) nor
      an existing GitHub release.
-4. **Build and test gate:** stubs regenerated, the library built and the **full** `make test` run - committed
-   stubs, every `.proto` generated, the CTest suite, the package smoke test and `publish_dry_run`, which builds
-   the release archive and consumes it after extraction. Nothing is committed before this passes.
+4. **Build and test gate:** stubs regenerated, the library built and the **full** `make test` run in the
+   toolchain image - committed stubs, every `.proto` generated, the CTest suite, the package smoke test and
+   `publish_dry_run`, which builds the release archive and consumes it after extraction. Nothing is committed
+   before this passes.
 5. **Commit and push:** `git diff --cached --quiet || git commit` (a real commit failure stops the release),
    `git push`, the `release/<version>` branch, the tag.
-6. **GitHub release** with the `RELEASE.md` notes (`make build_gh_release`, refuses empty notes).
-7. **Publish:** the tag push starts `.github/workflows/release.yml`, the **only uploader**: it builds the
-   archive on the pinned ubuntu-24.04 runner, verifies it and attaches
-   `ondewo_vtsi_client-<version>-linux-x86_64.tar.gz` plus its `.sha256` to the release. The publish has to
-   come after the tag for that reason.
-8. **`make release_verify`** - read-only: the tag is on origin, the release body is not empty, and the
-   archive attached by the workflow downloads and passes `sha256sum -c` (`tools/verify_release_asset.sh`;
-   waits up to 20 minutes and stops at once if the tag's release run failed). The workflow runs the same
-   script after its upload.
+6. **GitHub release** with the `RELEASE.md` notes and the archive of step 4 attached (`make build_gh_release`,
+   refuses empty notes): one `gh release create` with `ondewo_vtsi_client-<version>-linux-x86_64.tar.gz` and its
+   `.sha256`. gh uploads both to a draft and publishes it only once they are attached, so a published release
+   always carries its package. Nothing is compiled after the tag.
+7. **`make release_verify`** - read-only: the tag is on origin, the release body is not empty, and the
+   attached archive downloads and passes `sha256sum -c` (`tools/verify_release_asset.sh`).
+
+The whole release runs on the releasing machine. No GitHub workflow builds or publishes anything, and GitHub
+stores no credential: `.github/workflows/ci.yml` only tests and lints.
 
 `make release_preflight` and `make release_verify` also run on their own with only `DEVOPS_ACCOUNT_DIR` set
 (the release driver does this): every step that needs the token reads it from
@@ -561,9 +578,10 @@ the built archive attached to it. The steps, in this order (pinned by `tests/tes
 step's shell only.
 
 **Host requirements:** docker, make, git and perl - nothing else. cmake and the C++ toolchain run in the
-digest-pinned `toolchain.Dockerfile` image when `cmake` is not on the host (`USE_DOCKER_TOOLCHAIN`), the proto
-compiler in `ondewo-cpp-proto-compiler:<version>`, and the GitHub CLI in the pinned `gh.Dockerfile` image
-(gh by version and sha256, base by digest). Neither gh nor sha256sum is needed on the host.
+digest-pinned `toolchain.Dockerfile` image (`USE_DOCKER_TOOLCHAIN`, default `true`), so the published archive
+is built on the same toolchain whichever machine cuts the release; the proto compiler runs in
+`ondewo-cpp-proto-compiler:<version>`, and the GitHub CLI in the pinned `gh.Dockerfile` image (gh by version
+and sha256, base by digest). Neither gh nor sha256sum is needed on the host.
 
 | Target                   | What it does                                                                               |
 | ------------------------ | ------------------------------------------------------------------------------------------ |
@@ -571,12 +589,12 @@ compiler in `ondewo-cpp-proto-compiler:<version>`, and the GitHub CLI in the pin
 | `make build_package`     | stages the CMake install tree into `dist/<library>-<version>-<platform>.tar.gz` + `.sha256` |
 | `make verify_package`    | extracts that archive and consumes it from an unrelated CMake project                     |
 | `make publish_dry_run`   | both of the above - the credential-free packaging gate, part of `make test`               |
-| `make upload_package`    | `gh release upload` of the archive - run by `release.yml` only                             |
-| `make release_verify`    | the read-only check of step 8                                                              |
+| `make build_gh_release`  | step 6: the GitHub release with the archive and its `.sha256` attached                    |
+| `make release_verify`    | the read-only check of step 7                                                              |
 
-The workflow authenticates with the repository secret **`ONDEWO_GH_TOKEN`** - the same value as
-`GITHUB_GH_TOKEN` above. It cannot be called `GITHUB_GH_TOKEN`, because GitHub reserves every secret name
-starting with `GITHUB_`; `ONDEWO_GH_TOKEN` is the name every ONDEWO client repository uses for it.
+If a release stops after the tag was pushed, `spc` refuses to run it again. Finish it from a checkout of the
+tag: `make build test`, then `make build_gh_release release_verify` with `DEVOPS_ACCOUNT_DIR` naming a clone of
+the devops-accounts repository. If a draft release for the version is still listed on GitHub, delete it first.
 
 ## Contributing
 

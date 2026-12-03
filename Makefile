@@ -22,27 +22,31 @@ unexport GITHUB_GH_TOKEN GH_TOKEN GITHUB_TOKEN
 #   make test                    # verify the generated code and consume the CMake package
 #   make publish_dry_run         # build the release archive and consume it - no credentials
 #
+# Host requirements: make, git, docker and perl. Code generation runs in the
+# ondewo-cpp-proto-compiler image, the C++ toolchain in TOOLCHAIN_IMAGE and gh in GH_IMAGE.
+#
 # Versioning: ONDEWO_VTSI_VERSION (below) is the single source of truth and MUST
 # match the ONDEWO VTSI API in major and minor version.
 #
 # Overriding variables: pass on the command line, e.g. `make build LIBRARY_NAME=my_client`,
 # or export in the environment. Credentials (GITHUB_GH_TOKEN) are only ever read at runtime
-# and must never be committed.
+# and must never be committed. GitHub stores none: no workflow releases or holds a secret.
 # =====================================================================================
 
 # ---------------- BEFORE RELEASE ----------------
 # 1 - Update Version Number
 # 2 - Update RELEASE.md
 # 3 - make build
-# -------------- Release Process Steps --------------
+# -------------- Release Process Steps (all on the releasing machine) --------------
 # `make ondewo_release` (or `make release` with GITHUB_GH_TOKEN exported):
 # 1 - spc, then the credential is read from devops-accounts and the clone is deleted at once
 # 2 - release_preflight: host tools, release notes, token valid with push rights, version unreleased
-# 3 - generate the stubs, build the library, run the FULL test suite incl. the packaging dry-run
+# 3 - generate the stubs, then build the library and run the FULL test suite incl. the packaging
+#     dry-run in the toolchain image - the release archive is built and verified here
 # 4 - commit, push, release branch, release tag
-# 5 - GitHub release with the RELEASE.md notes (gh in the pinned GH_IMAGE)
-# 6 - .github/workflows/release.yml - the ONLY uploader - attaches the archive from the tag push;
-#     release_verify waits for it, downloads it and checks it with `sha256sum -c`
+# 5 - GitHub release with the RELEASE.md notes and that archive + its .sha256 attached, in one
+#     `gh release create` (gh in the pinned GH_IMAGE)
+# 6 - release_verify downloads the archive and checks it with `sha256sum -c`
 
 ########################################################
 # 		Variables
@@ -92,19 +96,20 @@ INSTALL_PREFIX=$(CURDIR)
 BUILD_JOBS?=$(shell getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)
 SMOKE_TEST_DIR=.smoke-test
 
-# The release host need not carry the C++ toolchain. Without cmake on PATH, `make release` runs
-# build_library, test and publish_dry_run inside TOOLCHAIN_IMAGE (toolchain.Dockerfile, the same
+# The host needs no C++ toolchain: `make build`, `make test` and `make release` run build_library,
+# unit_test, smoke_test and publish_dry_run inside TOOLCHAIN_IMAGE (toolchain.Dockerfile, the same
 # ubuntu-24.04 packages CI installs) as the calling user, with the repository mounted at the same
-# path. Code generation stays on the host (it is docker already) and so does the upload: the
-# release credential never enters the container. A host with cmake, and CI, are unchanged.
+# path. The archive the GitHub release gets is therefore always built on that pinned toolchain,
+# whichever machine cuts the release. The release credential never enters this container.
+# USE_DOCKER_TOOLCHAIN=false runs them natively; CI calls the plain targets on its runner.
 TOOLCHAIN_IMAGE=ondewo-vtsi-client-cpp-toolchain:ubuntu-24.04
-USE_DOCKER_TOOLCHAIN?=$(if $(shell command -v cmake 2>/dev/null),false,true)
+USE_DOCKER_TOOLCHAIN?=true
 # $(call toolchain,<target>) -> in_toolchain_<target> when the docker toolchain is used, else <target>
 toolchain=$(if $(filter true,$(USE_DOCKER_TOOLCHAIN)),in_toolchain_$(1),$(1))
 
 # The release archive - this client's ONLY distribution channel for a prebuilt consumer. C++ has
 # no package registry, so `make build_package` stages the CMake install tree into a versioned
-# directory and tars it, and the release workflow attaches it to the GitHub release;
+# directory and tars it, and build_gh_release attaches it to the GitHub release;
 # `find_package(<library> CONFIG REQUIRED)` against the extracted archive is what the generated
 # *-config.cmake files exist for.
 # The archive is a BINARY artifact (static archive + headers + CMake package files), so the name
@@ -141,7 +146,6 @@ CURRENT_RELEASE_NOTES=`cat RELEASE.md \
 	| perl -ne 'print if /^\#+ Release ONDEWO VTSI C\+\+ Client \Q${ONDEWO_VTSI_VERSION}\E$$/../^\*{5}/'`
 
 GH_REPO_PATH=ondewo/ondewo-vtsi-client-cpp
-GH_REPO="https://github.com/$(GH_REPO_PATH)"
 DEVOPS_ACCOUNT_GIT=ondewo-devops-accounts
 # How run_release_with_devops obtains the credentials when DEVOPS_ACCOUNT_DIR (environment) does not
 # name an existing clone: cloned into a fresh `mktemp -d` OUTSIDE the repository - never into a
@@ -156,16 +160,16 @@ DEVOPS_ACCOUNT_CLONE=git clone -q --depth 1 git@bitbucket.org:ondewo/$(DEVOPS_AC
 GH_VERSION=$(shell sed -n 's/^ARG GH_VERSION=//p' gh.Dockerfile)
 GH_IMAGE=ondewo-vtsi-client-cpp-gh:$(GH_VERSION)
 GH_RUN=docker run --rm -i --user "`id -u`:`id -g`" -e HOME=/tmp -e GH_TOKEN $(GH_IMAGE)
+# The same, plus the release archive for build_gh_release: only dist/ is mounted, read-only.
+GH_RUN_WITH_PACKAGE=docker run --rm -i --user "`id -u`:`id -g`" -e HOME=/tmp -e GH_TOKEN \
+	-v "$(CURDIR)/$(PACKAGE_DIR):/$(PACKAGE_DIR):ro" -w / $(GH_IMAGE)
 
 # The targets the release credential is exported to - ONE line, so that every target is still
 # defined by exactly one `<target>:` line (prerequisites of these inherit the export). Everything
 # else - cmake, the compilers, the tests, pre-commit - runs without it (the global `unexport` above).
-# upload_package is the release workflow's step and gets the runner's GH_TOKEN the same way.
 CREDENTIAL_TARGETS=TEST release release_preflight check_release_credentials check_gh_token_valid \
 	check_version_unreleased build_gh_release push_to_gh release_verify
 $(CREDENTIAL_TARGETS): export GITHUB_GH_TOKEN := $(GITHUB_GH_TOKEN)
-CI_UPLOAD_TARGETS=upload_package
-$(CI_UPLOAD_TARGETS): export GH_TOKEN := $(GH_TOKEN)
 
 # The release driver (ondewo-vtsi-api) also runs `make release_preflight` and `make release_verify`
 # STANDALONE, with only an absolute DEVOPS_ACCOUNT_DIR in the environment. Every recipe line that
@@ -231,21 +235,28 @@ TEST: ## Diagnostics - report whether release credentials are set and print the 
 ########################################################
 #		Build
 
-build: checkout_defined_submodule_versions build_compiler generate_ondewo_protos build_library ## Build source code: submodules -> compiler image -> generated stubs -> CMake library
+build: checkout_defined_submodule_versions build_compiler generate_ondewo_protos $(call toolchain,build_library) ## Build source code: submodules -> compiler image -> generated stubs -> CMake library (in the toolchain image)
 
 # The same `docker build --no-cache` as the submodule's cpp/build.sh, but tagged with the pinned
 # compiler version instead of build.sh's hard-coded :latest. The build context is the submodule's
 # cpp/ directory only.
 build_compiler: ## Build the ondewo-cpp-proto-compiler:<version> docker image from the submodule
 	@echo "$(BLUE)[INFO]$(NC) Building $(PROTO_COMPILER_IMAGE) from $(ONDEWO_PROTO_COMPILER_DIR)/cpp ..."
+# The image COPYs image-data/ with the checkout's file modes, and generate_ondewo_protos runs it as
+# the invoking user, not root: a checkout made under `umask 077` lands root-owned 0600 in the image
+# ("compile-proto-2-cpp.sh: Permission denied"). a+rX only adds read, and search on directories -
+# git tracks neither, so the submodule stays clean.
+	chmod -R a+rX $(ONDEWO_PROTO_COMPILER_DIR)/cpp/image-data
 	docker build --no-cache -t $(PROTO_COMPILER_IMAGE) $(ONDEWO_PROTO_COMPILER_DIR)/cpp
 	@echo "$(GREEN)[SUCCESS]$(NC) $(PROTO_COMPILER_IMAGE) built"
 
 # Derived from ondewo-proto-compiler/cpp/example/run-compile.sh: same image tag, same three
 # positional arguments. There is deliberately NO `-it` - it breaks every non-interactive caller
-# with "cannot attach stdin to a TTY-enabled container because stdin is not a terminal" - and no
-# `--user` either, because the image's scripts write into the root-owned /image-data tree
-# (fix_file_ownership below hands the results back afterwards).
+# with "cannot attach stdin to a TTY-enabled container because stdin is not a terminal".
+# It runs as the invoking user, so everything it writes into the repo is owned by that user and no
+# sudo is needed afterwards. The image's scripts default their scratch, build and install trees to
+# the root-owned /image-data, so those three are moved to /tmp through the environment variables
+# the scripts read for exactly that.
 #
 # The INPUT volume is assembled from exactly what the compiler reads, each mounted read-only: the
 # ondewo-vtsi-api proto tree, the two committed build files and the hand-written client/ helper the
@@ -260,32 +271,23 @@ build_compiler: ## Build the ondewo-cpp-proto-compiler:<version> docker image fr
 generate_ondewo_protos: ## Generate the C++ gRPC client stubs and the CMake library from the .proto files
 	@echo "$(BLUE)[INFO]$(NC) Generating C++ stubs from $(ONDEWO_API_DIR)/$(ONDEWO_PROTOS_SUBDIR) into api/ ..."
 	docker run --rm \
+		--user "`id -u`:`id -g`" \
+		-e HOME=/tmp \
+		-e TEMP_SRC_DIRECTORY=/tmp/ondewo-src \
+		-e BUILD_DIRECTORY=/tmp/ondewo-build \
+		-e INSTALL_DIRECTORY=/tmp/ondewo-install \
 		-v "$(CURDIR)/$(ONDEWO_API_DIR):/input-volume/$(ONDEWO_API_DIR):ro" \
 		-v "$(CURDIR)/CMakeLists.txt:/input-volume/CMakeLists.txt:ro" \
 		-v "$(CURDIR)/ondewo-client-config.cmake.in:/input-volume/ondewo-client-config.cmake.in:ro" \
 		-v "$(CURDIR)/client:/input-volume/client:ro" \
 		-v "$(CURDIR):/output-volume" \
 		$(PROTO_COMPILER_IMAGE) $(ONDEWO_API_DIR) $(ONDEWO_PROTOS_SUBDIR) $(LIBRARY_NAME)
-	-make fix_file_ownership
 	@echo "$(GREEN)[SUCCESS]$(NC) Stubs generated"
 
-# `-` prefixed wherever it is called: a machine without sudo, or a Docker setup that already maps
-# ownership to the calling user (Docker Desktop on macOS), must not fail the build here.
-fix_file_ownership: ## Take back ownership of the files the (root) compiler container wrote into the repo
-	@if [ "`id -u`" = "0" ]; then \
-		echo "$(YELLOW)[NOOP]$(NC) running as root - nothing to restore"; \
-	elif command -v sudo >/dev/null 2>&1; then \
-		echo "$(BLUE)[INFO]$(NC) Restoring ownership of root-owned files (sudo may prompt) ..."; \
-		find . -user 0 2>/dev/null | while IFS= read -r f; do \
-			sudo chown -R "`id -u`:`id -g`" "$$f" && echo "  $$f"; \
-		done; \
-	else \
-		echo "$(YELLOW)[NOOP]$(NC) sudo not available - skipping ownership restore"; \
-	fi
-
-# The host-native rebuild of the very same sources the image compiled. It is not redundant: the
-# archive the image produces is linked against Debian's glibc/libstdc++ and will not necessarily
-# link on this host, and this is the build a consumer of the repository actually performs.
+# The native rebuild of the very same sources the compiler image compiled - `make build` runs it in
+# the toolchain image, ci.yml on its runner. It is not redundant: the archive the compiler image
+# produces is linked against Debian's glibc/libstdc++, and this is the build a consumer of the
+# repository actually performs.
 build_library: ## Configure, compile and install the CMake library from the generated stubs
 	@test -f CMakeLists.txt || { \
 		echo "$(RED)[ERROR]$(NC) no CMakeLists.txt in the repository root - run 'make generate_ondewo_protos' first"; \
@@ -321,7 +323,9 @@ clean_generated_stubs: ## Remove the generated stub sources (api/ and public-api
 ########################################################
 #		Test
 
-test: check_stubs check_build unit_test smoke_test publish_dry_run ## Full local gate: stubs present -> stubs complete -> unit tests -> package consumable -> release archive consumable
+# The first two only read files, so they run on the host; the three that compile and run code run
+# in the toolchain image. Needs a build (`make build`) first.
+test: check_stubs check_build $(call toolchain,unit_test) $(call toolchain,smoke_test) $(call toolchain,publish_dry_run) ## Full local gate: stubs present -> stubs complete -> unit tests -> package consumable -> release archive consumable
 
 # The gate that must NEVER be satisfiable by an empty repository. It reads only committed
 # files, so it needs neither Docker nor the submodules and cannot degrade into a skip: if the
@@ -486,13 +490,11 @@ checkout_defined_submodule_versions: update_submodules ## Check out the submodul
 # before every check that can be refuted locally has passed: `spc` refuses every retry for as long
 # as the branch and the tag exist, and a published tag is what consumers pin.
 #
-# The registry of this client is the GitHub release asset, and its ONLY uploader is
-# .github/workflows/release.yml, started by the tag push: it builds the archive on the pinned
-# ubuntu-24.04 runner, so every release carries the same linux-x86_64 asset whichever machine cut
-# it. The local release used to upload as well, both with --clobber, and since archives are not
-# byte-reproducible two interleaved uploads could leave a tarball and a .sha256 from different
-# builders. The publish therefore necessarily happens AFTER the tag, so release_verify comes last
-# and waits for that upload.
+# The registry of this client is the GitHub release asset, and the release has exactly one
+# uploader: build_gh_release attaches the archive and its .sha256 that the test gate below built
+# and verified in the pinned toolchain image, in the same `gh release create` that publishes the
+# release - nothing is compiled after the tag, and no GitHub workflow builds or uploads anything.
+# release_verify comes last and checks what was published.
 release: ## Automate the entire release process (credential in GITHUB_GH_TOKEN; `make ondewo_release` reads it)
 	@echo "$(BLUE)[INFO]$(NC) Start Release"
 	make release_preflight
@@ -540,7 +542,7 @@ create_release_tag: ## Create Release Tag and push it to origin
 release_preflight: check_host_tools check_release_notes check_gh_token_valid check_version_unreleased ## Read-only release gate: host tools, release notes, token valid with push rights, version not yet released
 	@echo "$(GREEN)[SUCCESS]$(NC) release preflight passed for $(ONDEWO_VTSI_VERSION) - nothing was changed"
 
-# docker runs the proto compiler, the C++ toolchain when cmake is absent, and gh; perl slices the
+# docker runs the proto compiler, the C++ toolchain and gh; perl slices the
 # release notes. cmake, gh and sha256sum are NOT required on the host.
 check_host_tools: ## Assert the host tools the release needs exist: docker (with a reachable daemon), make, git, perl
 	@missing=""; \
@@ -623,17 +625,23 @@ check_release_notes: ## Assert RELEASE.md carries a non-empty entry headed exact
 
 # The guard is a prerequisite, not just a step of `release`, so that a hand-run
 # `make build_gh_release` cannot publish an empty release either. The notes reach gh on stdin.
-build_gh_release: check_release_notes check_release_credentials gh_image ## Create the GitHub release with the RELEASE.md notes (gh in GH_IMAGE)
+# Given files, `gh release create` creates the release as a draft, uploads them and only then
+# publishes it; if an upload fails it deletes the draft again, so a published release always
+# carries the archive and its .sha256. They are the ones the test gate of `release` built and
+# verified in dist/ - nothing is rebuilt here.
+build_gh_release: check_release_notes check_release_credentials gh_image ## Create the GitHub release with the RELEASE.md notes and the release archive + .sha256 attached (gh in GH_IMAGE)
+	@test -f $(PACKAGE_ARCHIVE) && test -f $(PACKAGE_ARCHIVE).sha256 || { \
+		echo "$(RED)[ERROR]$(NC) $(PACKAGE_ARCHIVE) or its .sha256 does not exist - run 'make test' first"; \
+		exit 1; \
+	}
 	@$(LOAD_RELEASE_CREDENTIALS); \
-	printf '%s\n' "$(CURRENT_RELEASE_NOTES)" | GH_TOKEN="$$GITHUB_GH_TOKEN" $(GH_RUN) \
-		gh release create --repo "$(GH_REPO_PATH)" "$(ONDEWO_VTSI_VERSION)" --notes-file - --title "Release ${ONDEWO_VTSI_VERSION}"
+	printf '%s\n' "$(CURRENT_RELEASE_NOTES)" | GH_TOKEN="$$GITHUB_GH_TOKEN" $(GH_RUN_WITH_PACKAGE) \
+		gh release create --repo "$(GH_REPO_PATH)" "$(ONDEWO_VTSI_VERSION)" --notes-file - --title "Release ${ONDEWO_VTSI_VERSION}" \
+		$(PACKAGE_ARCHIVE) $(PACKAGE_ARCHIVE).sha256
 
-# Read-only. The tag is on origin, the GitHub release has a non-empty body, and the archive the
-# release workflow attached downloads and passes `sha256sum -c` (tools/verify_release_asset.sh,
-# the same script release.yml runs after its upload; it waits up to 20 min for the asset and stops
-# at once if the tag's release run failed). VERIFY_ATTEMPTS / VERIFY_INTERVAL_S bound that wait
-# (`make release_verify VERIFY_ATTEMPTS=3 VERIFY_INTERVAL_S=10`, as the release driver runs it);
-# `-e NAME` without a value forwards them only when set, so the script's defaults apply otherwise.
+# Read-only. The tag is on origin, the GitHub release has a non-empty body, and the archive
+# build_gh_release attached downloads and passes `sha256sum -c` against the attached .sha256
+# (tools/verify_release_asset.sh).
 release_verify: check_release_credentials gh_image ## Verify the published release: tag on origin, non-empty notes, archive attached and matching its sha256
 	@git ls-remote --exit-code origin "refs/tags/$(ONDEWO_VTSI_VERSION)" >/dev/null || { \
 		echo "$(RED)[ERROR]$(NC) the tag $(ONDEWO_VTSI_VERSION) is not on origin"; \
@@ -641,8 +649,7 @@ release_verify: check_release_credentials gh_image ## Verify the published relea
 	}
 	@echo "$(GREEN)[SUCCESS]$(NC) refs/tags/$(ONDEWO_VTSI_VERSION) is on origin"
 	@$(LOAD_RELEASE_CREDENTIALS); \
-	GH_TOKEN="$$GITHUB_GH_TOKEN" docker run --rm -i --user "`id -u`:`id -g`" -e HOME=/tmp -e GH_TOKEN \
-		-e VERIFY_ATTEMPTS -e VERIFY_INTERVAL_S $(GH_IMAGE) \
+	GH_TOKEN="$$GITHUB_GH_TOKEN" docker run --rm -i --user "`id -u`:`id -g`" -e HOME=/tmp -e GH_TOKEN $(GH_IMAGE) \
 		sh -s -- "$(ONDEWO_VTSI_VERSION)" "$(GH_REPO_PATH)" "$(LIBRARY_NAME)" < tools/verify_release_asset.sh
 
 ########################################################
@@ -652,18 +659,15 @@ release_verify: check_release_credentials gh_image ## Verify the published relea
 # GitHub release. The GitHub release asset IS the package; the sibling clients' PyPI/npm chapters
 # sit in exactly this slot of their Makefiles.
 #
-#   make publish_dry_run   everything except the upload - no credentials, part of `make test`, so it
+#   make publish_dry_run   build and verify the archive - no credentials, part of `make test`, so it
 #                          runs in CI on every push and in `make release` before the first commit
-#   make upload_package    the upload itself - run ONLY by .github/workflows/release.yml from the tag
-#                          push, which makes the workflow this client's single uploader
+#   build_gh_release       (Release chapter) the release's only upload of that archive
 #   make release_verify    downloads what was attached and checks it with `sha256sum -c`
-#
-# There is no `make publish` any more: a second uploader next to the workflow raced it.
 
 # The credential-free packaging gate: if the archive cannot be built, or cannot be consumed once
 # extracted, that fails here rather than during a release.
 publish_dry_run: build_package verify_package ## Build the release archive and consume it after extraction - no credentials, uploads nothing
-	@echo "$(BLUE)[INFO]$(NC) the release workflow would attach $(PACKAGE_ARCHIVE) and $(PACKAGE_ARCHIVE).sha256"
+	@echo "$(BLUE)[INFO]$(NC) build_gh_release would attach $(PACKAGE_ARCHIVE) and $(PACKAGE_ARCHIVE).sha256"
 	@echo "$(GREEN)[SUCCESS]$(NC) Packaging dry-run complete - nothing was uploaded"
 
 build_package: ## Stage the install tree into dist/<library>-<version>-<platform>.tar.gz and checksum it
@@ -761,19 +765,6 @@ verify_package: ## Extract the release archive and consume it with find_package(
 	./$(PACKAGE_TEST_DIR)/build/package_consume
 	@rm -rf $(PACKAGE_TEST_DIR)
 	@echo "$(GREEN)[SUCCESS]$(NC) $(PACKAGE_NAME).tar.gz is consumable with find_package($(LIBRARY_NAME)) after extraction"
-
-# Run by .github/workflows/release.yml ONLY (the single uploader - see the Release chapter), with
-# the runner's gh and GH_TOKEN from the ONDEWO_GH_TOKEN repository secret in its environment; no
-# token is ever named on this command line. GH_TOKEN is exported to this one recipe because the
-# global `unexport` keeps it from every other one. --clobber so a re-run of the workflow after a
-# fixed build replaces its own asset instead of failing.
-upload_package: ## CI only (release.yml): attach the release archive and its checksum to the GitHub release
-	@test -f $(PACKAGE_ARCHIVE) || { \
-		echo "$(RED)[ERROR]$(NC) $(PACKAGE_ARCHIVE) does not exist - run 'make build_package' first"; \
-		exit 1; \
-	}
-	gh release upload --repo $(GH_REPO) --clobber "$(ONDEWO_VTSI_VERSION)" \
-		$(PACKAGE_ARCHIVE) $(PACKAGE_ARCHIVE).sha256
 
 ########################################################
 #		GITHUB

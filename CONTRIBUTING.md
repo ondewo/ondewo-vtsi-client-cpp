@@ -57,9 +57,12 @@ A change in either submodule reaches this client by bumping its pin in the Makef
 ```shell
 make setup_developer_environment_locally   ## Submodules + pre-commit hooks
 make build                                 ## Regenerate the stubs and build the library
-make test                                  ## check_build + the CMake consumption smoke test
+make test                                  ## Stub checks, the test suite, the smoke test and the packaging dry-run
 make precommit_hooks_run_all_files         ## Run every pre-commit hook over the whole tree
 ```
+
+The host needs only `make`, `git`, Docker and `perl` (plus `pre-commit` for the hooks): `make build` and
+`make test` run everything that needs CMake, protobuf/gRPC or GoogleTest inside the `toolchain.Dockerfile` image.
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat: …`, `fix(scope): …`,
 `docs: …`). Do **not** prepend the JIRA ticket yourself - the `giticket` pre-commit hook reads it from the

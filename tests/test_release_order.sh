@@ -11,9 +11,10 @@
 #        swallows a real failure;
 #     3. release_preflight checks host tools, release notes, token validity and that the version
 #        is unreleased; ondewo_release runs spc before anything is read;
-#     4. no `gh auth login` and no bare host `gh` anywhere except upload_package (run by the
-#        release workflow only), and `release` itself uploads nothing - the workflow is the single
-#        uploader;
+#     4. no `gh auth login` and no bare host `gh` anywhere; the release's single upload is the
+#        `gh release create` of build_gh_release, which attaches the archive and its .sha256 -
+#        no `gh release upload`, no --clobber - and that archive is built in the toolchain image
+#        (USE_DOCKER_TOOLCHAIN defaults to true);
 #     5. run_release_with_devops deletes its own clone before `$(MAKE) release` and has an EXIT
 #        trap for the failure paths;
 #     6. the proto compiler image carries a version tag and never sees the repository root as its
@@ -29,8 +30,6 @@
 #     9. a caller's DEVOPS_ACCOUNT_DIR is used as-is and left in place;
 #    11. standalone, check_release_credentials loads the token from DEVOPS_ACCOUNT_DIR without
 #        printing it, and refuses without one; `make -n` of the devops step clones nothing.
-#    12. `make release_verify VERIFY_ATTEMPTS=.. VERIFY_INTERVAL_S=..` hands both overrides into the
-#        container that runs tools/verify_release_asset.sh (docker and git are stubbed on PATH).
 #
 # Registered with CTest by tests/CMakeLists.txt; run by hand as:
 #   sh tests/test_release_order.sh <repository root>
@@ -129,19 +128,24 @@ static_out="$(perl -e '
   fail("ondewo_release must be `spc run_release_with_devops`, is: @od")
     unless "@od" eq "spc run_release_with_devops";
 
-  # 4. gh only in the pinned image; no login; release uploads nothing itself.
+  # 4. gh only in the pinned image; no login; one upload, in the gh call that creates the release.
   for my $t (sort keys %recipe) {
     for my $c (@{ $recipe{$t} }) {
       fail("$t: gh auth login stores the token on the host: $c") if $c =~ /gh auth login/;
-      next if $t eq "upload_package";
       (my $code = $c) =~ s/"[^"]*"//g;            # message text may say "gh"
       fail("$t: a bare host gh call (use \$(GH_RUN) gh ...): $c")
-        if $code =~ /(?:^|[\s;|&(])gh\s/ && $code !~ /\$\(GH_RUN\)\s+gh\s/;
-      fail("$t: --clobber upload outside upload_package: $c") if $c =~ /--clobber/ && $c !~ /^\@?echo/;
+        if $code =~ /(?:^|[\s;|&(])gh\s/ && $code !~ /\$\(GH_RUN(?:_WITH_PACKAGE)?\)\s+gh\s/;
+      fail("$t: a second upload next to build_gh_release: $c")
+        if $c =~ /gh release upload|--clobber/ && $c !~ /^\@?echo/;
     }
   }
-  fail("release uploads the archive itself (the release workflow is the single uploader)")
+  fail("release uploads the archive itself instead of through build_gh_release")
     if grep { /upload_package|\bpublish\b(?!_dry_run)/ } @rel;
+  my $ghr = join("\n", @{ $recipe{build_gh_release} || [] });
+  fail("build_gh_release does not attach \$(PACKAGE_ARCHIVE) and its .sha256 in its gh release create")
+    unless $ghr =~ /\$\(GH_RUN_WITH_PACKAGE\)\s+gh release create .*\$\(PACKAGE_ARCHIVE\) \$\(PACKAGE_ARCHIVE\)\.sha256/s;
+  fail("USE_DOCKER_TOOLCHAIN does not default to true - the attached archive must come from the toolchain image")
+    unless grep { /^USE_DOCKER_TOOLCHAIN\?=true$/ } @raw;
 
   # 5. The devops clone.
   my $devops = join("\n", @{ $recipe{run_release_with_devops} || [] });
@@ -275,36 +279,6 @@ out="$(cd "$sandbox/repo" && env -u DEVOPS_ACCOUNT_DIR -u GITHUB_GH_TOKEN TMPDIR
 [ "$rc" -eq 0 ] || fail "make -n run_release_with_devops failed ($rc) - did it try to clone?: $out"
 case "$out" in *"dry run (make -n)"*) ;; *) fail "make -n run_release_with_devops did not take the dry-run path: $out" ;; esac
 tmp_is_empty || fail "make -n run_release_with_devops created a clone directory"
-
-# 12. command-line overrides of the verify wait reach the container. The docker stub prints, for
-#     every `-e NAME` of a `docker run`, the value docker would copy into the container - but only
-#     for VERIFY_*, never the token; the git stub answers `ls-remote` as if the tag existed.
-mkdir -p "$sandbox/bin" "$sandbox/repo/tools"
-cat > "$sandbox/bin/docker" <<'EOF'
-#!/bin/sh
-[ "$1" = "run" ] || exit 0
-while [ $# -gt 0 ]; do
-  if [ "$1" = "-e" ]; then
-    case "$2" in
-      VERIFY_*) eval "value=\${$2-unset}"; printf 'FORWARDED %s=[%s]\n' "$2" "$value" ;;
-    esac
-    shift
-  fi
-  shift
-done
-cat >/dev/null
-EOF
-printf '#!/bin/sh\nexit 0\n' > "$sandbox/bin/git"
-chmod +x "$sandbox/bin/docker" "$sandbox/bin/git"
-: > "$sandbox/repo/tools/verify_release_asset.sh"
-rc=0
-out="$(cd "$sandbox/repo" && env -u GITHUB_GH_TOKEN -u VERIFY_ATTEMPTS -u VERIFY_INTERVAL_S PATH="$sandbox/bin:$PATH" \
-  DEVOPS_ACCOUNT_DIR="$sandbox/fixture" \
-  make --no-print-directory release_verify VERIFY_ATTEMPTS=7 VERIFY_INTERVAL_S=4 2>&1)" || rc=$?
-[ "$rc" -eq 0 ] || fail "release_verify with stubbed docker/git failed ($rc): $out"
-case "$out" in *"FORWARDED VERIFY_ATTEMPTS=[7]"*) ;; *) fail "VERIFY_ATTEMPTS=7 on the command line does not reach the verify container: $out" ;; esac
-case "$out" in *"FORWARDED VERIFY_INTERVAL_S=[4]"*) ;; *) fail "VERIFY_INTERVAL_S=4 on the command line does not reach the verify container: $out" ;; esac
-no_token_printed "release_verify overrides"
 
 [ "$failures" -eq 0 ] || { echo "${failures} release-order check(s) failed" >&2; exit 1; }
 echo "release order OK: preflight -> build -> test -> commit -> push -> branch -> tag -> GitHub release -> verify; devops clone deleted before release and on every failure"

@@ -1,14 +1,19 @@
 # Test suite
 
-GoogleTest/CTest suite over the **committed** stubs in `api/`. It needs no Docker, no proto
-compiler and neither submodule — it builds and exercises the code that is in this repository.
+GoogleTest/CTest suite over the **committed** stubs in `api/`. It needs no proto compiler and
+neither submodule — it builds and exercises the code that is in this repository.
 
 ```bash
 make build_library   # compile + install the client package into the repo root
 make unit_test       # build and run the suite
 make coverage        # same, under gcov, failing below COVERAGE_MIN % line coverage
-make test            # check_stubs -> check_build -> unit_test -> smoke_test
+make test            # check_stubs -> check_build -> unit_test -> smoke_test -> publish_dry_run
 ```
+
+The first three run natively and need CMake, protobuf/gRPC 3.21.x and GoogleTest on the machine,
+plus gcovr for `make coverage` (as in CI). `make test` needs only Docker: it runs `unit_test`,
+`smoke_test` and `publish_dry_run` in the `toolchain.Dockerfile` image, against the library `make build`
+(or `make in_toolchain_build_library`) installed.
 
 ## Layout
 
@@ -17,7 +22,7 @@ make test            # check_stubs -> check_build -> unit_test -> smoke_test
 | `product_config.{h,cc}` | **yes** | The expectation tables: services, a slice of the RPC surface, the sweep floors; the proto file list is derived from `public-api.h` by `CMakeLists.txt` |
 | `descriptor_probe.{h,cc}` | no | Reflection helpers over the generated descriptor pool |
 | `test_generated_stubs.cc` | no | Pool-wide assertions driven entirely by `product_config.cc` |
-| `test_release_makefile_hygiene.sh` | no | CTest case: release credentials never reach a process argv (Makefile recipes, `docker run -e`, `make release`, workflow `run:` scripts) |
+| `test_release_makefile_hygiene.sh` | no | CTest case: release credentials never reach a process argv (Makefile recipes, `docker run -e`, `make release`), and no workflow reads a repository secret |
 | `test_release_notes.sh` | no | CTest case: `RELEASE.md` headings, `*****` separators and the Makefile's anchored release-notes slice (the GitHub release body) |
 | `test_release_order.sh` | no | CTest case: the release order (preflight -> build -> test -> commit -> push -> branch -> tag -> GitHub release -> verify), and - behaviourally - that the devops-accounts clone is deleted before the release and on every failure |
 | `test_keycloak.cc` | no | The Keycloak token provider (`client/ondewo/client/keycloak.h`) and its libcurl transport: the cross-SDK test catalogue T01-T62 on a fake token endpoint and clock, plus the bearer header on the wire and the transport on loopback. A binary of its own, built WITH exceptions and linked with libcurl |
