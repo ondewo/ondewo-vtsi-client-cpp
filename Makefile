@@ -151,7 +151,7 @@ DEVOPS_ACCOUNT_GIT=ondewo-devops-accounts
 # name an existing clone: cloned into a fresh `mktemp -d` OUTSIDE the repository - never into a
 # directory that is mounted into a container - and deleted again before `$(MAKE) release` starts.
 # Overridable only so tests/test_release_order.sh can feed a fixture instead of the real repo.
-DEVOPS_ACCOUNT_CLONE=git clone -q --depth 1 git@bitbucket.org:ondewo/$(DEVOPS_ACCOUNT_GIT).git
+DEVOPS_ACCOUNT_CLONE=git clone -q --depth 1 git@ssh.bitbucket.org:ondewo/$(DEVOPS_ACCOUNT_GIT).git
 
 # The GitHub CLI runs in a pinned image (gh.Dockerfile), so the release host needs no gh at all.
 # The token reaches it per call - `GH_TOKEN="$$GITHUB_GH_TOKEN" $(GH_RUN) gh ...` puts it into the
