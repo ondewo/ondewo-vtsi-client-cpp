@@ -1121,6 +1121,7 @@ PROTOBUF_CONSTEXPR SessionStep::SessionStep(
   , /*decltype(_impl_.created_at_)*/nullptr
   , /*decltype(_impl_.modified_at_)*/nullptr
   , /*decltype(_impl_.llm_telemetry_report_)*/nullptr
+  , /*decltype(_impl_.interruption_)*/nullptr
   , /*decltype(_impl_._cached_size_)*/{}} {}
 struct SessionStepDefaultTypeInternal {
   PROTOBUF_CONSTEXPR SessionStepDefaultTypeInternal()
@@ -1131,6 +1132,30 @@ struct SessionStepDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 SessionStepDefaultTypeInternal _SessionStep_default_instance_;
+PROTOBUF_CONSTEXPR SessionStepInterruption::SessionStepInterruption(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.tools_in_flight_)*/{}
+  , /*decltype(_impl_.generated_text_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.interrupted_)*/false
+  , /*decltype(_impl_.cancelled_)*/false
+  , /*decltype(_impl_.phase_)*/0
+  , /*decltype(_impl_.turn_interruption_reason_)*/0
+  , /*decltype(_impl_.heard_report_revision_)*/0
+  , /*decltype(_impl_.heard_text_precision_)*/0
+  , /*decltype(_impl_.heard_char_count_)*/0
+  , /*decltype(_impl_.total_char_count_)*/0
+  , /*decltype(_impl_.skipped_sip_trigger_count_)*/0
+  , /*decltype(_impl_.caller_overlap_duration_in_s_)*/0
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct SessionStepInterruptionDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR SessionStepInterruptionDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~SessionStepInterruptionDefaultTypeInternal() {}
+  union {
+    SessionStepInterruption _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 SessionStepInterruptionDefaultTypeInternal _SessionStepInterruption_default_instance_;
 PROTOBUF_CONSTEXPR GetSessionStepRequest::GetSessionStepRequest(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_.name_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
@@ -2602,8 +2627,8 @@ struct GetAudioFileOfSessionRequestDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 GetAudioFileOfSessionRequestDefaultTypeInternal _GetAudioFileOfSessionRequest_default_instance_;
 }  // namespace nlu
 }  // namespace ondewo
-static ::_pb::Metadata file_level_metadata_ondewo_2fnlu_2fsession_2eproto[147];
-static const ::_pb::EnumDescriptor* file_level_enum_descriptors_ondewo_2fnlu_2fsession_2eproto[23];
+static ::_pb::Metadata file_level_metadata_ondewo_2fnlu_2fsession_2eproto[148];
+static const ::_pb::EnumDescriptor* file_level_enum_descriptors_ondewo_2fnlu_2fsession_2eproto[24];
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_ondewo_2fnlu_2fsession_2eproto = nullptr;
 
 const uint32_t TableStruct_ondewo_2fnlu_2fsession_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
@@ -3454,6 +3479,25 @@ const uint32_t TableStruct_ondewo_2fnlu_2fsession_2eproto::offsets[] PROTOBUF_SE
   PROTOBUF_FIELD_OFFSET(::ondewo::nlu::SessionStep, _impl_.modified_by_),
   PROTOBUF_FIELD_OFFSET(::ondewo::nlu::SessionStep, _impl_.audio_file_resources_),
   PROTOBUF_FIELD_OFFSET(::ondewo::nlu::SessionStep, _impl_.llm_telemetry_report_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::nlu::SessionStep, _impl_.interruption_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::ondewo::nlu::SessionStepInterruption, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::ondewo::nlu::SessionStepInterruption, _impl_.interrupted_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::nlu::SessionStepInterruption, _impl_.cancelled_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::nlu::SessionStepInterruption, _impl_.phase_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::nlu::SessionStepInterruption, _impl_.turn_interruption_reason_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::nlu::SessionStepInterruption, _impl_.heard_report_revision_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::nlu::SessionStepInterruption, _impl_.heard_text_precision_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::nlu::SessionStepInterruption, _impl_.heard_char_count_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::nlu::SessionStepInterruption, _impl_.total_char_count_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::nlu::SessionStepInterruption, _impl_.generated_text_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::nlu::SessionStepInterruption, _impl_.tools_in_flight_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::nlu::SessionStepInterruption, _impl_.skipped_sip_trigger_count_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::nlu::SessionStepInterruption, _impl_.caller_overlap_duration_in_s_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::ondewo::nlu::GetSessionStepRequest, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -4483,95 +4527,96 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 808, -1, -1, sizeof(::ondewo::nlu::EventInput)},
   { 817, -1, -1, sizeof(::ondewo::nlu::Session)},
   { 830, -1, -1, sizeof(::ondewo::nlu::SessionStep)},
-  { 847, -1, -1, sizeof(::ondewo::nlu::GetSessionStepRequest)},
-  { 855, -1, -1, sizeof(::ondewo::nlu::UpdateSessionStepRequest)},
-  { 864, -1, -1, sizeof(::ondewo::nlu::DeleteSessionStepRequest)},
-  { 871, -1, -1, sizeof(::ondewo::nlu::CreateSessionStepRequest)},
-  { 880, -1, -1, sizeof(::ondewo::nlu::ListSessionsRequest)},
-  { 891, -1, -1, sizeof(::ondewo::nlu::ContextFilter)},
-  { 901, -1, -1, sizeof(::ondewo::nlu::SessionFilter)},
-  { 956, -1, -1, sizeof(::ondewo::nlu::SessionInfo_ContextSteps)},
-  { 963, -1, -1, sizeof(::ondewo::nlu::SessionInfo)},
-  { 1002, -1, -1, sizeof(::ondewo::nlu::ListSessionsResponse)},
-  { 1010, -1, -1, sizeof(::ondewo::nlu::GetSessionRequest)},
-  { 1019, -1, -1, sizeof(::ondewo::nlu::CreateSessionRequest)},
-  { 1029, -1, -1, sizeof(::ondewo::nlu::DeleteSessionRequest)},
-  { 1036, -1, -1, sizeof(::ondewo::nlu::CreateSessionReviewRequest)},
-  { 1046, -1, -1, sizeof(::ondewo::nlu::SessionReview)},
-  { 1058, -1, -1, sizeof(::ondewo::nlu::SessionReviewStep)},
-  { 1078, -1, -1, sizeof(::ondewo::nlu::DetectedIntent)},
-  { 1089, -1, -1, sizeof(::ondewo::nlu::ListSessionLabelsRequest)},
-  { 1096, -1, -1, sizeof(::ondewo::nlu::ListSessionLabelsOfAllSessionsRequest)},
-  { 1105, -1, -1, sizeof(::ondewo::nlu::ListSessionLabelsResponse)},
-  { 1112, -1, -1, sizeof(::ondewo::nlu::ListLanguageCodesOfAllSessionsRequest)},
-  { 1121, -1, -1, sizeof(::ondewo::nlu::ListLanguageCodesResponse)},
-  { 1128, -1, -1, sizeof(::ondewo::nlu::ListMatchedIntentsOfAllSessionsRequest)},
-  { 1137, -1, -1, sizeof(::ondewo::nlu::ListMatchedIntentsResponse)},
-  { 1144, -1, -1, sizeof(::ondewo::nlu::ListMatchedEntityTypesOfAllSessionsRequest)},
-  { 1153, -1, -1, sizeof(::ondewo::nlu::ListMatchedEntityTypesResponse)},
-  { 1160, -1, -1, sizeof(::ondewo::nlu::ListUserIdsOfAllSessionsRequest)},
-  { 1169, -1, -1, sizeof(::ondewo::nlu::ListUserIdsResponse)},
-  { 1176, -1, -1, sizeof(::ondewo::nlu::ListIdentifiedUserIdsOfAllSessionsRequest)},
-  { 1185, -1, -1, sizeof(::ondewo::nlu::ListIdentifiedUserIdsResponse)},
-  { 1192, -1, -1, sizeof(::ondewo::nlu::ListTagsOfAllSessionsRequest)},
-  { 1201, -1, -1, sizeof(::ondewo::nlu::ListTagsResponse)},
-  { 1208, -1, -1, sizeof(::ondewo::nlu::ListInputContextsOfAllSessionsRequest)},
-  { 1217, -1, -1, sizeof(::ondewo::nlu::ListInputContextsResponse)},
-  { 1224, -1, -1, sizeof(::ondewo::nlu::ListOutputContextsOfAllSessionsRequest)},
-  { 1233, -1, -1, sizeof(::ondewo::nlu::ListOutputContextsResponse)},
-  { 1240, -1, -1, sizeof(::ondewo::nlu::ListPlatformsOfAllSessionsRequest)},
-  { 1249, -1, -1, sizeof(::ondewo::nlu::ListPlatformsResponse)},
-  { 1256, -1, -1, sizeof(::ondewo::nlu::ListAccountIdsOfAllSessionsRequest)},
-  { 1265, -1, -1, sizeof(::ondewo::nlu::ListAccountIdsResponse)},
-  { 1272, -1, -1, sizeof(::ondewo::nlu::ListPropertyIdsOfAllSessionsRequest)},
-  { 1280, -1, -1, sizeof(::ondewo::nlu::ListPropertyIdsResponse)},
-  { 1287, -1, -1, sizeof(::ondewo::nlu::ListDatastreamIdsOfAllSessionsRequest)},
-  { 1295, -1, -1, sizeof(::ondewo::nlu::ListDatastreamIdsResponse)},
-  { 1302, -1, -1, sizeof(::ondewo::nlu::ListOriginIdsOfAllSessionsRequest)},
-  { 1311, -1, -1, sizeof(::ondewo::nlu::ListOriginIdsResponse)},
-  { 1318, -1, -1, sizeof(::ondewo::nlu::AddSessionLabelsRequest)},
-  { 1326, -1, -1, sizeof(::ondewo::nlu::DeleteSessionLabelsRequest)},
-  { 1334, -1, -1, sizeof(::ondewo::nlu::AddSessionCommentRequest)},
-  { 1342, -1, -1, sizeof(::ondewo::nlu::DeleteSessionCommentsRequest)},
-  { 1350, -1, -1, sizeof(::ondewo::nlu::UpdateSessionCommentsRequest)},
-  { 1358, 1368, -1, sizeof(::ondewo::nlu::ListSessionCommentsRequest)},
-  { 1372, 1383, -1, sizeof(::ondewo::nlu::ListSessionCommentsOfAllSessionsRequest)},
-  { 1388, -1, -1, sizeof(::ondewo::nlu::ListSessionCommentsResponse)},
-  { 1396, 1421, -1, sizeof(::ondewo::nlu::SessionFeedback)},
-  { 1440, -1, -1, sizeof(::ondewo::nlu::AddSessionFeedbackRequest)},
-  { 1448, -1, -1, sizeof(::ondewo::nlu::AddSessionStepFeedbackRequest)},
-  { 1457, -1, -1, sizeof(::ondewo::nlu::GetSessionFeedbackRequest)},
-  { 1465, -1, -1, sizeof(::ondewo::nlu::UpdateSessionFeedbackRequest)},
-  { 1473, -1, -1, sizeof(::ondewo::nlu::DeleteSessionFeedbackRequest)},
-  { 1480, -1, -1, sizeof(::ondewo::nlu::ListSessionFeedbackRequest)},
-  { 1489, -1, -1, sizeof(::ondewo::nlu::ListSessionFeedbackOfAllSessionsRequest)},
-  { 1501, -1, -1, sizeof(::ondewo::nlu::ListSessionFeedbackResponse)},
-  { 1510, 1528, -1, sizeof(::ondewo::nlu::FeedbackFilter)},
-  { 1540, -1, -1, sizeof(::ondewo::nlu::FeedbackBreakdownBucket)},
-  { 1550, -1, -1, sizeof(::ondewo::nlu::FeedbackStatistics)},
-  { 1572, -1, -1, sizeof(::ondewo::nlu::GetFeedbackStatisticsRequest)},
-  { 1583, -1, -1, sizeof(::ondewo::nlu::GetFeedbackStatisticsResponse)},
-  { 1590, -1, -1, sizeof(::ondewo::nlu::FeedbackTimeSeriesBucket)},
-  { 1601, -1, -1, sizeof(::ondewo::nlu::GetFeedbackStatisticsTimeSeriesRequest)},
-  { 1617, -1, -1, sizeof(::ondewo::nlu::GetFeedbackStatisticsTimeSeriesResponse)},
-  { 1624, -1, -1, sizeof(::ondewo::nlu::ListSessionReviewsRequest)},
-  { 1633, -1, -1, sizeof(::ondewo::nlu::ListSessionReviewsResponse)},
-  { 1641, -1, -1, sizeof(::ondewo::nlu::GetSessionReviewRequest)},
-  { 1650, -1, -1, sizeof(::ondewo::nlu::GetLatestSessionReviewRequest)},
-  { 1659, -1, -1, sizeof(::ondewo::nlu::FileResource)},
-  { 1670, -1, -1, sizeof(::ondewo::nlu::DocumentFileResource)},
-  { 1683, -1, -1, sizeof(::ondewo::nlu::ImageFileResource)},
-  { 1696, -1, -1, sizeof(::ondewo::nlu::AudioFileResource)},
-  { 1714, -1, -1, sizeof(::ondewo::nlu::VideoFileResource)},
-  { 1730, -1, -1, sizeof(::ondewo::nlu::GetAudioFilesRequest)},
-  { 1742, -1, -1, sizeof(::ondewo::nlu::GetAudioFilesResponse)},
-  { 1751, -1, -1, sizeof(::ondewo::nlu::AddAudioFilesRequest)},
-  { 1761, -1, -1, sizeof(::ondewo::nlu::AddAudioFilesResponse)},
-  { 1769, -1, -1, sizeof(::ondewo::nlu::DeleteAudioFilesRequest)},
-  { 1777, -1, -1, sizeof(::ondewo::nlu::DeleteAudioFilesResponse)},
-  { 1785, -1, -1, sizeof(::ondewo::nlu::ListAudioFilesRequest)},
-  { 1797, -1, -1, sizeof(::ondewo::nlu::ListAudioFilesResponse)},
-  { 1806, -1, -1, sizeof(::ondewo::nlu::GetAudioFileOfSessionRequest)},
+  { 848, -1, -1, sizeof(::ondewo::nlu::SessionStepInterruption)},
+  { 866, -1, -1, sizeof(::ondewo::nlu::GetSessionStepRequest)},
+  { 874, -1, -1, sizeof(::ondewo::nlu::UpdateSessionStepRequest)},
+  { 883, -1, -1, sizeof(::ondewo::nlu::DeleteSessionStepRequest)},
+  { 890, -1, -1, sizeof(::ondewo::nlu::CreateSessionStepRequest)},
+  { 899, -1, -1, sizeof(::ondewo::nlu::ListSessionsRequest)},
+  { 910, -1, -1, sizeof(::ondewo::nlu::ContextFilter)},
+  { 920, -1, -1, sizeof(::ondewo::nlu::SessionFilter)},
+  { 975, -1, -1, sizeof(::ondewo::nlu::SessionInfo_ContextSteps)},
+  { 982, -1, -1, sizeof(::ondewo::nlu::SessionInfo)},
+  { 1021, -1, -1, sizeof(::ondewo::nlu::ListSessionsResponse)},
+  { 1029, -1, -1, sizeof(::ondewo::nlu::GetSessionRequest)},
+  { 1038, -1, -1, sizeof(::ondewo::nlu::CreateSessionRequest)},
+  { 1048, -1, -1, sizeof(::ondewo::nlu::DeleteSessionRequest)},
+  { 1055, -1, -1, sizeof(::ondewo::nlu::CreateSessionReviewRequest)},
+  { 1065, -1, -1, sizeof(::ondewo::nlu::SessionReview)},
+  { 1077, -1, -1, sizeof(::ondewo::nlu::SessionReviewStep)},
+  { 1097, -1, -1, sizeof(::ondewo::nlu::DetectedIntent)},
+  { 1108, -1, -1, sizeof(::ondewo::nlu::ListSessionLabelsRequest)},
+  { 1115, -1, -1, sizeof(::ondewo::nlu::ListSessionLabelsOfAllSessionsRequest)},
+  { 1124, -1, -1, sizeof(::ondewo::nlu::ListSessionLabelsResponse)},
+  { 1131, -1, -1, sizeof(::ondewo::nlu::ListLanguageCodesOfAllSessionsRequest)},
+  { 1140, -1, -1, sizeof(::ondewo::nlu::ListLanguageCodesResponse)},
+  { 1147, -1, -1, sizeof(::ondewo::nlu::ListMatchedIntentsOfAllSessionsRequest)},
+  { 1156, -1, -1, sizeof(::ondewo::nlu::ListMatchedIntentsResponse)},
+  { 1163, -1, -1, sizeof(::ondewo::nlu::ListMatchedEntityTypesOfAllSessionsRequest)},
+  { 1172, -1, -1, sizeof(::ondewo::nlu::ListMatchedEntityTypesResponse)},
+  { 1179, -1, -1, sizeof(::ondewo::nlu::ListUserIdsOfAllSessionsRequest)},
+  { 1188, -1, -1, sizeof(::ondewo::nlu::ListUserIdsResponse)},
+  { 1195, -1, -1, sizeof(::ondewo::nlu::ListIdentifiedUserIdsOfAllSessionsRequest)},
+  { 1204, -1, -1, sizeof(::ondewo::nlu::ListIdentifiedUserIdsResponse)},
+  { 1211, -1, -1, sizeof(::ondewo::nlu::ListTagsOfAllSessionsRequest)},
+  { 1220, -1, -1, sizeof(::ondewo::nlu::ListTagsResponse)},
+  { 1227, -1, -1, sizeof(::ondewo::nlu::ListInputContextsOfAllSessionsRequest)},
+  { 1236, -1, -1, sizeof(::ondewo::nlu::ListInputContextsResponse)},
+  { 1243, -1, -1, sizeof(::ondewo::nlu::ListOutputContextsOfAllSessionsRequest)},
+  { 1252, -1, -1, sizeof(::ondewo::nlu::ListOutputContextsResponse)},
+  { 1259, -1, -1, sizeof(::ondewo::nlu::ListPlatformsOfAllSessionsRequest)},
+  { 1268, -1, -1, sizeof(::ondewo::nlu::ListPlatformsResponse)},
+  { 1275, -1, -1, sizeof(::ondewo::nlu::ListAccountIdsOfAllSessionsRequest)},
+  { 1284, -1, -1, sizeof(::ondewo::nlu::ListAccountIdsResponse)},
+  { 1291, -1, -1, sizeof(::ondewo::nlu::ListPropertyIdsOfAllSessionsRequest)},
+  { 1299, -1, -1, sizeof(::ondewo::nlu::ListPropertyIdsResponse)},
+  { 1306, -1, -1, sizeof(::ondewo::nlu::ListDatastreamIdsOfAllSessionsRequest)},
+  { 1314, -1, -1, sizeof(::ondewo::nlu::ListDatastreamIdsResponse)},
+  { 1321, -1, -1, sizeof(::ondewo::nlu::ListOriginIdsOfAllSessionsRequest)},
+  { 1330, -1, -1, sizeof(::ondewo::nlu::ListOriginIdsResponse)},
+  { 1337, -1, -1, sizeof(::ondewo::nlu::AddSessionLabelsRequest)},
+  { 1345, -1, -1, sizeof(::ondewo::nlu::DeleteSessionLabelsRequest)},
+  { 1353, -1, -1, sizeof(::ondewo::nlu::AddSessionCommentRequest)},
+  { 1361, -1, -1, sizeof(::ondewo::nlu::DeleteSessionCommentsRequest)},
+  { 1369, -1, -1, sizeof(::ondewo::nlu::UpdateSessionCommentsRequest)},
+  { 1377, 1387, -1, sizeof(::ondewo::nlu::ListSessionCommentsRequest)},
+  { 1391, 1402, -1, sizeof(::ondewo::nlu::ListSessionCommentsOfAllSessionsRequest)},
+  { 1407, -1, -1, sizeof(::ondewo::nlu::ListSessionCommentsResponse)},
+  { 1415, 1440, -1, sizeof(::ondewo::nlu::SessionFeedback)},
+  { 1459, -1, -1, sizeof(::ondewo::nlu::AddSessionFeedbackRequest)},
+  { 1467, -1, -1, sizeof(::ondewo::nlu::AddSessionStepFeedbackRequest)},
+  { 1476, -1, -1, sizeof(::ondewo::nlu::GetSessionFeedbackRequest)},
+  { 1484, -1, -1, sizeof(::ondewo::nlu::UpdateSessionFeedbackRequest)},
+  { 1492, -1, -1, sizeof(::ondewo::nlu::DeleteSessionFeedbackRequest)},
+  { 1499, -1, -1, sizeof(::ondewo::nlu::ListSessionFeedbackRequest)},
+  { 1508, -1, -1, sizeof(::ondewo::nlu::ListSessionFeedbackOfAllSessionsRequest)},
+  { 1520, -1, -1, sizeof(::ondewo::nlu::ListSessionFeedbackResponse)},
+  { 1529, 1547, -1, sizeof(::ondewo::nlu::FeedbackFilter)},
+  { 1559, -1, -1, sizeof(::ondewo::nlu::FeedbackBreakdownBucket)},
+  { 1569, -1, -1, sizeof(::ondewo::nlu::FeedbackStatistics)},
+  { 1591, -1, -1, sizeof(::ondewo::nlu::GetFeedbackStatisticsRequest)},
+  { 1602, -1, -1, sizeof(::ondewo::nlu::GetFeedbackStatisticsResponse)},
+  { 1609, -1, -1, sizeof(::ondewo::nlu::FeedbackTimeSeriesBucket)},
+  { 1620, -1, -1, sizeof(::ondewo::nlu::GetFeedbackStatisticsTimeSeriesRequest)},
+  { 1636, -1, -1, sizeof(::ondewo::nlu::GetFeedbackStatisticsTimeSeriesResponse)},
+  { 1643, -1, -1, sizeof(::ondewo::nlu::ListSessionReviewsRequest)},
+  { 1652, -1, -1, sizeof(::ondewo::nlu::ListSessionReviewsResponse)},
+  { 1660, -1, -1, sizeof(::ondewo::nlu::GetSessionReviewRequest)},
+  { 1669, -1, -1, sizeof(::ondewo::nlu::GetLatestSessionReviewRequest)},
+  { 1678, -1, -1, sizeof(::ondewo::nlu::FileResource)},
+  { 1689, -1, -1, sizeof(::ondewo::nlu::DocumentFileResource)},
+  { 1702, -1, -1, sizeof(::ondewo::nlu::ImageFileResource)},
+  { 1715, -1, -1, sizeof(::ondewo::nlu::AudioFileResource)},
+  { 1733, -1, -1, sizeof(::ondewo::nlu::VideoFileResource)},
+  { 1749, -1, -1, sizeof(::ondewo::nlu::GetAudioFilesRequest)},
+  { 1761, -1, -1, sizeof(::ondewo::nlu::GetAudioFilesResponse)},
+  { 1770, -1, -1, sizeof(::ondewo::nlu::AddAudioFilesRequest)},
+  { 1780, -1, -1, sizeof(::ondewo::nlu::AddAudioFilesResponse)},
+  { 1788, -1, -1, sizeof(::ondewo::nlu::DeleteAudioFilesRequest)},
+  { 1796, -1, -1, sizeof(::ondewo::nlu::DeleteAudioFilesResponse)},
+  { 1804, -1, -1, sizeof(::ondewo::nlu::ListAudioFilesRequest)},
+  { 1816, -1, -1, sizeof(::ondewo::nlu::ListAudioFilesResponse)},
+  { 1825, -1, -1, sizeof(::ondewo::nlu::GetAudioFileOfSessionRequest)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -4633,6 +4678,7 @@ static const ::_pb::Message* const file_default_instances[] = {
   &::ondewo::nlu::_EventInput_default_instance_._instance,
   &::ondewo::nlu::_Session_default_instance_._instance,
   &::ondewo::nlu::_SessionStep_default_instance_._instance,
+  &::ondewo::nlu::_SessionStepInterruption_default_instance_._instance,
   &::ondewo::nlu::_GetSessionStepRequest_default_instance_._instance,
   &::ondewo::nlu::_UpdateSessionStepRequest_default_instance_._instance,
   &::ondewo::nlu::_DeleteSessionStepRequest_default_instance_._instance,
@@ -5118,7 +5164,7 @@ const char descriptor_table_protodef_ondewo_2fnlu_2fsession_2eproto[] PROTOBUF_S
   "mp\022/\n\013modified_at\030\005 \001(\0132\032.google.protobu"
   "f.Timestamp\022\022\n\ncreated_by\030\006 \001(\t\022\023\n\013modif"
   "ied_by\030\007 \001(\t\"<\n\004View\022\024\n\020VIEW_UNSPECIFIED"
-  "\020\000\022\r\n\tVIEW_FULL\020\001\022\017\n\013VIEW_SPARSE\020\002\"\370\003\n\013S"
+  "\020\000\022\r\n\tVIEW_FULL\020\001\022\017\n\013VIEW_SPARSE\020\002\"\263\004\n\013S"
   "essionStep\022\014\n\004name\030\001 \001(\t\022>\n\025detect_inten"
   "t_request\030\002 \001(\0132\037.ondewo.nlu.DetectInten"
   "tRequest\022@\n\026detect_intent_response\030\003 \001(\013"
@@ -5131,720 +5177,739 @@ const char descriptor_table_protodef_ondewo_2fnlu_2fsession_2eproto[] PROTOBUF_S
   "\013modified_by\030\t \001(\t\022;\n\024audio_file_resourc"
   "es\030\n \003(\0132\035.ondewo.nlu.AudioFileResource\022"
   "<\n\024llm_telemetry_report\030\013 \001(\0132\036.ondewo.n"
-  "lu.LlmTelemetryReport\"U\n\025GetSessionStepR"
-  "equest\022\014\n\004name\030\001 \001(\t\022.\n\nfield_mask\030\002 \001(\013"
-  "2\032.google.protobuf.FieldMask\"\252\001\n\030UpdateS"
-  "essionStepRequest\022-\n\014session_step\030\001 \001(\0132"
-  "\027.ondewo.nlu.SessionStep\022/\n\013update_mask\030"
-  "\002 \001(\0132\032.google.protobuf.FieldMask\022.\n\nfie"
-  "ld_mask\030\003 \001(\0132\032.google.protobuf.FieldMas"
-  "k\"(\n\030DeleteSessionStepRequest\022\014\n\004name\030\001 "
-  "\001(\t\"\215\001\n\030CreateSessionStepRequest\022\022\n\nsess"
-  "ion_id\030\001 \001(\t\022-\n\014session_step\030\002 \001(\0132\027.ond"
-  "ewo.nlu.SessionStep\022.\n\nfield_mask\030\003 \001(\0132"
-  "\032.google.protobuf.FieldMask\"\314\001\n\023ListSess"
-  "ionsRequest\022\016\n\006parent\030\001 \001(\t\022.\n\014session_v"
-  "iew\030\002 \001(\0162\030.ondewo.nlu.Session.View\022\022\n\np"
-  "age_token\030\004 \001(\t\0221\n\016session_filter\030\005 \001(\0132"
-  "\031.ondewo.nlu.SessionFilter\022.\n\nfield_mask"
-  "\030\006 \001(\0132\032.google.protobuf.FieldMask\"s\n\rCo"
-  "ntextFilter\022\024\n\014context_name\030\001 \001(\t\022\013\n\003key"
-  "\030\002 \001(\t\022\r\n\005value\030\003 \001(\t\0220\n\010operator\030\004 \001(\0162"
-  "\036.ondewo.nlu.ComparisonOperator\"\325\r\n\rSess"
-  "ionFilter\022\026\n\016language_codes\030\001 \003(\t\022+\n\017mat"
-  "ched_intents\030\002 \003(\0132\022.ondewo.nlu.Intent\0224"
-  "\n\024matched_entity_types\030\003 \003(\0132\026.ondewo.nl"
-  "u.EntityType\022\"\n\032min_intents_confidence_m"
-  "in\030\004 \001(\002\022\"\n\032min_intents_confidence_max\030\005"
-  " \001(\002\022\'\n\037min_entity_types_confidence_min\030"
-  "\006 \001(\002\022\'\n\037min_entity_types_confidence_max"
-  "\030\007 \001(\002\022\020\n\010earliest\030\010 \001(\001\022\016\n\006latest\030\t \001(\001"
-  "\022\030\n\020min_number_turns\030\n \001(\005\022\030\n\020max_number"
-  "_turns\030\013 \001(\005\022\016\n\006labels\030\014 \003(\t\022\020\n\010user_ids"
-  "\030\r \003(\t\022\023\n\013intent_tags\030\016 \003(\t\022\023\n\013session_i"
-  "ds\030\017 \003(\t\022+\n\016input_contexts\030\020 \003(\0132\023.ondew"
-  "o.nlu.Context\022,\n\017output_contexts\030\021 \003(\0132\023"
-  ".ondewo.nlu.Context\022\031\n\021duration_in_s_min"
-  "\030\022 \001(\002\022\031\n\021duration_in_s_max\030\023 \001(\002\022\031\n\021dur"
-  "ation_in_m_min\030\024 \001(\002\022\031\n\021duration_in_m_ma"
-  "x\030\025 \001(\002\022!\n\031duration_in_m_rounded_min\030\026 \001"
-  "(\002\022!\n\031duration_in_m_rounded_max\030\027 \001(\002\022)\n"
-  "!duration_interval_15s_rounded_min\030\030 \001(\002"
-  "\022)\n!duration_interval_15s_rounded_max\030\031 "
-  "\001(\002\022)\n!duration_interval_30s_rounded_min"
-  "\030\032 \001(\002\022)\n!duration_interval_30s_rounded_"
-  "max\030\033 \001(\002\022)\n!duration_interval_45s_round"
-  "ed_min\030\034 \001(\002\022)\n!duration_interval_45s_ro"
-  "unded_max\030\035 \001(\002\022&\n\036started_time_slot_per"
-  "_hour_min\030\036 \001(\t\022&\n\036started_time_slot_per"
-  "_hour_max\030\037 \001(\t\022.\n&started_time_slot_per"
-  "_quarter_hour_min\030  \001(\t\022.\n&started_time_"
-  "slot_per_quarter_hour_max\030! \001(\t\022+\n#start"
-  "ed_time_slot_per_half_hour_min\030\" \001(\t\022+\n#"
-  "started_time_slot_per_half_hour_max\030# \001("
-  "\t\022+\n#started_time_slot_per_day_phase_min"
-  "\030$ \001(\t\022+\n#started_time_slot_per_day_phas"
-  "e_max\030% \001(\t\022(\n started_time_slot_per_min"
-  "ute_min\030& \001(\t\022(\n started_time_slot_per_m"
-  "inute_max\030\' \001(\t\022!\n\031duration_in_s_rounded"
-  "_min\030( \001(\002\022!\n\031duration_in_s_rounded_max\030"
-  ") \001(\002\0226\n\tplatforms\030* \003(\0162#.ondewo.nlu.In"
-  "tent.Message.Platform\022\023\n\013account_ids\030+ \003"
-  "(\t\022\024\n\014property_ids\030, \003(\t\022\026\n\016datastream_i"
-  "ds\030- \003(\t\022\022\n\norigin_ids\030. \003(\t\022\033\n\023identifi"
-  "ed_user_ids\030/ \003(\t\022)\n!duration_interval_6"
-  "0s_rounded_min\0300 \001(\002\022)\n!duration_interva"
-  "l_60s_rounded_max\0301 \001(\002\"\243\t\n\013SessionInfo\022"
-  "\026\n\016language_codes\030\001 \003(\t\022+\n\017matched_inten"
-  "ts\030\002 \003(\0132\022.ondewo.nlu.Intent\0224\n\024matched_"
-  "entity_types\030\003 \003(\0132\026.ondewo.nlu.EntityTy"
-  "pe\022\036\n\026min_intents_confidence\030\004 \001(\002\022#\n\033mi"
-  "n_entity_types_confidence\030\005 \001(\002\022\020\n\010earli"
-  "est\030\006 \001(\001\022\016\n\006latest\030\007 \001(\001\022\024\n\014number_turn"
-  "s\030\010 \001(\005\022\016\n\006labels\030\t \003(\t\022\020\n\010user_ids\030\n \003("
-  "\t\022\023\n\013intent_tags\030\013 \003(\t\022A\n\023input_context_"
-  "steps\030\014 \003(\0132$.ondewo.nlu.SessionInfo.Con"
-  "textSteps\022B\n\024output_context_steps\030\r \003(\0132"
-  "$.ondewo.nlu.SessionInfo.ContextSteps\022\025\n"
-  "\rduration_in_s\030\016 \001(\002\022\025\n\rduration_in_m\030\017 "
-  "\001(\002\022\035\n\025duration_in_m_rounded\030\020 \001(\002\022%\n\035du"
-  "ration_interval_15s_rounded\030\021 \001(\002\022%\n\035dur"
-  "ation_interval_30s_rounded\030\022 \001(\002\022%\n\035dura"
-  "tion_interval_45s_rounded\030\023 \001(\002\022\"\n\032start"
-  "ed_time_slot_per_hour\030\024 \001(\t\022*\n\"started_t"
-  "ime_slot_per_quarter_hour\030\025 \001(\t\022\'\n\037start"
-  "ed_time_slot_per_half_hour\030\026 \001(\t\022\'\n\037star"
-  "ted_time_slot_per_day_phase\030\027 \001(\t\022$\n\034sta"
-  "rted_time_slot_per_minute\030\030 \001(\t\022\035\n\025durat"
-  "ion_in_s_rounded\030\031 \001(\002\0226\n\tplatforms\030\032 \003("
-  "\0162#.ondewo.nlu.Intent.Message.Platform\022\023"
-  "\n\013account_ids\030\033 \003(\t\022\024\n\014property_ids\030\034 \003("
-  "\t\022\026\n\016datastream_ids\030\035 \003(\t\022\022\n\norigin_ids\030"
-  "\036 \003(\t\022\033\n\023identified_user_ids\030\037 \003(\t\022%\n\035du"
-  "ration_interval_60s_rounded\030  \001(\002\022+\n\016par"
-  "ent_comment\030! \003(\0132\023.ondewo.nlu.Comment\0325"
-  "\n\014ContextSteps\022%\n\010contexts\030\001 \003(\0132\023.ondew"
-  "o.nlu.Context\"V\n\024ListSessionsResponse\022%\n"
-  "\010sessions\030\001 \003(\0132\023.ondewo.nlu.Session\022\027\n\017"
-  "next_page_token\030\002 \001(\t\"\207\001\n\021GetSessionRequ"
-  "est\022\022\n\nsession_id\030\001 \001(\t\022.\n\014session_view\030"
-  "\002 \001(\0162\030.ondewo.nlu.Session.View\022.\n\nfield"
-  "_mask\030\006 \001(\0132\032.google.protobuf.FieldMask\""
-  "s\n\024CreateSessionRequest\022\016\n\006parent\030\001 \001(\t\022"
-  "\024\n\014session_uuid\030\002 \001(\t\022\016\n\006labels\030\003 \003(\t\022%\n"
-  "\010contexts\030\004 \003(\0132\023.ondewo.nlu.Context\"*\n\024"
-  "DeleteSessionRequest\022\022\n\nsession_id\030\001 \001(\t"
-  "\"\272\001\n\032CreateSessionReviewRequest\022\022\n\nsessi"
-  "on_id\030\001 \001(\t\022\030\n\020parent_review_id\030\002 \001(\t\0221\n"
-  "\016session_review\030\003 \001(\0132\031.ondewo.nlu.Sessi"
-  "onReview\022;\n\023session_review_view\030\004 \001(\0162\036."
-  "ondewo.nlu.SessionReview.View\"\242\002\n\rSessio"
-  "nReview\022\014\n\004name\030\001 \001(\t\022;\n\024session_review_"
-  "steps\030\002 \003(\0132\035.ondewo.nlu.SessionReviewSt"
-  "ep\022.\n\ncreated_at\030\003 \001(\0132\032.google.protobuf"
-  ".Timestamp\022/\n\013modified_at\030\004 \001(\0132\032.google"
-  ".protobuf.Timestamp\022\022\n\ncreated_by\030\005 \001(\t\022"
-  "\023\n\013modified_by\030\006 \001(\t\"<\n\004View\022\024\n\020VIEW_UNS"
-  "PECIFIED\020\000\022\r\n\tVIEW_FULL\020\001\022\017\n\013VIEW_SPARSE"
-  "\020\002\"\312\004\n\021SessionReviewStep\022\014\n\004name\030\001 \001(\t\022="
-  "\n\022annotated_usersays\030\002 \001(\0132!.ondewo.nlu."
-  "Intent.TrainingPhrase\022\025\n\rlanguage_code\030\003"
-  " \001(\t\0224\n\020detected_intents\030\004 \003(\0132\032.ondewo."
-  "nlu.DetectedIntent\022%\n\010contexts\030\005 \003(\0132\023.o"
-  "ndewo.nlu.Context\022)\n\014contexts_out\030\006 \003(\0132"
-  "\023.ondewo.nlu.Context\022\033\n\023query_text_origi"
-  "nal\030\007 \001(\t\0226\n\tplatforms\030\010 \003(\0162#.ondewo.nl"
-  "u.Intent.Message.Platform\022-\n\ttimestamp\030\t"
-  " \001(\0132\032.google.protobuf.Timestamp\022.\n\ncrea"
-  "ted_at\030\n \001(\0132\032.google.protobuf.Timestamp"
-  "\022/\n\013modified_at\030\013 \001(\0132\032.google.protobuf."
-  "Timestamp\022\022\n\ncreated_by\030\014 \001(\t\022\023\n\013modifie"
-  "d_by\030\r \001(\t\022;\n\024audio_file_resources\030\016 \003(\013"
-  "2\035.ondewo.nlu.AudioFileResource\"\260\001\n\016Dete"
-  "ctedIntent\022\"\n\006intent\030\001 \001(\0132\022.ondewo.nlu."
-  "Intent\022\r\n\005score\030\002 \001(\002\022\021\n\talgorithm\030\003 \001(\t"
-  "\0228\n\024fulfillment_messages\030\004 \003(\0132\032.ondewo."
-  "nlu.Intent.Message\022\036\n\026required_param_mis"
-  "sing\030\005 \001(\010\".\n\030ListSessionLabelsRequest\022\022"
-  "\n\nsession_id\030\001 \001(\t\"\232\001\n%ListSessionLabels"
-  "OfAllSessionsRequest\022\016\n\006parent\030\001 \001(\t\0221\n\016"
-  "session_filter\030\002 \001(\0132\031.ondewo.nlu.Sessio"
-  "nFilter\022.\n\nfield_mask\030\003 \001(\0132\032.google.pro"
-  "tobuf.FieldMask\"+\n\031ListSessionLabelsResp"
-  "onse\022\016\n\006labels\030\001 \003(\t\"\232\001\n%ListLanguageCod"
-  "esOfAllSessionsRequest\022\016\n\006parent\030\001 \001(\t\0221"
-  "\n\016session_filter\030\002 \001(\0132\031.ondewo.nlu.Sess"
-  "ionFilter\022.\n\nfield_mask\030\003 \001(\0132\032.google.p"
-  "rotobuf.FieldMask\"3\n\031ListLanguageCodesRe"
-  "sponse\022\026\n\016language_codes\030\001 \003(\t\"\233\001\n&ListM"
-  "atchedIntentsOfAllSessionsRequest\022\016\n\006par"
-  "ent\030\001 \001(\t\0221\n\016session_filter\030\002 \001(\0132\031.onde"
-  "wo.nlu.SessionFilter\022.\n\nfield_mask\030\003 \001(\013"
-  "2\032.google.protobuf.FieldMask\"5\n\032ListMatc"
-  "hedIntentsResponse\022\027\n\017matched_intents\030\001 "
-  "\003(\t\"\237\001\n*ListMatchedEntityTypesOfAllSessi"
-  "onsRequest\022\016\n\006parent\030\001 \001(\t\0221\n\016session_fi"
-  "lter\030\002 \001(\0132\031.ondewo.nlu.SessionFilter\022.\n"
-  "\nfield_mask\030\003 \001(\0132\032.google.protobuf.Fiel"
-  "dMask\">\n\036ListMatchedEntityTypesResponse\022"
-  "\034\n\024matched_entity_types\030\001 \003(\t\"\224\001\n\037ListUs"
-  "erIdsOfAllSessionsRequest\022\016\n\006parent\030\001 \001("
-  "\t\0221\n\016session_filter\030\002 \001(\0132\031.ondewo.nlu.S"
-  "essionFilter\022.\n\nfield_mask\030\003 \001(\0132\032.googl"
-  "e.protobuf.FieldMask\"\'\n\023ListUserIdsRespo"
-  "nse\022\020\n\010user_ids\030\001 \003(\t\"\236\001\n)ListIdentified"
-  "UserIdsOfAllSessionsRequest\022\016\n\006parent\030\001 "
-  "\001(\t\0221\n\016session_filter\030\002 \001(\0132\031.ondewo.nlu"
-  ".SessionFilter\022.\n\nfield_mask\030\003 \001(\0132\032.goo"
-  "gle.protobuf.FieldMask\"<\n\035ListIdentified"
-  "UserIdsResponse\022\033\n\023identified_user_ids\030\001"
-  " \003(\t\"\221\001\n\034ListTagsOfAllSessionsRequest\022\016\n"
-  "\006parent\030\001 \001(\t\0221\n\016session_filter\030\002 \001(\0132\031."
-  "ondewo.nlu.SessionFilter\022.\n\nfield_mask\030\003"
-  " \001(\0132\032.google.protobuf.FieldMask\" \n\020List"
-  "TagsResponse\022\014\n\004tags\030\001 \003(\t\"\232\001\n%ListInput"
-  "ContextsOfAllSessionsRequest\022\016\n\006parent\030\001"
+  "lu.LlmTelemetryReport\0229\n\014interruption\030\014 "
+  "\001(\0132#.ondewo.nlu.SessionStepInterruption"
+  "\"\313\003\n\027SessionStepInterruption\022\023\n\013interrup"
+  "ted\030\001 \001(\010\022\021\n\tcancelled\030\002 \001(\010\0227\n\005phase\030\003 "
+  "\001(\0162(.ondewo.nlu.SessionStepInterruption"
+  "Phase\022D\n\030turn_interruption_reason\030\004 \001(\0162"
+  "\".ondewo.nlu.TurnInterruptionReason\022\035\n\025h"
+  "eard_report_revision\030\005 \001(\005\022<\n\024heard_text"
+  "_precision\030\006 \001(\0162\036.ondewo.nlu.HeardTextP"
+  "recision\022\030\n\020heard_char_count\030\007 \001(\005\022\030\n\020to"
+  "tal_char_count\030\010 \001(\005\022\026\n\016generated_text\030\t"
+  " \001(\t\022\027\n\017tools_in_flight\030\n \003(\t\022!\n\031skipped"
+  "_sip_trigger_count\030\013 \001(\005\022$\n\034caller_overl"
+  "ap_duration_in_s\030\014 \001(\002\"U\n\025GetSessionStep"
+  "Request\022\014\n\004name\030\001 \001(\t\022.\n\nfield_mask\030\002 \001("
+  "\0132\032.google.protobuf.FieldMask\"\252\001\n\030Update"
+  "SessionStepRequest\022-\n\014session_step\030\001 \001(\013"
+  "2\027.ondewo.nlu.SessionStep\022/\n\013update_mask"
+  "\030\002 \001(\0132\032.google.protobuf.FieldMask\022.\n\nfi"
+  "eld_mask\030\003 \001(\0132\032.google.protobuf.FieldMa"
+  "sk\"(\n\030DeleteSessionStepRequest\022\014\n\004name\030\001"
+  " \001(\t\"\215\001\n\030CreateSessionStepRequest\022\022\n\nses"
+  "sion_id\030\001 \001(\t\022-\n\014session_step\030\002 \001(\0132\027.on"
+  "dewo.nlu.SessionStep\022.\n\nfield_mask\030\003 \001(\013"
+  "2\032.google.protobuf.FieldMask\"\314\001\n\023ListSes"
+  "sionsRequest\022\016\n\006parent\030\001 \001(\t\022.\n\014session_"
+  "view\030\002 \001(\0162\030.ondewo.nlu.Session.View\022\022\n\n"
+  "page_token\030\004 \001(\t\0221\n\016session_filter\030\005 \001(\013"
+  "2\031.ondewo.nlu.SessionFilter\022.\n\nfield_mas"
+  "k\030\006 \001(\0132\032.google.protobuf.FieldMask\"s\n\rC"
+  "ontextFilter\022\024\n\014context_name\030\001 \001(\t\022\013\n\003ke"
+  "y\030\002 \001(\t\022\r\n\005value\030\003 \001(\t\0220\n\010operator\030\004 \001(\016"
+  "2\036.ondewo.nlu.ComparisonOperator\"\325\r\n\rSes"
+  "sionFilter\022\026\n\016language_codes\030\001 \003(\t\022+\n\017ma"
+  "tched_intents\030\002 \003(\0132\022.ondewo.nlu.Intent\022"
+  "4\n\024matched_entity_types\030\003 \003(\0132\026.ondewo.n"
+  "lu.EntityType\022\"\n\032min_intents_confidence_"
+  "min\030\004 \001(\002\022\"\n\032min_intents_confidence_max\030"
+  "\005 \001(\002\022\'\n\037min_entity_types_confidence_min"
+  "\030\006 \001(\002\022\'\n\037min_entity_types_confidence_ma"
+  "x\030\007 \001(\002\022\020\n\010earliest\030\010 \001(\001\022\016\n\006latest\030\t \001("
+  "\001\022\030\n\020min_number_turns\030\n \001(\005\022\030\n\020max_numbe"
+  "r_turns\030\013 \001(\005\022\016\n\006labels\030\014 \003(\t\022\020\n\010user_id"
+  "s\030\r \003(\t\022\023\n\013intent_tags\030\016 \003(\t\022\023\n\013session_"
+  "ids\030\017 \003(\t\022+\n\016input_contexts\030\020 \003(\0132\023.onde"
+  "wo.nlu.Context\022,\n\017output_contexts\030\021 \003(\0132"
+  "\023.ondewo.nlu.Context\022\031\n\021duration_in_s_mi"
+  "n\030\022 \001(\002\022\031\n\021duration_in_s_max\030\023 \001(\002\022\031\n\021du"
+  "ration_in_m_min\030\024 \001(\002\022\031\n\021duration_in_m_m"
+  "ax\030\025 \001(\002\022!\n\031duration_in_m_rounded_min\030\026 "
+  "\001(\002\022!\n\031duration_in_m_rounded_max\030\027 \001(\002\022)"
+  "\n!duration_interval_15s_rounded_min\030\030 \001("
+  "\002\022)\n!duration_interval_15s_rounded_max\030\031"
+  " \001(\002\022)\n!duration_interval_30s_rounded_mi"
+  "n\030\032 \001(\002\022)\n!duration_interval_30s_rounded"
+  "_max\030\033 \001(\002\022)\n!duration_interval_45s_roun"
+  "ded_min\030\034 \001(\002\022)\n!duration_interval_45s_r"
+  "ounded_max\030\035 \001(\002\022&\n\036started_time_slot_pe"
+  "r_hour_min\030\036 \001(\t\022&\n\036started_time_slot_pe"
+  "r_hour_max\030\037 \001(\t\022.\n&started_time_slot_pe"
+  "r_quarter_hour_min\030  \001(\t\022.\n&started_time"
+  "_slot_per_quarter_hour_max\030! \001(\t\022+\n#star"
+  "ted_time_slot_per_half_hour_min\030\" \001(\t\022+\n"
+  "#started_time_slot_per_half_hour_max\030# \001"
+  "(\t\022+\n#started_time_slot_per_day_phase_mi"
+  "n\030$ \001(\t\022+\n#started_time_slot_per_day_pha"
+  "se_max\030% \001(\t\022(\n started_time_slot_per_mi"
+  "nute_min\030& \001(\t\022(\n started_time_slot_per_"
+  "minute_max\030\' \001(\t\022!\n\031duration_in_s_rounde"
+  "d_min\030( \001(\002\022!\n\031duration_in_s_rounded_max"
+  "\030) \001(\002\0226\n\tplatforms\030* \003(\0162#.ondewo.nlu.I"
+  "ntent.Message.Platform\022\023\n\013account_ids\030+ "
+  "\003(\t\022\024\n\014property_ids\030, \003(\t\022\026\n\016datastream_"
+  "ids\030- \003(\t\022\022\n\norigin_ids\030. \003(\t\022\033\n\023identif"
+  "ied_user_ids\030/ \003(\t\022)\n!duration_interval_"
+  "60s_rounded_min\0300 \001(\002\022)\n!duration_interv"
+  "al_60s_rounded_max\0301 \001(\002\"\243\t\n\013SessionInfo"
+  "\022\026\n\016language_codes\030\001 \003(\t\022+\n\017matched_inte"
+  "nts\030\002 \003(\0132\022.ondewo.nlu.Intent\0224\n\024matched"
+  "_entity_types\030\003 \003(\0132\026.ondewo.nlu.EntityT"
+  "ype\022\036\n\026min_intents_confidence\030\004 \001(\002\022#\n\033m"
+  "in_entity_types_confidence\030\005 \001(\002\022\020\n\010earl"
+  "iest\030\006 \001(\001\022\016\n\006latest\030\007 \001(\001\022\024\n\014number_tur"
+  "ns\030\010 \001(\005\022\016\n\006labels\030\t \003(\t\022\020\n\010user_ids\030\n \003"
+  "(\t\022\023\n\013intent_tags\030\013 \003(\t\022A\n\023input_context"
+  "_steps\030\014 \003(\0132$.ondewo.nlu.SessionInfo.Co"
+  "ntextSteps\022B\n\024output_context_steps\030\r \003(\013"
+  "2$.ondewo.nlu.SessionInfo.ContextSteps\022\025"
+  "\n\rduration_in_s\030\016 \001(\002\022\025\n\rduration_in_m\030\017"
+  " \001(\002\022\035\n\025duration_in_m_rounded\030\020 \001(\002\022%\n\035d"
+  "uration_interval_15s_rounded\030\021 \001(\002\022%\n\035du"
+  "ration_interval_30s_rounded\030\022 \001(\002\022%\n\035dur"
+  "ation_interval_45s_rounded\030\023 \001(\002\022\"\n\032star"
+  "ted_time_slot_per_hour\030\024 \001(\t\022*\n\"started_"
+  "time_slot_per_quarter_hour\030\025 \001(\t\022\'\n\037star"
+  "ted_time_slot_per_half_hour\030\026 \001(\t\022\'\n\037sta"
+  "rted_time_slot_per_day_phase\030\027 \001(\t\022$\n\034st"
+  "arted_time_slot_per_minute\030\030 \001(\t\022\035\n\025dura"
+  "tion_in_s_rounded\030\031 \001(\002\0226\n\tplatforms\030\032 \003"
+  "(\0162#.ondewo.nlu.Intent.Message.Platform\022"
+  "\023\n\013account_ids\030\033 \003(\t\022\024\n\014property_ids\030\034 \003"
+  "(\t\022\026\n\016datastream_ids\030\035 \003(\t\022\022\n\norigin_ids"
+  "\030\036 \003(\t\022\033\n\023identified_user_ids\030\037 \003(\t\022%\n\035d"
+  "uration_interval_60s_rounded\030  \001(\002\022+\n\016pa"
+  "rent_comment\030! \003(\0132\023.ondewo.nlu.Comment\032"
+  "5\n\014ContextSteps\022%\n\010contexts\030\001 \003(\0132\023.onde"
+  "wo.nlu.Context\"V\n\024ListSessionsResponse\022%"
+  "\n\010sessions\030\001 \003(\0132\023.ondewo.nlu.Session\022\027\n"
+  "\017next_page_token\030\002 \001(\t\"\207\001\n\021GetSessionReq"
+  "uest\022\022\n\nsession_id\030\001 \001(\t\022.\n\014session_view"
+  "\030\002 \001(\0162\030.ondewo.nlu.Session.View\022.\n\nfiel"
+  "d_mask\030\006 \001(\0132\032.google.protobuf.FieldMask"
+  "\"s\n\024CreateSessionRequest\022\016\n\006parent\030\001 \001(\t"
+  "\022\024\n\014session_uuid\030\002 \001(\t\022\016\n\006labels\030\003 \003(\t\022%"
+  "\n\010contexts\030\004 \003(\0132\023.ondewo.nlu.Context\"*\n"
+  "\024DeleteSessionRequest\022\022\n\nsession_id\030\001 \001("
+  "\t\"\272\001\n\032CreateSessionReviewRequest\022\022\n\nsess"
+  "ion_id\030\001 \001(\t\022\030\n\020parent_review_id\030\002 \001(\t\0221"
+  "\n\016session_review\030\003 \001(\0132\031.ondewo.nlu.Sess"
+  "ionReview\022;\n\023session_review_view\030\004 \001(\0162\036"
+  ".ondewo.nlu.SessionReview.View\"\242\002\n\rSessi"
+  "onReview\022\014\n\004name\030\001 \001(\t\022;\n\024session_review"
+  "_steps\030\002 \003(\0132\035.ondewo.nlu.SessionReviewS"
+  "tep\022.\n\ncreated_at\030\003 \001(\0132\032.google.protobu"
+  "f.Timestamp\022/\n\013modified_at\030\004 \001(\0132\032.googl"
+  "e.protobuf.Timestamp\022\022\n\ncreated_by\030\005 \001(\t"
+  "\022\023\n\013modified_by\030\006 \001(\t\"<\n\004View\022\024\n\020VIEW_UN"
+  "SPECIFIED\020\000\022\r\n\tVIEW_FULL\020\001\022\017\n\013VIEW_SPARS"
+  "E\020\002\"\312\004\n\021SessionReviewStep\022\014\n\004name\030\001 \001(\t\022"
+  "=\n\022annotated_usersays\030\002 \001(\0132!.ondewo.nlu"
+  ".Intent.TrainingPhrase\022\025\n\rlanguage_code\030"
+  "\003 \001(\t\0224\n\020detected_intents\030\004 \003(\0132\032.ondewo"
+  ".nlu.DetectedIntent\022%\n\010contexts\030\005 \003(\0132\023."
+  "ondewo.nlu.Context\022)\n\014contexts_out\030\006 \003(\013"
+  "2\023.ondewo.nlu.Context\022\033\n\023query_text_orig"
+  "inal\030\007 \001(\t\0226\n\tplatforms\030\010 \003(\0162#.ondewo.n"
+  "lu.Intent.Message.Platform\022-\n\ttimestamp\030"
+  "\t \001(\0132\032.google.protobuf.Timestamp\022.\n\ncre"
+  "ated_at\030\n \001(\0132\032.google.protobuf.Timestam"
+  "p\022/\n\013modified_at\030\013 \001(\0132\032.google.protobuf"
+  ".Timestamp\022\022\n\ncreated_by\030\014 \001(\t\022\023\n\013modifi"
+  "ed_by\030\r \001(\t\022;\n\024audio_file_resources\030\016 \003("
+  "\0132\035.ondewo.nlu.AudioFileResource\"\260\001\n\016Det"
+  "ectedIntent\022\"\n\006intent\030\001 \001(\0132\022.ondewo.nlu"
+  ".Intent\022\r\n\005score\030\002 \001(\002\022\021\n\talgorithm\030\003 \001("
+  "\t\0228\n\024fulfillment_messages\030\004 \003(\0132\032.ondewo"
+  ".nlu.Intent.Message\022\036\n\026required_param_mi"
+  "ssing\030\005 \001(\010\".\n\030ListSessionLabelsRequest\022"
+  "\022\n\nsession_id\030\001 \001(\t\"\232\001\n%ListSessionLabel"
+  "sOfAllSessionsRequest\022\016\n\006parent\030\001 \001(\t\0221\n"
+  "\016session_filter\030\002 \001(\0132\031.ondewo.nlu.Sessi"
+  "onFilter\022.\n\nfield_mask\030\003 \001(\0132\032.google.pr"
+  "otobuf.FieldMask\"+\n\031ListSessionLabelsRes"
+  "ponse\022\016\n\006labels\030\001 \003(\t\"\232\001\n%ListLanguageCo"
+  "desOfAllSessionsRequest\022\016\n\006parent\030\001 \001(\t\022"
+  "1\n\016session_filter\030\002 \001(\0132\031.ondewo.nlu.Ses"
+  "sionFilter\022.\n\nfield_mask\030\003 \001(\0132\032.google."
+  "protobuf.FieldMask\"3\n\031ListLanguageCodesR"
+  "esponse\022\026\n\016language_codes\030\001 \003(\t\"\233\001\n&List"
+  "MatchedIntentsOfAllSessionsRequest\022\016\n\006pa"
+  "rent\030\001 \001(\t\0221\n\016session_filter\030\002 \001(\0132\031.ond"
+  "ewo.nlu.SessionFilter\022.\n\nfield_mask\030\003 \001("
+  "\0132\032.google.protobuf.FieldMask\"5\n\032ListMat"
+  "chedIntentsResponse\022\027\n\017matched_intents\030\001"
+  " \003(\t\"\237\001\n*ListMatchedEntityTypesOfAllSess"
+  "ionsRequest\022\016\n\006parent\030\001 \001(\t\0221\n\016session_f"
+  "ilter\030\002 \001(\0132\031.ondewo.nlu.SessionFilter\022."
+  "\n\nfield_mask\030\003 \001(\0132\032.google.protobuf.Fie"
+  "ldMask\">\n\036ListMatchedEntityTypesResponse"
+  "\022\034\n\024matched_entity_types\030\001 \003(\t\"\224\001\n\037ListU"
+  "serIdsOfAllSessionsRequest\022\016\n\006parent\030\001 \001"
+  "(\t\0221\n\016session_filter\030\002 \001(\0132\031.ondewo.nlu."
+  "SessionFilter\022.\n\nfield_mask\030\003 \001(\0132\032.goog"
+  "le.protobuf.FieldMask\"\'\n\023ListUserIdsResp"
+  "onse\022\020\n\010user_ids\030\001 \003(\t\"\236\001\n)ListIdentifie"
+  "dUserIdsOfAllSessionsRequest\022\016\n\006parent\030\001"
   " \001(\t\0221\n\016session_filter\030\002 \001(\0132\031.ondewo.nl"
   "u.SessionFilter\022.\n\nfield_mask\030\003 \001(\0132\032.go"
-  "ogle.protobuf.FieldMask\"3\n\031ListInputCont"
-  "extsResponse\022\026\n\016input_contexts\030\001 \003(\t\"\233\001\n"
-  "&ListOutputContextsOfAllSessionsRequest\022"
-  "\016\n\006parent\030\001 \001(\t\0221\n\016session_filter\030\002 \001(\0132"
-  "\031.ondewo.nlu.SessionFilter\022.\n\nfield_mask"
-  "\030\003 \001(\0132\032.google.protobuf.FieldMask\"5\n\032Li"
-  "stOutputContextsResponse\022\027\n\017output_conte"
-  "xts\030\001 \003(\t\"\226\001\n!ListPlatformsOfAllSessions"
-  "Request\022\016\n\006parent\030\001 \001(\t\0221\n\016session_filte"
-  "r\030\002 \001(\0132\031.ondewo.nlu.SessionFilter\022.\n\nfi"
-  "eld_mask\030\003 \001(\0132\032.google.protobuf.FieldMa"
-  "sk\"*\n\025ListPlatformsResponse\022\021\n\tplatforms"
-  "\030\001 \003(\t\"\227\001\n\"ListAccountIdsOfAllSessionsRe"
-  "quest\022\016\n\006parent\030\001 \001(\t\0221\n\016session_filter\030"
-  "\002 \001(\0132\031.ondewo.nlu.SessionFilter\022.\n\nfiel"
-  "d_mask\030\003 \001(\0132\032.google.protobuf.FieldMask"
-  "\"-\n\026ListAccountIdsResponse\022\023\n\013account_id"
-  "s\030\001 \003(\t\"h\n#ListPropertyIdsOfAllSessionsR"
+  "ogle.protobuf.FieldMask\"<\n\035ListIdentifie"
+  "dUserIdsResponse\022\033\n\023identified_user_ids\030"
+  "\001 \003(\t\"\221\001\n\034ListTagsOfAllSessionsRequest\022\016"
+  "\n\006parent\030\001 \001(\t\0221\n\016session_filter\030\002 \001(\0132\031"
+  ".ondewo.nlu.SessionFilter\022.\n\nfield_mask\030"
+  "\003 \001(\0132\032.google.protobuf.FieldMask\" \n\020Lis"
+  "tTagsResponse\022\014\n\004tags\030\001 \003(\t\"\232\001\n%ListInpu"
+  "tContextsOfAllSessionsRequest\022\016\n\006parent\030"
+  "\001 \001(\t\0221\n\016session_filter\030\002 \001(\0132\031.ondewo.n"
+  "lu.SessionFilter\022.\n\nfield_mask\030\003 \001(\0132\032.g"
+  "oogle.protobuf.FieldMask\"3\n\031ListInputCon"
+  "textsResponse\022\026\n\016input_contexts\030\001 \003(\t\"\233\001"
+  "\n&ListOutputContextsOfAllSessionsRequest"
+  "\022\016\n\006parent\030\001 \001(\t\0221\n\016session_filter\030\002 \001(\013"
+  "2\031.ondewo.nlu.SessionFilter\022.\n\nfield_mas"
+  "k\030\003 \001(\0132\032.google.protobuf.FieldMask\"5\n\032L"
+  "istOutputContextsResponse\022\027\n\017output_cont"
+  "exts\030\001 \003(\t\"\226\001\n!ListPlatformsOfAllSession"
+  "sRequest\022\016\n\006parent\030\001 \001(\t\0221\n\016session_filt"
+  "er\030\002 \001(\0132\031.ondewo.nlu.SessionFilter\022.\n\nf"
+  "ield_mask\030\003 \001(\0132\032.google.protobuf.FieldM"
+  "ask\"*\n\025ListPlatformsResponse\022\021\n\tplatform"
+  "s\030\001 \003(\t\"\227\001\n\"ListAccountIdsOfAllSessionsR"
   "equest\022\016\n\006parent\030\001 \001(\t\0221\n\016session_filter"
-  "\030\002 \001(\0132\031.ondewo.nlu.SessionFilter\"/\n\027Lis"
-  "tPropertyIdsResponse\022\024\n\014property_ids\030\001 \003"
-  "(\t\"j\n%ListDatastreamIdsOfAllSessionsRequ"
-  "est\022\016\n\006parent\030\001 \001(\t\0221\n\016session_filter\030\002 "
-  "\001(\0132\031.ondewo.nlu.SessionFilter\"3\n\031ListDa"
-  "tastreamIdsResponse\022\026\n\016datastream_ids\030\001 "
-  "\003(\t\"\226\001\n!ListOriginIdsOfAllSessionsReques"
-  "t\022\016\n\006parent\030\001 \001(\t\0221\n\016session_filter\030\002 \001("
-  "\0132\031.ondewo.nlu.SessionFilter\022.\n\nfield_ma"
-  "sk\030\003 \001(\0132\032.google.protobuf.FieldMask\"+\n\025"
-  "ListOriginIdsResponse\022\022\n\norigin_ids\030\001 \003("
-  "\t\"=\n\027AddSessionLabelsRequest\022\022\n\nsession_"
-  "id\030\001 \001(\t\022\016\n\006labels\030\002 \003(\t\"@\n\032DeleteSessio"
-  "nLabelsRequest\022\022\n\nsession_id\030\001 \001(\t\022\016\n\006la"
-  "bels\030\002 \003(\t\"T\n\030AddSessionCommentRequest\022\022"
-  "\n\nsession_id\030\001 \001(\t\022$\n\007comment\030\002 \001(\0132\023.on"
-  "dewo.nlu.Comment\"I\n\034DeleteSessionComment"
-  "sRequest\022\022\n\nsession_id\030\001 \001(\t\022\025\n\rcomment_"
-  "names\030\002 \003(\t\"X\n\034UpdateSessionCommentsRequ"
-  "est\022\022\n\nsession_id\030\001 \001(\t\022$\n\007comment\030\002 \001(\013"
-  "2\023.ondewo.nlu.Comment\"\236\001\n\032ListSessionCom"
-  "mentsRequest\022\022\n\nsession_id\030\001 \001(\t\022\022\n\npage"
-  "_token\030\002 \001(\t\022.\n\nfield_mask\030\003 \001(\0132\032.googl"
-  "e.protobuf.FieldMask\022\030\n\013is_resolved\030\004 \001("
-  "\010H\000\210\001\001B\016\n\014_is_resolved\"\332\001\n\'ListSessionCo"
-  "mmentsOfAllSessionsRequest\022\016\n\006parent\030\001 \001"
-  "(\t\0221\n\016session_filter\030\002 \001(\0132\031.ondewo.nlu."
-  "SessionFilter\022\022\n\npage_token\030\003 \001(\t\022.\n\nfie"
-  "ld_mask\030\004 \001(\0132\032.google.protobuf.FieldMas"
-  "k\022\030\n\013is_resolved\030\005 \001(\010H\000\210\001\001B\016\n\014_is_resol"
-  "ved\"W\n\033ListSessionCommentsResponse\022$\n\007co"
-  "mment\030\001 \003(\0132\023.ondewo.nlu.Comment\022\022\n\npage"
-  "_token\030\002 \001(\t\"\300\004\n\017SessionFeedback\022\014\n\004name"
-  "\030\001 \001(\t\022\022\n\nsession_id\030\002 \001(\t\022\027\n\017session_st"
-  "ep_id\030\003 \001(\t\022\023\n\013response_id\030\004 \001(\t\022%\n\035sess"
-  "ion_step_llm_telemetry_id\030\005 \001(\t\022*\n\006ratin"
-  "g\030\006 \001(\0162\032.ondewo.nlu.FeedbackRating\022\031\n\021c"
-  "ategorical_value\030\007 \001(\t\022\022\n\005score\030\010 \001(\002H\000\210"
-  "\001\001\022\017\n\007comment\030\t \001(\t\022\021\n\tcriterion\030\n \001(\t\0223"
-  "\n\013author_type\030\013 \001(\0162\036.ondewo.nlu.Feedbac"
-  "kAuthorType\022\031\n\021annotator_user_id\030\014 \001(\t\022\021"
-  "\n\torigin_id\030\r \001(\t\022\032\n\022identified_user_id\030"
-  "\016 \001(\t\022$\n\003raw\030\017 \001(\0132\027.google.protobuf.Str"
-  "uct\022.\n\ncreated_at\030\020 \001(\0132\032.google.protobu"
-  "f.Timestamp\022/\n\013modified_at\030\021 \001(\0132\032.googl"
-  "e.protobuf.Timestamp\022\022\n\ncreated_by\030\022 \001(\t"
-  "\022\023\n\013modified_by\030\023 \001(\tB\010\n\006_score\"^\n\031AddSe"
-  "ssionFeedbackRequest\022\022\n\nsession_id\030\001 \001(\t"
-  "\022-\n\010feedback\030\002 \001(\0132\033.ondewo.nlu.SessionF"
-  "eedback\"{\n\035AddSessionStepFeedbackRequest"
-  "\022\022\n\nsession_id\030\001 \001(\t\022\027\n\017session_step_id\030"
-  "\002 \001(\t\022-\n\010feedback\030\003 \001(\0132\033.ondewo.nlu.Ses"
-  "sionFeedback\"Y\n\031GetSessionFeedbackReques"
-  "t\022\014\n\004name\030\001 \001(\t\022.\n\nfield_mask\030\002 \001(\0132\032.go"
-  "ogle.protobuf.FieldMask\"~\n\034UpdateSession"
-  "FeedbackRequest\022-\n\010feedback\030\001 \001(\0132\033.onde"
-  "wo.nlu.SessionFeedback\022/\n\013update_mask\030\002 "
-  "\001(\0132\032.google.protobuf.FieldMask\",\n\034Delet"
-  "eSessionFeedbackRequest\022\014\n\004name\030\001 \001(\t\"t\n"
-  "\032ListSessionFeedbackRequest\022\022\n\nsession_i"
-  "d\030\001 \001(\t\022\022\n\npage_token\030\002 \001(\t\022.\n\nfield_mas"
-  "k\030\003 \001(\0132\032.google.protobuf.FieldMask\"\367\001\n\'"
-  "ListSessionFeedbackOfAllSessionsRequest\022"
-  "\016\n\006parent\030\001 \001(\t\0221\n\016session_filter\030\002 \001(\0132"
-  "\031.ondewo.nlu.SessionFilter\022\022\n\npage_token"
-  "\030\003 \001(\t\022.\n\nfield_mask\030\004 \001(\0132\032.google.prot"
-  "obuf.FieldMask\0223\n\017feedback_filter\030\005 \001(\0132"
-  "\032.ondewo.nlu.FeedbackFilter\022\020\n\010order_by\030"
-  "\006 \001(\t\"z\n\033ListSessionFeedbackResponse\022-\n\010"
-  "feedback\030\001 \003(\0132\033.ondewo.nlu.SessionFeedb"
-  "ack\022\027\n\017next_page_token\030\002 \001(\t\022\023\n\013total_co"
-  "unt\030\003 \001(\005\"\307\003\n\016FeedbackFilter\022+\n\007ratings\030"
-  "\001 \003(\0162\032.ondewo.nlu.FeedbackRating\0224\n\014aut"
-  "hor_types\030\002 \003(\0162\036.ondewo.nlu.FeedbackAut"
-  "horType\022\030\n\013has_comment\030\003 \001(\010H\000\210\001\001\022,\n\010ear"
-  "liest\030\004 \001(\0132\032.google.protobuf.Timestamp\022"
-  "*\n\006latest\030\005 \001(\0132\032.google.protobuf.Timest"
-  "amp\022\020\n\010criteria\030\006 \003(\t\022\026\n\016language_codes\030"
-  "\007 \003(\t\022\032\n\022annotator_user_ids\030\010 \003(\t\022\022\n\nori"
-  "gin_ids\030\t \003(\t\022\026\n\tscore_min\030\n \001(\002H\001\210\001\001\022\026\n"
-  "\tscore_max\030\013 \001(\002H\002\210\001\001\022(\n\005scope\030\014 \001(\0162\031.o"
-  "ndewo.nlu.FeedbackScopeB\016\n\014_has_commentB"
-  "\014\n\n_score_minB\014\n\n_score_max\"i\n\027FeedbackB"
-  "reakdownBucket\022\013\n\003key\030\001 \001(\t\022\027\n\017thumbs_up"
-  "_count\030\002 \001(\005\022\031\n\021thumbs_down_count\030\003 \001(\005\022"
-  "\r\n\005total\030\004 \001(\005\"\344\004\n\022FeedbackStatistics\022\026\n"
-  "\016total_feedback\030\001 \001(\005\022\027\n\017thumbs_up_count"
-  "\030\002 \001(\005\022\031\n\021thumbs_down_count\030\003 \001(\005\022\033\n\023ses"
-  "sion_level_count\030\004 \001(\005\022 \n\030session_step_l"
-  "evel_count\030\005 \001(\005\022\025\n\rcomment_count\030\006 \001(\005\022"
-  "\034\n\024session_review_count\030\007 \001(\005\022\035\n\025session"
-  "_comment_count\030\010 \001(\005\0228\n\013by_language\030\t \003("
-  "\0132#.ondewo.nlu.FeedbackBreakdownBucket\0226"
-  "\n\tby_intent\030\n \003(\0132#.ondewo.nlu.FeedbackB"
-  "reakdownBucket\022;\n\016by_author_type\030\013 \003(\0132#"
-  ".ondewo.nlu.FeedbackBreakdownBucket\022 \n\030u"
-  "nspecified_rating_count\030\014 \001(\005\022\024\n\014scored_"
-  "count\030\r \001(\005\022\025\n\raverage_score\030\016 \001(\002\0226\n\tby"
-  "_origin\030\017 \003(\0132#.ondewo.nlu.FeedbackBreak"
-  "downBucket\0229\n\014by_criterion\030\020 \003(\0132#.ondew"
-  "o.nlu.FeedbackBreakdownBucket\"\361\001\n\034GetFee"
-  "dbackStatisticsRequest\022\016\n\006parent\030\001 \001(\t\0221"
-  "\n\016session_filter\030\002 \001(\0132\031.ondewo.nlu.Sess"
-  "ionFilter\022)\n!include_review_and_comment_"
-  "rollup\030\003 \001(\010\022.\n\nfield_mask\030\004 \001(\0132\032.googl"
-  "e.protobuf.FieldMask\0223\n\017feedback_filter\030"
-  "\005 \001(\0132\032.ondewo.nlu.FeedbackFilter\"S\n\035Get"
-  "FeedbackStatisticsResponse\0222\n\nstatistics"
-  "\030\001 \001(\0132\036.ondewo.nlu.FeedbackStatistics\"\277"
-  "\001\n\030FeedbackTimeSeriesBucket\0220\n\014bucket_st"
-  "art\030\001 \001(\0132\032.google.protobuf.Timestamp\022\027\n"
-  "\017thumbs_up_count\030\002 \001(\005\022\031\n\021thumbs_down_co"
-  "unt\030\003 \001(\005\022\r\n\005total\030\004 \001(\005\022.\n\nbucket_end\030\005"
-  " \001(\0132\032.google.protobuf.Timestamp\"\244\003\n&Get"
-  "FeedbackStatisticsTimeSeriesRequest\022\016\n\006p"
-  "arent\030\001 \001(\t\0221\n\016session_filter\030\002 \001(\0132\031.on"
-  "dewo.nlu.SessionFilter\022\034\n\024bucket_width_s"
-  "econds\030\003 \001(\005\022\023\n\013max_buckets\030\004 \001(\005\022.\n\nfie"
-  "ld_mask\030\005 \001(\0132\032.google.protobuf.FieldMas"
-  "k\0223\n\017feedback_filter\030\006 \001(\0132\032.ondewo.nlu."
-  "FeedbackFilter\0228\n\013granularity\030\007 \001(\0162#.on"
-  "dewo.nlu.FeedbackTimeGranularity\022\021\n\ttime"
-  "_zone\030\010 \001(\t\022)\n\005start\030\t \001(\0132\032.google.prot"
-  "obuf.Timestamp\022\'\n\003end\030\n \001(\0132\032.google.pro"
-  "tobuf.Timestamp\"`\n\'GetFeedbackStatistics"
-  "TimeSeriesResponse\0225\n\007buckets\030\001 \003(\0132$.on"
-  "dewo.nlu.FeedbackTimeSeriesBucket\"\200\001\n\031Li"
-  "stSessionReviewsRequest\022\022\n\nsession_id\030\001 "
-  "\001(\t\022;\n\023session_review_view\030\002 \001(\0162\036.ondew"
-  "o.nlu.SessionReview.View\022\022\n\npage_token\030\004"
-  " \001(\t\"i\n\032ListSessionReviewsResponse\0222\n\017se"
-  "ssion_reviews\030\001 \003(\0132\031.ondewo.nlu.Session"
-  "Review\022\027\n\017next_page_token\030\002 \001(\t\"\241\001\n\027GetS"
-  "essionReviewRequest\022\031\n\021session_review_id"
-  "\030\001 \001(\t\022;\n\023session_review_view\030\002 \001(\0162\036.on"
-  "dewo.nlu.SessionReview.View\022.\n\nfield_mas"
-  "k\030\003 \001(\0132\032.google.protobuf.FieldMask\"\240\001\n\035"
-  "GetLatestSessionReviewRequest\022\022\n\nsession"
-  "_id\030\001 \001(\t\022;\n\023session_review_view\030\002 \001(\0162\036"
-  ".ondewo.nlu.SessionReview.View\022.\n\nfield_"
-  "mask\030\003 \001(\0132\032.google.protobuf.FieldMask\"\235"
-  "\002\n\014FileResource\022B\n\026document_file_resourc"
-  "e\030\001 \001(\0132 .ondewo.nlu.DocumentFileResourc"
-  "eH\000\022<\n\023audio_file_resource\030\002 \001(\0132\035.ondew"
-  "o.nlu.AudioFileResourceH\000\022<\n\023image_file_"
-  "resource\030\003 \001(\0132\035.ondewo.nlu.ImageFileRes"
-  "ourceH\000\022<\n\023video_file_resource\030\004 \001(\0132\035.o"
-  "ndewo.nlu.VideoFileResourceH\000B\017\n\rfile_re"
-  "source\"\323\001\n\024DocumentFileResource\022\014\n\004name\030"
-  "\001 \001(\t\022\024\n\014display_name\030\002 \001(\t\022\r\n\005bytes\030\003 \001"
-  "(\014\022.\n\ncreated_at\030\004 \001(\0132\032.google.protobuf"
-  ".Timestamp\022/\n\013modified_at\030\005 \001(\0132\032.google"
-  ".protobuf.Timestamp\022\022\n\ncreated_by\030\006 \001(\t\022"
-  "\023\n\013modified_by\030\007 \001(\t\"\320\001\n\021ImageFileResour"
-  "ce\022\014\n\004name\030\001 \001(\t\022\024\n\014display_name\030\002 \001(\t\022\r"
-  "\n\005bytes\030\003 \001(\014\022.\n\ncreated_at\030\004 \001(\0132\032.goog"
-  "le.protobuf.Timestamp\022/\n\013modified_at\030\005 \001"
-  "(\0132\032.google.protobuf.Timestamp\022\022\n\ncreate"
-  "d_by\030\006 \001(\t\022\023\n\013modified_by\030\007 \001(\t\"\211\003\n\021Audi"
-  "oFileResource\022\014\n\004name\030\001 \001(\t\022\r\n\005bytes\030\002 \001"
-  "(\014\022\020\n\010language\030\003 \001(\t\022\025\n\rduration_in_s\030\004 "
-  "\001(\002\022\023\n\013sample_rate\030\005 \001(\005\022C\n\030audio_file_r"
-  "esource_type\030\006 \001(\0162!.ondewo.nlu.AudioFil"
-  "eResourceType\0224\n\016transcriptions\030\007 \003(\0132\034."
-  "ondewo.nlu.S2tTranscription\022.\n\ncreated_a"
-  "t\030\010 \001(\0132\032.google.protobuf.Timestamp\022/\n\013m"
-  "odified_at\030\t \001(\0132\032.google.protobuf.Times"
-  "tamp\022\022\n\ncreated_by\030\n \001(\t\022\023\n\013modified_by\030"
-  "\013 \001(\t\022\024\n\014display_name\030\014 \001(\t\"\217\002\n\021VideoFil"
-  "eResource\022\014\n\004name\030\001 \001(\t\022\024\n\014display_name\030"
-  "\002 \001(\t\022\r\n\005bytes\030\003 \001(\014\022\025\n\rduration_in_s\030\004 "
-  "\001(\002\022\022\n\nresolution\030\005 \001(\t\022\022\n\nframe_rate\030\006 "
-  "\001(\002\022.\n\ncreated_at\030\007 \001(\0132\032.google.protobu"
-  "f.Timestamp\022/\n\013modified_at\030\010 \001(\0132\032.googl"
-  "e.protobuf.Timestamp\022\022\n\ncreated_by\030\t \001(\t"
-  "\022\023\n\013modified_by\030\n \001(\t\"\331\001\n\024GetAudioFilesR"
-  "equest\022\016\n\006parent\030\001 \001(\t\022\r\n\005names\030\002 \003(\t\022/\n"
-  "\rresource_view\030\003 \001(\0162\030.ondewo.nlu.Resour"
-  "ceView\022\022\n\npage_token\030\004 \001(\t\022-\n\014sorting_mo"
-  "de\030\005 \001(\0162\027.ondewo.nlu.SortingMode\022.\n\nfie"
-  "ld_mask\030\006 \001(\0132\032.google.protobuf.FieldMas"
-  "k\"{\n\025GetAudioFilesResponse\0222\n\013audio_file"
-  "s\030\001 \003(\0132\035.ondewo.nlu.AudioFileResource\022\025"
-  "\n\rerror_message\030\002 \001(\t\022\027\n\017next_page_token"
-  "\030\003 \001(\t\"\220\001\n\024AddAudioFilesRequest\022\016\n\006paren"
-  "t\030\001 \001(\t\022\022\n\nsession_id\030\002 \001(\t\022;\n\024audio_fil"
-  "e_resources\030\003 \003(\0132\035.ondewo.nlu.AudioFile"
-  "Resource\022\027\n\017session_step_id\030\004 \001(\t\"k\n\025Add"
-  "AudioFilesResponse\022;\n\024audio_file_resourc"
+  "\030\002 \001(\0132\031.ondewo.nlu.SessionFilter\022.\n\nfie"
+  "ld_mask\030\003 \001(\0132\032.google.protobuf.FieldMas"
+  "k\"-\n\026ListAccountIdsResponse\022\023\n\013account_i"
+  "ds\030\001 \003(\t\"h\n#ListPropertyIdsOfAllSessions"
+  "Request\022\016\n\006parent\030\001 \001(\t\0221\n\016session_filte"
+  "r\030\002 \001(\0132\031.ondewo.nlu.SessionFilter\"/\n\027Li"
+  "stPropertyIdsResponse\022\024\n\014property_ids\030\001 "
+  "\003(\t\"j\n%ListDatastreamIdsOfAllSessionsReq"
+  "uest\022\016\n\006parent\030\001 \001(\t\0221\n\016session_filter\030\002"
+  " \001(\0132\031.ondewo.nlu.SessionFilter\"3\n\031ListD"
+  "atastreamIdsResponse\022\026\n\016datastream_ids\030\001"
+  " \003(\t\"\226\001\n!ListOriginIdsOfAllSessionsReque"
+  "st\022\016\n\006parent\030\001 \001(\t\0221\n\016session_filter\030\002 \001"
+  "(\0132\031.ondewo.nlu.SessionFilter\022.\n\nfield_m"
+  "ask\030\003 \001(\0132\032.google.protobuf.FieldMask\"+\n"
+  "\025ListOriginIdsResponse\022\022\n\norigin_ids\030\001 \003"
+  "(\t\"=\n\027AddSessionLabelsRequest\022\022\n\nsession"
+  "_id\030\001 \001(\t\022\016\n\006labels\030\002 \003(\t\"@\n\032DeleteSessi"
+  "onLabelsRequest\022\022\n\nsession_id\030\001 \001(\t\022\016\n\006l"
+  "abels\030\002 \003(\t\"T\n\030AddSessionCommentRequest\022"
+  "\022\n\nsession_id\030\001 \001(\t\022$\n\007comment\030\002 \001(\0132\023.o"
+  "ndewo.nlu.Comment\"I\n\034DeleteSessionCommen"
+  "tsRequest\022\022\n\nsession_id\030\001 \001(\t\022\025\n\rcomment"
+  "_names\030\002 \003(\t\"X\n\034UpdateSessionCommentsReq"
+  "uest\022\022\n\nsession_id\030\001 \001(\t\022$\n\007comment\030\002 \001("
+  "\0132\023.ondewo.nlu.Comment\"\236\001\n\032ListSessionCo"
+  "mmentsRequest\022\022\n\nsession_id\030\001 \001(\t\022\022\n\npag"
+  "e_token\030\002 \001(\t\022.\n\nfield_mask\030\003 \001(\0132\032.goog"
+  "le.protobuf.FieldMask\022\030\n\013is_resolved\030\004 \001"
+  "(\010H\000\210\001\001B\016\n\014_is_resolved\"\332\001\n\'ListSessionC"
+  "ommentsOfAllSessionsRequest\022\016\n\006parent\030\001 "
+  "\001(\t\0221\n\016session_filter\030\002 \001(\0132\031.ondewo.nlu"
+  ".SessionFilter\022\022\n\npage_token\030\003 \001(\t\022.\n\nfi"
+  "eld_mask\030\004 \001(\0132\032.google.protobuf.FieldMa"
+  "sk\022\030\n\013is_resolved\030\005 \001(\010H\000\210\001\001B\016\n\014_is_reso"
+  "lved\"W\n\033ListSessionCommentsResponse\022$\n\007c"
+  "omment\030\001 \003(\0132\023.ondewo.nlu.Comment\022\022\n\npag"
+  "e_token\030\002 \001(\t\"\300\004\n\017SessionFeedback\022\014\n\004nam"
+  "e\030\001 \001(\t\022\022\n\nsession_id\030\002 \001(\t\022\027\n\017session_s"
+  "tep_id\030\003 \001(\t\022\023\n\013response_id\030\004 \001(\t\022%\n\035ses"
+  "sion_step_llm_telemetry_id\030\005 \001(\t\022*\n\006rati"
+  "ng\030\006 \001(\0162\032.ondewo.nlu.FeedbackRating\022\031\n\021"
+  "categorical_value\030\007 \001(\t\022\022\n\005score\030\010 \001(\002H\000"
+  "\210\001\001\022\017\n\007comment\030\t \001(\t\022\021\n\tcriterion\030\n \001(\t\022"
+  "3\n\013author_type\030\013 \001(\0162\036.ondewo.nlu.Feedba"
+  "ckAuthorType\022\031\n\021annotator_user_id\030\014 \001(\t\022"
+  "\021\n\torigin_id\030\r \001(\t\022\032\n\022identified_user_id"
+  "\030\016 \001(\t\022$\n\003raw\030\017 \001(\0132\027.google.protobuf.St"
+  "ruct\022.\n\ncreated_at\030\020 \001(\0132\032.google.protob"
+  "uf.Timestamp\022/\n\013modified_at\030\021 \001(\0132\032.goog"
+  "le.protobuf.Timestamp\022\022\n\ncreated_by\030\022 \001("
+  "\t\022\023\n\013modified_by\030\023 \001(\tB\010\n\006_score\"^\n\031AddS"
+  "essionFeedbackRequest\022\022\n\nsession_id\030\001 \001("
+  "\t\022-\n\010feedback\030\002 \001(\0132\033.ondewo.nlu.Session"
+  "Feedback\"{\n\035AddSessionStepFeedbackReques"
+  "t\022\022\n\nsession_id\030\001 \001(\t\022\027\n\017session_step_id"
+  "\030\002 \001(\t\022-\n\010feedback\030\003 \001(\0132\033.ondewo.nlu.Se"
+  "ssionFeedback\"Y\n\031GetSessionFeedbackReque"
+  "st\022\014\n\004name\030\001 \001(\t\022.\n\nfield_mask\030\002 \001(\0132\032.g"
+  "oogle.protobuf.FieldMask\"~\n\034UpdateSessio"
+  "nFeedbackRequest\022-\n\010feedback\030\001 \001(\0132\033.ond"
+  "ewo.nlu.SessionFeedback\022/\n\013update_mask\030\002"
+  " \001(\0132\032.google.protobuf.FieldMask\",\n\034Dele"
+  "teSessionFeedbackRequest\022\014\n\004name\030\001 \001(\t\"t"
+  "\n\032ListSessionFeedbackRequest\022\022\n\nsession_"
+  "id\030\001 \001(\t\022\022\n\npage_token\030\002 \001(\t\022.\n\nfield_ma"
+  "sk\030\003 \001(\0132\032.google.protobuf.FieldMask\"\367\001\n"
+  "\'ListSessionFeedbackOfAllSessionsRequest"
+  "\022\016\n\006parent\030\001 \001(\t\0221\n\016session_filter\030\002 \001(\013"
+  "2\031.ondewo.nlu.SessionFilter\022\022\n\npage_toke"
+  "n\030\003 \001(\t\022.\n\nfield_mask\030\004 \001(\0132\032.google.pro"
+  "tobuf.FieldMask\0223\n\017feedback_filter\030\005 \001(\013"
+  "2\032.ondewo.nlu.FeedbackFilter\022\020\n\010order_by"
+  "\030\006 \001(\t\"z\n\033ListSessionFeedbackResponse\022-\n"
+  "\010feedback\030\001 \003(\0132\033.ondewo.nlu.SessionFeed"
+  "back\022\027\n\017next_page_token\030\002 \001(\t\022\023\n\013total_c"
+  "ount\030\003 \001(\005\"\307\003\n\016FeedbackFilter\022+\n\007ratings"
+  "\030\001 \003(\0162\032.ondewo.nlu.FeedbackRating\0224\n\014au"
+  "thor_types\030\002 \003(\0162\036.ondewo.nlu.FeedbackAu"
+  "thorType\022\030\n\013has_comment\030\003 \001(\010H\000\210\001\001\022,\n\010ea"
+  "rliest\030\004 \001(\0132\032.google.protobuf.Timestamp"
+  "\022*\n\006latest\030\005 \001(\0132\032.google.protobuf.Times"
+  "tamp\022\020\n\010criteria\030\006 \003(\t\022\026\n\016language_codes"
+  "\030\007 \003(\t\022\032\n\022annotator_user_ids\030\010 \003(\t\022\022\n\nor"
+  "igin_ids\030\t \003(\t\022\026\n\tscore_min\030\n \001(\002H\001\210\001\001\022\026"
+  "\n\tscore_max\030\013 \001(\002H\002\210\001\001\022(\n\005scope\030\014 \001(\0162\031."
+  "ondewo.nlu.FeedbackScopeB\016\n\014_has_comment"
+  "B\014\n\n_score_minB\014\n\n_score_max\"i\n\027Feedback"
+  "BreakdownBucket\022\013\n\003key\030\001 \001(\t\022\027\n\017thumbs_u"
+  "p_count\030\002 \001(\005\022\031\n\021thumbs_down_count\030\003 \001(\005"
+  "\022\r\n\005total\030\004 \001(\005\"\344\004\n\022FeedbackStatistics\022\026"
+  "\n\016total_feedback\030\001 \001(\005\022\027\n\017thumbs_up_coun"
+  "t\030\002 \001(\005\022\031\n\021thumbs_down_count\030\003 \001(\005\022\033\n\023se"
+  "ssion_level_count\030\004 \001(\005\022 \n\030session_step_"
+  "level_count\030\005 \001(\005\022\025\n\rcomment_count\030\006 \001(\005"
+  "\022\034\n\024session_review_count\030\007 \001(\005\022\035\n\025sessio"
+  "n_comment_count\030\010 \001(\005\0228\n\013by_language\030\t \003"
+  "(\0132#.ondewo.nlu.FeedbackBreakdownBucket\022"
+  "6\n\tby_intent\030\n \003(\0132#.ondewo.nlu.Feedback"
+  "BreakdownBucket\022;\n\016by_author_type\030\013 \003(\0132"
+  "#.ondewo.nlu.FeedbackBreakdownBucket\022 \n\030"
+  "unspecified_rating_count\030\014 \001(\005\022\024\n\014scored"
+  "_count\030\r \001(\005\022\025\n\raverage_score\030\016 \001(\002\0226\n\tb"
+  "y_origin\030\017 \003(\0132#.ondewo.nlu.FeedbackBrea"
+  "kdownBucket\0229\n\014by_criterion\030\020 \003(\0132#.onde"
+  "wo.nlu.FeedbackBreakdownBucket\"\361\001\n\034GetFe"
+  "edbackStatisticsRequest\022\016\n\006parent\030\001 \001(\t\022"
+  "1\n\016session_filter\030\002 \001(\0132\031.ondewo.nlu.Ses"
+  "sionFilter\022)\n!include_review_and_comment"
+  "_rollup\030\003 \001(\010\022.\n\nfield_mask\030\004 \001(\0132\032.goog"
+  "le.protobuf.FieldMask\0223\n\017feedback_filter"
+  "\030\005 \001(\0132\032.ondewo.nlu.FeedbackFilter\"S\n\035Ge"
+  "tFeedbackStatisticsResponse\0222\n\nstatistic"
+  "s\030\001 \001(\0132\036.ondewo.nlu.FeedbackStatistics\""
+  "\277\001\n\030FeedbackTimeSeriesBucket\0220\n\014bucket_s"
+  "tart\030\001 \001(\0132\032.google.protobuf.Timestamp\022\027"
+  "\n\017thumbs_up_count\030\002 \001(\005\022\031\n\021thumbs_down_c"
+  "ount\030\003 \001(\005\022\r\n\005total\030\004 \001(\005\022.\n\nbucket_end\030"
+  "\005 \001(\0132\032.google.protobuf.Timestamp\"\244\003\n&Ge"
+  "tFeedbackStatisticsTimeSeriesRequest\022\016\n\006"
+  "parent\030\001 \001(\t\0221\n\016session_filter\030\002 \001(\0132\031.o"
+  "ndewo.nlu.SessionFilter\022\034\n\024bucket_width_"
+  "seconds\030\003 \001(\005\022\023\n\013max_buckets\030\004 \001(\005\022.\n\nfi"
+  "eld_mask\030\005 \001(\0132\032.google.protobuf.FieldMa"
+  "sk\0223\n\017feedback_filter\030\006 \001(\0132\032.ondewo.nlu"
+  ".FeedbackFilter\0228\n\013granularity\030\007 \001(\0162#.o"
+  "ndewo.nlu.FeedbackTimeGranularity\022\021\n\ttim"
+  "e_zone\030\010 \001(\t\022)\n\005start\030\t \001(\0132\032.google.pro"
+  "tobuf.Timestamp\022\'\n\003end\030\n \001(\0132\032.google.pr"
+  "otobuf.Timestamp\"`\n\'GetFeedbackStatistic"
+  "sTimeSeriesResponse\0225\n\007buckets\030\001 \003(\0132$.o"
+  "ndewo.nlu.FeedbackTimeSeriesBucket\"\200\001\n\031L"
+  "istSessionReviewsRequest\022\022\n\nsession_id\030\001"
+  " \001(\t\022;\n\023session_review_view\030\002 \001(\0162\036.onde"
+  "wo.nlu.SessionReview.View\022\022\n\npage_token\030"
+  "\004 \001(\t\"i\n\032ListSessionReviewsResponse\0222\n\017s"
+  "ession_reviews\030\001 \003(\0132\031.ondewo.nlu.Sessio"
+  "nReview\022\027\n\017next_page_token\030\002 \001(\t\"\241\001\n\027Get"
+  "SessionReviewRequest\022\031\n\021session_review_i"
+  "d\030\001 \001(\t\022;\n\023session_review_view\030\002 \001(\0162\036.o"
+  "ndewo.nlu.SessionReview.View\022.\n\nfield_ma"
+  "sk\030\003 \001(\0132\032.google.protobuf.FieldMask\"\240\001\n"
+  "\035GetLatestSessionReviewRequest\022\022\n\nsessio"
+  "n_id\030\001 \001(\t\022;\n\023session_review_view\030\002 \001(\0162"
+  "\036.ondewo.nlu.SessionReview.View\022.\n\nfield"
+  "_mask\030\003 \001(\0132\032.google.protobuf.FieldMask\""
+  "\235\002\n\014FileResource\022B\n\026document_file_resour"
+  "ce\030\001 \001(\0132 .ondewo.nlu.DocumentFileResour"
+  "ceH\000\022<\n\023audio_file_resource\030\002 \001(\0132\035.onde"
+  "wo.nlu.AudioFileResourceH\000\022<\n\023image_file"
+  "_resource\030\003 \001(\0132\035.ondewo.nlu.ImageFileRe"
+  "sourceH\000\022<\n\023video_file_resource\030\004 \001(\0132\035."
+  "ondewo.nlu.VideoFileResourceH\000B\017\n\rfile_r"
+  "esource\"\323\001\n\024DocumentFileResource\022\014\n\004name"
+  "\030\001 \001(\t\022\024\n\014display_name\030\002 \001(\t\022\r\n\005bytes\030\003 "
+  "\001(\014\022.\n\ncreated_at\030\004 \001(\0132\032.google.protobu"
+  "f.Timestamp\022/\n\013modified_at\030\005 \001(\0132\032.googl"
+  "e.protobuf.Timestamp\022\022\n\ncreated_by\030\006 \001(\t"
+  "\022\023\n\013modified_by\030\007 \001(\t\"\320\001\n\021ImageFileResou"
+  "rce\022\014\n\004name\030\001 \001(\t\022\024\n\014display_name\030\002 \001(\t\022"
+  "\r\n\005bytes\030\003 \001(\014\022.\n\ncreated_at\030\004 \001(\0132\032.goo"
+  "gle.protobuf.Timestamp\022/\n\013modified_at\030\005 "
+  "\001(\0132\032.google.protobuf.Timestamp\022\022\n\ncreat"
+  "ed_by\030\006 \001(\t\022\023\n\013modified_by\030\007 \001(\t\"\211\003\n\021Aud"
+  "ioFileResource\022\014\n\004name\030\001 \001(\t\022\r\n\005bytes\030\002 "
+  "\001(\014\022\020\n\010language\030\003 \001(\t\022\025\n\rduration_in_s\030\004"
+  " \001(\002\022\023\n\013sample_rate\030\005 \001(\005\022C\n\030audio_file_"
+  "resource_type\030\006 \001(\0162!.ondewo.nlu.AudioFi"
+  "leResourceType\0224\n\016transcriptions\030\007 \003(\0132\034"
+  ".ondewo.nlu.S2tTranscription\022.\n\ncreated_"
+  "at\030\010 \001(\0132\032.google.protobuf.Timestamp\022/\n\013"
+  "modified_at\030\t \001(\0132\032.google.protobuf.Time"
+  "stamp\022\022\n\ncreated_by\030\n \001(\t\022\023\n\013modified_by"
+  "\030\013 \001(\t\022\024\n\014display_name\030\014 \001(\t\"\217\002\n\021VideoFi"
+  "leResource\022\014\n\004name\030\001 \001(\t\022\024\n\014display_name"
+  "\030\002 \001(\t\022\r\n\005bytes\030\003 \001(\014\022\025\n\rduration_in_s\030\004"
+  " \001(\002\022\022\n\nresolution\030\005 \001(\t\022\022\n\nframe_rate\030\006"
+  " \001(\002\022.\n\ncreated_at\030\007 \001(\0132\032.google.protob"
+  "uf.Timestamp\022/\n\013modified_at\030\010 \001(\0132\032.goog"
+  "le.protobuf.Timestamp\022\022\n\ncreated_by\030\t \001("
+  "\t\022\023\n\013modified_by\030\n \001(\t\"\331\001\n\024GetAudioFiles"
+  "Request\022\016\n\006parent\030\001 \001(\t\022\r\n\005names\030\002 \003(\t\022/"
+  "\n\rresource_view\030\003 \001(\0162\030.ondewo.nlu.Resou"
+  "rceView\022\022\n\npage_token\030\004 \001(\t\022-\n\014sorting_m"
+  "ode\030\005 \001(\0162\027.ondewo.nlu.SortingMode\022.\n\nfi"
+  "eld_mask\030\006 \001(\0132\032.google.protobuf.FieldMa"
+  "sk\"{\n\025GetAudioFilesResponse\0222\n\013audio_fil"
   "es\030\001 \003(\0132\035.ondewo.nlu.AudioFileResource\022"
-  "\025\n\rerror_message\030\002 \001(\t\"8\n\027DeleteAudioFil"
-  "esRequest\022\016\n\006parent\030\001 \001(\t\022\r\n\005names\030\002 \003(\t"
-  "\"@\n\030DeleteAudioFilesResponse\022\r\n\005names\030\001 "
-  "\003(\t\022\025\n\rerror_message\030\002 \001(\t\"\337\001\n\025ListAudio"
-  "FilesRequest\022\016\n\006parent\030\001 \001(\t\022\022\n\nsession_"
+  "\025\n\rerror_message\030\002 \001(\t\022\027\n\017next_page_toke"
+  "n\030\003 \001(\t\"\220\001\n\024AddAudioFilesRequest\022\016\n\006pare"
+  "nt\030\001 \001(\t\022\022\n\nsession_id\030\002 \001(\t\022;\n\024audio_fi"
+  "le_resources\030\003 \003(\0132\035.ondewo.nlu.AudioFil"
+  "eResource\022\027\n\017session_step_id\030\004 \001(\t\"k\n\025Ad"
+  "dAudioFilesResponse\022;\n\024audio_file_resour"
+  "ces\030\001 \003(\0132\035.ondewo.nlu.AudioFileResource"
+  "\022\025\n\rerror_message\030\002 \001(\t\"8\n\027DeleteAudioFi"
+  "lesRequest\022\016\n\006parent\030\001 \001(\t\022\r\n\005names\030\002 \003("
+  "\t\"@\n\030DeleteAudioFilesResponse\022\r\n\005names\030\001"
+  " \003(\t\022\025\n\rerror_message\030\002 \001(\t\"\337\001\n\025ListAudi"
+  "oFilesRequest\022\016\n\006parent\030\001 \001(\t\022\022\n\nsession"
+  "_id\030\002 \001(\t\022/\n\rresource_view\030\003 \001(\0162\030.ondew"
+  "o.nlu.ResourceView\022\022\n\npage_token\030\004 \001(\t\022-"
+  "\n\014sorting_mode\030\005 \001(\0162\027.ondewo.nlu.Sortin"
+  "gMode\022.\n\nfield_mask\030\006 \001(\0132\032.google.proto"
+  "buf.FieldMask\"|\n\026ListAudioFilesResponse\022"
+  "2\n\013audio_files\030\001 \003(\0132\035.ondewo.nlu.AudioF"
+  "ileResource\022\027\n\017next_page_token\030\002 \001(\t\022\025\n\r"
+  "error_message\030\003 \001(\t\"\243\001\n\034GetAudioFileOfSe"
+  "ssionRequest\022\016\n\006parent\030\001 \001(\t\022\022\n\nsession_"
   "id\030\002 \001(\t\022/\n\rresource_view\030\003 \001(\0162\030.ondewo"
-  ".nlu.ResourceView\022\022\n\npage_token\030\004 \001(\t\022-\n"
-  "\014sorting_mode\030\005 \001(\0162\027.ondewo.nlu.Sorting"
-  "Mode\022.\n\nfield_mask\030\006 \001(\0132\032.google.protob"
-  "uf.FieldMask\"|\n\026ListAudioFilesResponse\0222"
-  "\n\013audio_files\030\001 \003(\0132\035.ondewo.nlu.AudioFi"
-  "leResource\022\027\n\017next_page_token\030\002 \001(\t\022\025\n\re"
-  "rror_message\030\003 \001(\t\"\243\001\n\034GetAudioFileOfSes"
-  "sionRequest\022\016\n\006parent\030\001 \001(\t\022\022\n\nsession_i"
-  "d\030\002 \001(\t\022/\n\rresource_view\030\003 \001(\0162\030.ondewo."
-  "nlu.ResourceView\022.\n\nfield_mask\030\004 \001(\0132\032.g"
-  "oogle.protobuf.FieldMask*q\n\021Transcriptio"
-  "nType\022\"\n\036TRANSCRIPTION_TYPE_UNSPECIFIED\020"
-  "\000\022\032\n\026TRANSCRIPTION_TYPE_S2T\020\001\022\034\n\030TRANSCR"
-  "IPTION_TYPE_HUMAN\020\002*\243\001\n\017ReasoningEffort\022"
-  " \n\034REASONING_EFFORT_UNSPECIFIED\020\000\022\034\n\030REA"
-  "SONING_EFFORT_MINIMAL\020\001\022\030\n\024REASONING_EFF"
-  "ORT_LOW\020\002\022\033\n\027REASONING_EFFORT_MEDIUM\020\003\022\031"
-  "\n\025REASONING_EFFORT_HIGH\020\004*w\n\021LlmSafetyLo"
-  "cation\022#\n\037LLM_SAFETY_LOCATION_UNSPECIFIE"
-  "D\020\000\022\035\n\031LLM_SAFETY_LOCATION_INPUT\020\001\022\036\n\032LL"
-  "M_SAFETY_LOCATION_OUTPUT\020\002*\240\001\n\021LlmAgentN"
-  "odePhase\022$\n LLM_AGENT_NODE_PHASE_UNSPECI"
-  "FIED\020\000\022 \n\034LLM_AGENT_NODE_PHASE_STARTED\020\001"
-  "\022\"\n\036LLM_AGENT_NODE_PHASE_COMPLETED\020\002\022\037\n\033"
-  "LLM_AGENT_NODE_PHASE_FAILED\020\003*\374\002\n\026TurnIn"
-  "terruptionReason\022(\n$TURN_INTERRUPTION_RE"
-  "ASON_UNSPECIFIED\020\000\022%\n!TURN_INTERRUPTION_"
-  "REASON_BARGE_IN\020\001\0228\n4TURN_INTERRUPTION_R"
-  "EASON_CALLER_SPOKE_WHILE_THINKING\020\002\022\'\n#T"
-  "URN_INTERRUPTION_REASON_CALL_ENDED\020\003\022\'\n#"
-  "TURN_INTERRUPTION_REASON_FILLER_CUT\020\004\022-\n"
-  ")TURN_INTERRUPTION_REASON_NO_FINAL_TIMEO"
-  "UT\020\005\022.\n*TURN_INTERRUPTION_REASON_OPERATO"
-  "R_TAKEOVER\020\006\022&\n\"TURN_INTERRUPTION_REASON"
-  "_BOT_MUTED\020\007*b\n\024BackgroundWorkPolicy\022\037\n\033"
-  "BACKGROUND_WORK_POLICY_KEEP\020\000\022)\n%BACKGRO"
-  "UND_WORK_POLICY_CANCEL_PENDING\020\001*\320\001\n\022Hea"
-  "rdTextPrecision\022$\n HEARD_TEXT_PRECISION_"
-  "UNSPECIFIED\020\000\022#\n\037HEARD_TEXT_PRECISION_NO"
-  "NE_HEARD\020\001\022\035\n\031HEARD_TEXT_PRECISION_FULL\020"
-  "\002\022)\n%HEARD_TEXT_PRECISION_ESTIMATED_SERV"
-  "ER\020\003\022%\n!HEARD_TEXT_PRECISION_PROPORTIONA"
-  "L\020\004*\355\002\n\024TurnControlAckStatus\022\'\n#TURN_CON"
-  "TROL_ACK_STATUS_UNSPECIFIED\020\000\022%\n!TURN_CO"
-  "NTROL_ACK_STATUS_CANCELLED\020\001\022,\n(TURN_CON"
-  "TROL_ACK_STATUS_CANCELLED_QUEUED\020\002\022,\n(TU"
-  "RN_CONTROL_ACK_STATUS_ALREADY_FINISHED\020\003"
-  "\022(\n$TURN_CONTROL_ACK_STATUS_UNKNOWN_TURN"
-  "\020\004\022)\n%TURN_CONTROL_ACK_STATUS_HEARD_APPL"
-  "IED\020\005\022\'\n#TURN_CONTROL_ACK_STATUS_HEARD_S"
-  "TALE\020\006\022+\n\'TURN_CONTROL_ACK_STATUS_DRAFT_"
-  "DISCARDED\020\007*\255\001\n\033WarmTransferIntroTextSou"
-  "rce\022/\n+WARM_TRANSFER_INTRO_TEXT_SOURCE_U"
-  "NSPECIFIED\020\000\022,\n(WARM_TRANSFER_INTRO_TEXT"
-  "_SOURCE_TEMPLATE\020\001\022/\n+WARM_TRANSFER_INTR"
-  "O_TEXT_SOURCE_LLM_SUMMARY\020\002*\367\001\n\031WarmTran"
-  "sferIntroDecision\022,\n(WARM_TRANSFER_INTRO"
-  "_DECISION_UNSPECIFIED\020\000\022(\n$WARM_TRANSFER"
-  "_INTRO_DECISION_PENDING\020\001\022)\n%WARM_TRANSF"
-  "ER_INTRO_DECISION_ACCEPTED\020\002\022)\n%WARM_TRA"
-  "NSFER_INTRO_DECISION_DECLINED\020\003\022,\n(WARM_"
-  "TRANSFER_INTRO_DECISION_NO_DECISION\020\004*\314\001"
-  "\n\032WarmTransferIntroDecidedBy\022.\n*WARM_TRA"
-  "NSFER_INTRO_DECIDED_BY_UNSPECIFIED\020\000\022\'\n#"
-  "WARM_TRANSFER_INTRO_DECIDED_BY_DTMF\020\001\022)\n"
-  "%WARM_TRANSFER_INTRO_DECIDED_BY_SPEECH\020\002"
-  "\022*\n&WARM_TRANSFER_INTRO_DECIDED_BY_TIMEO"
-  "UT\020\003*\224\002\n\026WarmTransferIntroStage\022)\n%WARM_"
-  "TRANSFER_INTRO_STAGE_UNSPECIFIED\020\000\022&\n\"WA"
-  "RM_TRANSFER_INTRO_STAGE_PREPARED\020\001\022)\n%WA"
-  "RM_TRANSFER_INTRO_STAGE_READY_ASKED\020\002\022*\n"
-  "&WARM_TRANSFER_INTRO_STAGE_INTRO_SPOKEN\020"
-  "\003\022*\n&WARM_TRANSFER_INTRO_STAGE_REASON_AS"
-  "KED\020\004\022$\n WARM_TRANSFER_INTRO_STAGE_CLOSE"
-  "D\020\005*\373\001\n\rAudioEncoding\022\036\n\032AUDIO_ENCODING_"
-  "UNSPECIFIED\020\000\022\034\n\030AUDIO_ENCODING_LINEAR_1"
-  "6\020\001\022\027\n\023AUDIO_ENCODING_FLAC\020\002\022\030\n\024AUDIO_EN"
-  "CODING_MULAW\020\003\022\026\n\022AUDIO_ENCODING_AMR\020\004\022\031"
-  "\n\025AUDIO_ENCODING_AMR_WB\020\005\022\033\n\027AUDIO_ENCOD"
-  "ING_OGG_OPUS\020\006\022)\n%AUDIO_ENCODING_SPEEX_W"
-  "ITH_HEADER_BYTE\020\007*\203\001\n\022ComparisonOperator"
-  "\022\t\n\005EQUAL\020\000\022\013\n\007GREATER\020\001\022\024\n\020GREATER_OR_E"
-  "QUAL\020\002\022\021\n\rLESS_OR_EQUAL\020\003\022\014\n\010CONTAINS\020\004\022"
-  "\017\n\013STARTS_WITH\020\005\022\r\n\tENDS_WITH\020\006*q\n\016Feedb"
-  "ackRating\022\037\n\033FEEDBACK_RATING_UNSPECIFIED"
-  "\020\000\022\035\n\031FEEDBACK_RATING_THUMBS_UP\020\001\022\037\n\033FEE"
-  "DBACK_RATING_THUMBS_DOWN\020\002*\271\001\n\022FeedbackA"
-  "uthorType\022$\n FEEDBACK_AUTHOR_TYPE_UNSPEC"
-  "IFIED\020\000\022\'\n#FEEDBACK_AUTHOR_TYPE_HUMAN_RE"
-  "VIEWER\020\001\022\'\n#FEEDBACK_AUTHOR_TYPE_TECHNIC"
-  "AL_USER\020\002\022+\n\'FEEDBACK_AUTHOR_TYPE_END_US"
-  "ER_ANONYMOUS\020\003*p\n\rFeedbackScope\022\036\n\032FEEDB"
-  "ACK_SCOPE_UNSPECIFIED\020\000\022 \n\034FEEDBACK_SCOP"
-  "E_SESSION_LEVEL\020\001\022\035\n\031FEEDBACK_SCOPE_STEP"
-  "_LEVEL\020\002*\370\001\n\027FeedbackTimeGranularity\022)\n%"
-  "FEEDBACK_TIME_GRANULARITY_UNSPECIFIED\020\000\022"
-  "\"\n\036FEEDBACK_TIME_GRANULARITY_HOUR\020\001\022!\n\035F"
-  "EEDBACK_TIME_GRANULARITY_DAY\020\002\022\"\n\036FEEDBA"
-  "CK_TIME_GRANULARITY_WEEK\020\003\022#\n\037FEEDBACK_T"
-  "IME_GRANULARITY_MONTH\020\004\022\"\n\036FEEDBACK_TIME"
-  "_GRANULARITY_YEAR\020\005*{\n\014ResourceView\022\035\n\031R"
-  "ESOURCE_VIEW_UNSPECIFIED\020\000\022\026\n\022RESOURCE_V"
-  "IEW_FULL\020\001\022\031\n\025RESOURCE_VIEW_PARTIAL\020\002\022\031\n"
-  "\025RESOURCE_VIEW_MINIMUM\020\003*\257\001\n\025AudioFileRe"
-  "sourceType\022(\n$AUDIO_FILE_RESOURCE_TYPE_U"
-  "NSPECIFIED\020\000\022 \n\034AUDIO_FILE_RESOURCE_TYPE"
-  "_T2S\020\001\022 \n\034AUDIO_FILE_RESOURCE_TYPE_S2T\020\002"
-  "\022(\n$AUDIO_FILE_RESOURCE_TYPE_S2T_AND_T2S"
-  "\020\0032\373A\n\010Sessions\022\224\001\n\014DetectIntent\022\037.ondew"
-  "o.nlu.DetectIntentRequest\032 .ondewo.nlu.D"
-  "etectIntentResponse\"A\202\323\344\223\002;\"6/v2/{sessio"
-  "n=projects/*/agent/sessions/*}:detectInt"
-  "ent:\001*\022p\n\025StreamingDetectIntent\022(.ondewo"
-  ".nlu.StreamingDetectIntentRequest\032).onde"
-  "wo.nlu.StreamingDetectIntentResponse(\0010\001"
-  "\022\230\001\n\rInterruptTurn\022 .ondewo.nlu.Interrup"
-  "tTurnRequest\032!.ondewo.nlu.InterruptTurnR"
-  "esponse\"B\202\323\344\223\002<\"7/v2/{session=projects/*"
-  "/agent/sessions/*}:interruptTurn:\001*\022\312\001\n\030"
-  "PrepareWarmTransferIntro\022+.ondewo.nlu.Pr"
-  "epareWarmTransferIntroRequest\032,.ondewo.n"
-  "lu.PrepareWarmTransferIntroResponse\"S\202\323\344"
-  "\223\002M\"H/v2/{intro_session=projects/*/agent"
-  "/sessions/*}:prepareWarmTransferIntro:\001*"
-  "\022\305\001\n\033GetWarmTransferIntroOutcome\022..ondew"
-  "o.nlu.GetWarmTransferIntroOutcomeRequest"
-  "\032$.ondewo.nlu.WarmTransferIntroOutcome\"P"
-  "\202\323\344\223\002J\022H/v2/{intro_session=projects/*/ag"
-  "ent/sessions/*}/warmTransferIntroOutcome"
-  "\022\201\001\n\014ListSessions\022\037.ondewo.nlu.ListSessi"
-  "onsRequest\032 .ondewo.nlu.ListSessionsResp"
-  "onse\".\202\323\344\223\002(\022&/v2/{parent=projects/*/age"
-  "nt}/sessions\022v\n\nGetSession\022\035.ondewo.nlu."
-  "GetSessionRequest\032\023.ondewo.nlu.Session\"4"
-  "\202\323\344\223\002.\022,/v2/{session_id=projects/*/agent"
-  "/sessions/*}\022y\n\rCreateSession\022 .ondewo.n"
-  "lu.CreateSessionRequest\032\023.ondewo.nlu.Ses"
-  "sion\"1\202\323\344\223\002+\"&/v2/{parent=projects/*/age"
-  "nt}/sessions:\001*\022T\n\021CreateSessionStep\022$.o"
-  "ndewo.nlu.CreateSessionStepRequest\032\027.ond"
-  "ewo.nlu.SessionStep\"\000\022\224\001\n\016GetSessionStep"
-  "\022!.ondewo.nlu.GetSessionStepRequest\032\027.on"
-  "dewo.nlu.SessionStep\"F\202\323\344\223\002@\";/v2/{sessi"
-  "on_id=projects/*/agent/sessions/*}:getSe"
-  "ssionStep:\001*\022\235\001\n\021UpdateSessionStep\022$.ond"
-  "ewo.nlu.UpdateSessionStepRequest\032\027.ondew"
-  "o.nlu.SessionStep\"I\202\323\344\223\002C\">/v2/{session_"
-  "id=projects/*/agent/sessions/*}:updateSe"
-  "ssionStep:\001*\022\234\001\n\021DeleteSessionStep\022$.ond"
-  "ewo.nlu.DeleteSessionStepRequest\032\026.googl"
-  "e.protobuf.Empty\"I\202\323\344\223\002C\">/v2/{session_i"
-  "d=projects/*/agent/sessions/*}:deleteSes"
-  "sionStep:\001*\022\177\n\rDeleteSession\022 .ondewo.nl"
-  "u.DeleteSessionRequest\032\026.google.protobuf"
-  ".Empty\"4\202\323\344\223\002.*,/v2/{session_id=projects"
-  "/*/agent/sessions/*}\022\235\001\n\021ListSessionLabe"
-  "ls\022$.ondewo.nlu.ListSessionLabelsRequest"
-  "\032%.ondewo.nlu.ListSessionLabelsResponse\""
-  ";\202\323\344\223\0025\0223/v2/{session_id=projects/*/agen"
-  "t/sessions/*}/labels\022\261\001\n\036ListSessionLabe"
-  "lsOfAllSessions\0221.ondewo.nlu.ListSession"
-  "LabelsOfAllSessionsRequest\032%.ondewo.nlu."
-  "ListSessionLabelsResponse\"5\202\323\344\223\002/\022-/v2/{"
-  "parent=projects/*/agent}/sessions/labels"
-  "\022\271\001\n\036ListLanguageCodesOfAllSessions\0221.on"
-  "dewo.nlu.ListLanguageCodesOfAllSessionsR"
-  "equest\032%.ondewo.nlu.ListLanguageCodesRes"
-  "ponse\"=\202\323\344\223\0027\0225/v2/{parent=projects/*/ag"
-  "ent}/sessions/language_codes\022\275\001\n\037ListMat"
-  "chedIntentsOfAllSessions\0222.ondewo.nlu.Li"
-  "stMatchedIntentsOfAllSessionsRequest\032&.o"
-  "ndewo.nlu.ListMatchedIntentsResponse\">\202\323"
-  "\344\223\0028\0226/v2/{parent=projects/*/agent}/sess"
-  "ions/matched_intents\022\316\001\n#ListMatchedEnti"
-  "tyTypesOfAllSessions\0226.ondewo.nlu.ListMa"
-  "tchedEntityTypesOfAllSessionsRequest\032*.o"
-  "ndewo.nlu.ListMatchedEntityTypesResponse"
-  "\"C\202\323\344\223\002=\022;/v2/{parent=projects/*/agent}/"
-  "sessions/matched_entity_types\022\241\001\n\030ListUs"
-  "erIdsOfAllSessions\022+.ondewo.nlu.ListUser"
-  "IdsOfAllSessionsRequest\032\037.ondewo.nlu.Lis"
-  "tUserIdsResponse\"7\202\323\344\223\0021\022//v2/{parent=pr"
-  "ojects/*/agent}/sessions/user_ids\022\312\001\n\"Li"
-  "stIdentifiedUserIdsOfAllSessions\0225.ondew"
-  "o.nlu.ListIdentifiedUserIdsOfAllSessions"
-  "Request\032).ondewo.nlu.ListIdentifiedUserI"
-  "dsResponse\"B\202\323\344\223\002<\022:/v2/{parent=projects"
-  "/*/agent}/sessions/identified_user_ids\022\224"
-  "\001\n\025ListTagsOfAllSessions\022(.ondewo.nlu.Li"
-  "stTagsOfAllSessionsRequest\032\034.ondewo.nlu."
-  "ListTagsResponse\"3\202\323\344\223\002-\022+/v2/{parent=pr"
-  "ojects/*/agent}/sessions/tags\022\271\001\n\036ListIn"
-  "putContextsOfAllSessions\0221.ondewo.nlu.Li"
-  "stInputContextsOfAllSessionsRequest\032%.on"
-  "dewo.nlu.ListInputContextsResponse\"=\202\323\344\223"
-  "\0027\0225/v2/{parent=projects/*/agent}/sessio"
-  "ns/input_contexts\022\275\001\n\037ListOutputContexts"
-  "OfAllSessions\0222.ondewo.nlu.ListOutputCon"
-  "textsOfAllSessionsRequest\032&.ondewo.nlu.L"
-  "istOutputContextsResponse\">\202\323\344\223\0028\0226/v2/{"
-  "parent=projects/*/agent}/sessions/output"
-  "_contexts\022\250\001\n\032ListPlatformsOfAllSessions"
-  "\022-.ondewo.nlu.ListPlatformsOfAllSessions"
-  "Request\032!.ondewo.nlu.ListPlatformsRespon"
-  "se\"8\202\323\344\223\0022\0220/v2/{parent=projects/*/agent"
-  "}/sessions/platforms\022\255\001\n\033ListAccountIdsO"
-  "fAllSessions\022..ondewo.nlu.ListAccountIds"
-  "OfAllSessionsRequest\032\".ondewo.nlu.ListAc"
-  "countIdsResponse\":\202\323\344\223\0024\0222/v2/{parent=pr"
-  "ojects/*/agent}/sessions/account_ids\022\261\001\n"
-  "\034ListPropertyIdsOfAllSessions\022/.ondewo.n"
-  "lu.ListPropertyIdsOfAllSessionsRequest\032#"
-  ".ondewo.nlu.ListPropertyIdsResponse\";\202\323\344"
-  "\223\0025\0223/v2/{parent=projects/*/agent}/sessi"
-  "ons/property_ids\022\271\001\n\036ListDatastreamIdsOf"
-  "AllSessions\0221.ondewo.nlu.ListDatastreamI"
-  "dsOfAllSessionsRequest\032%.ondewo.nlu.List"
-  "DatastreamIdsResponse\"=\202\323\344\223\0027\0225/v2/{pare"
-  "nt=projects/*/agent}/sessions/datastream"
-  "_ids\022\251\001\n\032ListOriginIdsOfAllSessions\022-.on"
-  "dewo.nlu.ListOriginIdsOfAllSessionsReque"
-  "st\032!.ondewo.nlu.ListOriginIdsResponse\"9\202"
-  "\323\344\223\0023\0221/v2/{parent=projects/*/agent}/ses"
-  "sions/origin_ids\022\220\001\n\020AddSessionLabels\022#."
-  "ondewo.nlu.AddSessionLabelsRequest\032\023.ond"
-  "ewo.nlu.Session\"B\202\323\344\223\002<\"7/v2/{session_id"
-  "=projects/*/agent/sessions/*}/labels:add"
-  ":\001*\022\231\001\n\023DeleteSessionLabels\022&.ondewo.nlu"
-  ".DeleteSessionLabelsRequest\032\023.ondewo.nlu"
-  ".Session\"E\202\323\344\223\002\?\":/v2/{session_id=projec"
-  "ts/*/agent/sessions/*}/labels:delete:\001*\022"
-  "\224\001\n\021AddSessionComment\022$.ondewo.nlu.AddSe"
-  "ssionCommentRequest\032\023.ondewo.nlu.Comment"
-  "\"D\202\323\344\223\002>\"9/v2/{session_id=projects/*/age"
-  "nt/sessions/*}/comments:add:\001*\022\237\001\n\025Delet"
-  "eSessionComments\022(.ondewo.nlu.DeleteSess"
-  "ionCommentsRequest\032\023.ondewo.nlu.Session\""
-  "G\202\323\344\223\002A\"</v2/{session_id=projects/*/agen"
-  "t/sessions/*}/comments:delete:\001*\022\237\001\n\025Upd"
-  "ateSessionComments\022(.ondewo.nlu.UpdateSe"
-  "ssionCommentsRequest\032\023.ondewo.nlu.Sessio"
-  "n\"G\202\323\344\223\002A\"</v2/{session_id=projects/*/ag"
-  "ent/sessions/*}/comments:update:\001*\022\245\001\n\023L"
-  "istSessionComments\022&.ondewo.nlu.ListSess"
-  "ionCommentsRequest\032\'.ondewo.nlu.ListSess"
-  "ionCommentsResponse\"=\202\323\344\223\0027\0225/v2/{sessio"
-  "n_id=projects/*/agent/sessions/*}/commen"
-  "ts\022\271\001\n ListSessionCommentsOfAllSessions\022"
-  "3.ondewo.nlu.ListSessionCommentsOfAllSes"
-  "sionsRequest\032\'.ondewo.nlu.ListSessionCom"
-  "mentsResponse\"7\202\323\344\223\0021\022//v2/{parent=proje"
-  "cts/*/agent}/sessions/comments\022\236\001\n\022AddSe"
-  "ssionFeedback\022%.ondewo.nlu.AddSessionFee"
-  "dbackRequest\032\033.ondewo.nlu.SessionFeedbac"
-  "k\"D\202\323\344\223\002>\"9/v2/{session_id=projects/*/ag"
-  "ent/sessions/*}/feedback:add:\001*\022\263\001\n\026AddS"
-  "essionStepFeedback\022).ondewo.nlu.AddSessi"
-  "onStepFeedbackRequest\032\033.ondewo.nlu.Sessi"
-  "onFeedback\"Q\202\323\344\223\002K\"F/v2/{session_id=proj"
-  "ects/*/agent/sessions/*}/sessionSteps/fe"
-  "edback:add:\001*\022\223\001\n\022GetSessionFeedback\022%.o"
-  "ndewo.nlu.GetSessionFeedbackRequest\032\033.on"
-  "dewo.nlu.SessionFeedback\"9\202\323\344\223\0023\0221/v2/{n"
-  "ame=projects/*/agent/sessions/*/feedback"
-  "/*}\022\254\001\n\025UpdateSessionFeedback\022(.ondewo.n"
-  "lu.UpdateSessionFeedbackRequest\032\033.ondewo"
-  ".nlu.SessionFeedback\"L\202\323\344\223\002F\"A/v2/{feedb"
-  "ack.name=projects/*/agent/sessions/*/fee"
-  "dback/*}:update:\001*\022\236\001\n\025DeleteSessionFeed"
-  "back\022(.ondewo.nlu.DeleteSessionFeedbackR"
-  "equest\032\026.google.protobuf.Empty\"C\202\323\344\223\002=\"8"
-  "/v2/{name=projects/*/agent/sessions/*/fe"
-  "edback/*}:delete:\001*\022\245\001\n\023ListSessionFeedb"
-  "ack\022&.ondewo.nlu.ListSessionFeedbackRequ"
-  "est\032\'.ondewo.nlu.ListSessionFeedbackResp"
-  "onse\"=\202\323\344\223\0027\0225/v2/{session_id=projects/*"
-  "/agent/sessions/*}/feedback\022\271\001\n ListSess"
-  "ionFeedbackOfAllSessions\0223.ondewo.nlu.Li"
-  "stSessionFeedbackOfAllSessionsRequest\032\'."
-  "ondewo.nlu.ListSessionFeedbackResponse\"7"
-  "\202\323\344\223\0021\022//v2/{parent=projects/*/agent}/se"
-  "ssions/feedback\022\246\001\n\025GetFeedbackStatistic"
-  "s\022(.ondewo.nlu.GetFeedbackStatisticsRequ"
-  "est\032).ondewo.nlu.GetFeedbackStatisticsRe"
-  "sponse\"8\202\323\344\223\0022\0220/v2/{parent=projects/*/a"
-  "gent}/feedbackStatistics\022\317\001\n\037GetFeedback"
-  "StatisticsTimeSeries\0222.ondewo.nlu.GetFee"
-  "dbackStatisticsTimeSeriesRequest\0323.ondew"
-  "o.nlu.GetFeedbackStatisticsTimeSeriesRes"
-  "ponse\"C\202\323\344\223\002=\022;/v2/{parent=projects/*/ag"
-  "ent}/feedbackStatistics:timeSeries\022\241\001\n\022L"
-  "istSessionReviews\022%.ondewo.nlu.ListSessi"
-  "onReviewsRequest\032&.ondewo.nlu.ListSessio"
-  "nReviewsResponse\"<\202\323\344\223\0026\0224/v2/{session_i"
-  "d=projects/*/agent/sessions/*}/reviews\022\231"
-  "\001\n\020GetSessionReview\022#.ondewo.nlu.GetSess"
-  "ionReviewRequest\032\031.ondewo.nlu.SessionRev"
-  "iew\"E\202\323\344\223\002\?\022=/v2/{session_review_id=proj"
-  "ects/*/agent/sessions/*/reviews/*}\022\263\001\n\026G"
-  "etLatestSessionReview\022).ondewo.nlu.GetLa"
-  "testSessionReviewRequest\032\031.ondewo.nlu.Se"
-  "ssionReview\"S\202\323\344\223\002M\022K/v2/{session_id=pro"
-  "jects/*/agent/sessions/*}/reviews:getLat"
-  "estSessionReview\022\245\001\n\023CreateSessionReview"
-  "\022&.ondewo.nlu.CreateSessionReviewRequest"
-  "\032\031.ondewo.nlu.SessionReview\"K\202\323\344\223\002E\"@/v2"
+  ".nlu.ResourceView\022.\n\nfield_mask\030\004 \001(\0132\032."
+  "google.protobuf.FieldMask*q\n\021Transcripti"
+  "onType\022\"\n\036TRANSCRIPTION_TYPE_UNSPECIFIED"
+  "\020\000\022\032\n\026TRANSCRIPTION_TYPE_S2T\020\001\022\034\n\030TRANSC"
+  "RIPTION_TYPE_HUMAN\020\002*\243\001\n\017ReasoningEffort"
+  "\022 \n\034REASONING_EFFORT_UNSPECIFIED\020\000\022\034\n\030RE"
+  "ASONING_EFFORT_MINIMAL\020\001\022\030\n\024REASONING_EF"
+  "FORT_LOW\020\002\022\033\n\027REASONING_EFFORT_MEDIUM\020\003\022"
+  "\031\n\025REASONING_EFFORT_HIGH\020\004*w\n\021LlmSafetyL"
+  "ocation\022#\n\037LLM_SAFETY_LOCATION_UNSPECIFI"
+  "ED\020\000\022\035\n\031LLM_SAFETY_LOCATION_INPUT\020\001\022\036\n\032L"
+  "LM_SAFETY_LOCATION_OUTPUT\020\002*\240\001\n\021LlmAgent"
+  "NodePhase\022$\n LLM_AGENT_NODE_PHASE_UNSPEC"
+  "IFIED\020\000\022 \n\034LLM_AGENT_NODE_PHASE_STARTED\020"
+  "\001\022\"\n\036LLM_AGENT_NODE_PHASE_COMPLETED\020\002\022\037\n"
+  "\033LLM_AGENT_NODE_PHASE_FAILED\020\003*\374\002\n\026TurnI"
+  "nterruptionReason\022(\n$TURN_INTERRUPTION_R"
+  "EASON_UNSPECIFIED\020\000\022%\n!TURN_INTERRUPTION"
+  "_REASON_BARGE_IN\020\001\0228\n4TURN_INTERRUPTION_"
+  "REASON_CALLER_SPOKE_WHILE_THINKING\020\002\022\'\n#"
+  "TURN_INTERRUPTION_REASON_CALL_ENDED\020\003\022\'\n"
+  "#TURN_INTERRUPTION_REASON_FILLER_CUT\020\004\022-"
+  "\n)TURN_INTERRUPTION_REASON_NO_FINAL_TIME"
+  "OUT\020\005\022.\n*TURN_INTERRUPTION_REASON_OPERAT"
+  "OR_TAKEOVER\020\006\022&\n\"TURN_INTERRUPTION_REASO"
+  "N_BOT_MUTED\020\007*b\n\024BackgroundWorkPolicy\022\037\n"
+  "\033BACKGROUND_WORK_POLICY_KEEP\020\000\022)\n%BACKGR"
+  "OUND_WORK_POLICY_CANCEL_PENDING\020\001*\240\002\n\022He"
+  "ardTextPrecision\022$\n HEARD_TEXT_PRECISION"
+  "_UNSPECIFIED\020\000\022#\n\037HEARD_TEXT_PRECISION_N"
+  "ONE_HEARD\020\001\022\035\n\031HEARD_TEXT_PRECISION_FULL"
+  "\020\002\022)\n%HEARD_TEXT_PRECISION_ESTIMATED_SER"
+  "VER\020\003\022%\n!HEARD_TEXT_PRECISION_PROPORTION"
+  "AL\020\004\022)\n%HEARD_TEXT_PRECISION_SENTENCE_AL"
+  "IGNED\020\005\022#\n\037HEARD_TEXT_PRECISION_WORD_TIM"
+  "ED\020\006*\355\002\n\024TurnControlAckStatus\022\'\n#TURN_CO"
+  "NTROL_ACK_STATUS_UNSPECIFIED\020\000\022%\n!TURN_C"
+  "ONTROL_ACK_STATUS_CANCELLED\020\001\022,\n(TURN_CO"
+  "NTROL_ACK_STATUS_CANCELLED_QUEUED\020\002\022,\n(T"
+  "URN_CONTROL_ACK_STATUS_ALREADY_FINISHED\020"
+  "\003\022(\n$TURN_CONTROL_ACK_STATUS_UNKNOWN_TUR"
+  "N\020\004\022)\n%TURN_CONTROL_ACK_STATUS_HEARD_APP"
+  "LIED\020\005\022\'\n#TURN_CONTROL_ACK_STATUS_HEARD_"
+  "STALE\020\006\022+\n\'TURN_CONTROL_ACK_STATUS_DRAFT"
+  "_DISCARDED\020\007*\255\001\n\033WarmTransferIntroTextSo"
+  "urce\022/\n+WARM_TRANSFER_INTRO_TEXT_SOURCE_"
+  "UNSPECIFIED\020\000\022,\n(WARM_TRANSFER_INTRO_TEX"
+  "T_SOURCE_TEMPLATE\020\001\022/\n+WARM_TRANSFER_INT"
+  "RO_TEXT_SOURCE_LLM_SUMMARY\020\002*\367\001\n\031WarmTra"
+  "nsferIntroDecision\022,\n(WARM_TRANSFER_INTR"
+  "O_DECISION_UNSPECIFIED\020\000\022(\n$WARM_TRANSFE"
+  "R_INTRO_DECISION_PENDING\020\001\022)\n%WARM_TRANS"
+  "FER_INTRO_DECISION_ACCEPTED\020\002\022)\n%WARM_TR"
+  "ANSFER_INTRO_DECISION_DECLINED\020\003\022,\n(WARM"
+  "_TRANSFER_INTRO_DECISION_NO_DECISION\020\004*\314"
+  "\001\n\032WarmTransferIntroDecidedBy\022.\n*WARM_TR"
+  "ANSFER_INTRO_DECIDED_BY_UNSPECIFIED\020\000\022\'\n"
+  "#WARM_TRANSFER_INTRO_DECIDED_BY_DTMF\020\001\022)"
+  "\n%WARM_TRANSFER_INTRO_DECIDED_BY_SPEECH\020"
+  "\002\022*\n&WARM_TRANSFER_INTRO_DECIDED_BY_TIME"
+  "OUT\020\003*\224\002\n\026WarmTransferIntroStage\022)\n%WARM"
+  "_TRANSFER_INTRO_STAGE_UNSPECIFIED\020\000\022&\n\"W"
+  "ARM_TRANSFER_INTRO_STAGE_PREPARED\020\001\022)\n%W"
+  "ARM_TRANSFER_INTRO_STAGE_READY_ASKED\020\002\022*"
+  "\n&WARM_TRANSFER_INTRO_STAGE_INTRO_SPOKEN"
+  "\020\003\022*\n&WARM_TRANSFER_INTRO_STAGE_REASON_A"
+  "SKED\020\004\022$\n WARM_TRANSFER_INTRO_STAGE_CLOS"
+  "ED\020\005*\373\001\n\rAudioEncoding\022\036\n\032AUDIO_ENCODING"
+  "_UNSPECIFIED\020\000\022\034\n\030AUDIO_ENCODING_LINEAR_"
+  "16\020\001\022\027\n\023AUDIO_ENCODING_FLAC\020\002\022\030\n\024AUDIO_E"
+  "NCODING_MULAW\020\003\022\026\n\022AUDIO_ENCODING_AMR\020\004\022"
+  "\031\n\025AUDIO_ENCODING_AMR_WB\020\005\022\033\n\027AUDIO_ENCO"
+  "DING_OGG_OPUS\020\006\022)\n%AUDIO_ENCODING_SPEEX_"
+  "WITH_HEADER_BYTE\020\007*\255\001\n\034SessionStepInterr"
+  "uptionPhase\022/\n+SESSION_STEP_INTERRUPTION"
+  "_PHASE_UNSPECIFIED\020\000\022.\n*SESSION_STEP_INT"
+  "ERRUPTION_PHASE_GENERATING\020\001\022,\n(SESSION_"
+  "STEP_INTERRUPTION_PHASE_FINISHED\020\002*\203\001\n\022C"
+  "omparisonOperator\022\t\n\005EQUAL\020\000\022\013\n\007GREATER\020"
+  "\001\022\024\n\020GREATER_OR_EQUAL\020\002\022\021\n\rLESS_OR_EQUAL"
+  "\020\003\022\014\n\010CONTAINS\020\004\022\017\n\013STARTS_WITH\020\005\022\r\n\tEND"
+  "S_WITH\020\006*q\n\016FeedbackRating\022\037\n\033FEEDBACK_R"
+  "ATING_UNSPECIFIED\020\000\022\035\n\031FEEDBACK_RATING_T"
+  "HUMBS_UP\020\001\022\037\n\033FEEDBACK_RATING_THUMBS_DOW"
+  "N\020\002*\271\001\n\022FeedbackAuthorType\022$\n FEEDBACK_A"
+  "UTHOR_TYPE_UNSPECIFIED\020\000\022\'\n#FEEDBACK_AUT"
+  "HOR_TYPE_HUMAN_REVIEWER\020\001\022\'\n#FEEDBACK_AU"
+  "THOR_TYPE_TECHNICAL_USER\020\002\022+\n\'FEEDBACK_A"
+  "UTHOR_TYPE_END_USER_ANONYMOUS\020\003*p\n\rFeedb"
+  "ackScope\022\036\n\032FEEDBACK_SCOPE_UNSPECIFIED\020\000"
+  "\022 \n\034FEEDBACK_SCOPE_SESSION_LEVEL\020\001\022\035\n\031FE"
+  "EDBACK_SCOPE_STEP_LEVEL\020\002*\370\001\n\027FeedbackTi"
+  "meGranularity\022)\n%FEEDBACK_TIME_GRANULARI"
+  "TY_UNSPECIFIED\020\000\022\"\n\036FEEDBACK_TIME_GRANUL"
+  "ARITY_HOUR\020\001\022!\n\035FEEDBACK_TIME_GRANULARIT"
+  "Y_DAY\020\002\022\"\n\036FEEDBACK_TIME_GRANULARITY_WEE"
+  "K\020\003\022#\n\037FEEDBACK_TIME_GRANULARITY_MONTH\020\004"
+  "\022\"\n\036FEEDBACK_TIME_GRANULARITY_YEAR\020\005*{\n\014"
+  "ResourceView\022\035\n\031RESOURCE_VIEW_UNSPECIFIE"
+  "D\020\000\022\026\n\022RESOURCE_VIEW_FULL\020\001\022\031\n\025RESOURCE_"
+  "VIEW_PARTIAL\020\002\022\031\n\025RESOURCE_VIEW_MINIMUM\020"
+  "\003*\257\001\n\025AudioFileResourceType\022(\n$AUDIO_FIL"
+  "E_RESOURCE_TYPE_UNSPECIFIED\020\000\022 \n\034AUDIO_F"
+  "ILE_RESOURCE_TYPE_T2S\020\001\022 \n\034AUDIO_FILE_RE"
+  "SOURCE_TYPE_S2T\020\002\022(\n$AUDIO_FILE_RESOURCE"
+  "_TYPE_S2T_AND_T2S\020\0032\373A\n\010Sessions\022\224\001\n\014Det"
+  "ectIntent\022\037.ondewo.nlu.DetectIntentReque"
+  "st\032 .ondewo.nlu.DetectIntentResponse\"A\202\323"
+  "\344\223\002;\"6/v2/{session=projects/*/agent/sess"
+  "ions/*}:detectIntent:\001*\022p\n\025StreamingDete"
+  "ctIntent\022(.ondewo.nlu.StreamingDetectInt"
+  "entRequest\032).ondewo.nlu.StreamingDetectI"
+  "ntentResponse(\0010\001\022\230\001\n\rInterruptTurn\022 .on"
+  "dewo.nlu.InterruptTurnRequest\032!.ondewo.n"
+  "lu.InterruptTurnResponse\"B\202\323\344\223\002<\"7/v2/{s"
+  "ession=projects/*/agent/sessions/*}:inte"
+  "rruptTurn:\001*\022\312\001\n\030PrepareWarmTransferIntr"
+  "o\022+.ondewo.nlu.PrepareWarmTransferIntroR"
+  "equest\032,.ondewo.nlu.PrepareWarmTransferI"
+  "ntroResponse\"S\202\323\344\223\002M\"H/v2/{intro_session"
+  "=projects/*/agent/sessions/*}:prepareWar"
+  "mTransferIntro:\001*\022\305\001\n\033GetWarmTransferInt"
+  "roOutcome\022..ondewo.nlu.GetWarmTransferIn"
+  "troOutcomeRequest\032$.ondewo.nlu.WarmTrans"
+  "ferIntroOutcome\"P\202\323\344\223\002J\022H/v2/{intro_sess"
+  "ion=projects/*/agent/sessions/*}/warmTra"
+  "nsferIntroOutcome\022\201\001\n\014ListSessions\022\037.ond"
+  "ewo.nlu.ListSessionsRequest\032 .ondewo.nlu"
+  ".ListSessionsResponse\".\202\323\344\223\002(\022&/v2/{pare"
+  "nt=projects/*/agent}/sessions\022v\n\nGetSess"
+  "ion\022\035.ondewo.nlu.GetSessionRequest\032\023.ond"
+  "ewo.nlu.Session\"4\202\323\344\223\002.\022,/v2/{session_id"
+  "=projects/*/agent/sessions/*}\022y\n\rCreateS"
+  "ession\022 .ondewo.nlu.CreateSessionRequest"
+  "\032\023.ondewo.nlu.Session\"1\202\323\344\223\002+\"&/v2/{pare"
+  "nt=projects/*/agent}/sessions:\001*\022T\n\021Crea"
+  "teSessionStep\022$.ondewo.nlu.CreateSession"
+  "StepRequest\032\027.ondewo.nlu.SessionStep\"\000\022\224"
+  "\001\n\016GetSessionStep\022!.ondewo.nlu.GetSessio"
+  "nStepRequest\032\027.ondewo.nlu.SessionStep\"F\202"
+  "\323\344\223\002@\";/v2/{session_id=projects/*/agent/"
+  "sessions/*}:getSessionStep:\001*\022\235\001\n\021Update"
+  "SessionStep\022$.ondewo.nlu.UpdateSessionSt"
+  "epRequest\032\027.ondewo.nlu.SessionStep\"I\202\323\344\223"
+  "\002C\">/v2/{session_id=projects/*/agent/ses"
+  "sions/*}:updateSessionStep:\001*\022\234\001\n\021Delete"
+  "SessionStep\022$.ondewo.nlu.DeleteSessionSt"
+  "epRequest\032\026.google.protobuf.Empty\"I\202\323\344\223\002"
+  "C\">/v2/{session_id=projects/*/agent/sess"
+  "ions/*}:deleteSessionStep:\001*\022\177\n\rDeleteSe"
+  "ssion\022 .ondewo.nlu.DeleteSessionRequest\032"
+  "\026.google.protobuf.Empty\"4\202\323\344\223\002.*,/v2/{se"
+  "ssion_id=projects/*/agent/sessions/*}\022\235\001"
+  "\n\021ListSessionLabels\022$.ondewo.nlu.ListSes"
+  "sionLabelsRequest\032%.ondewo.nlu.ListSessi"
+  "onLabelsResponse\";\202\323\344\223\0025\0223/v2/{session_i"
+  "d=projects/*/agent/sessions/*}/labels\022\261\001"
+  "\n\036ListSessionLabelsOfAllSessions\0221.ondew"
+  "o.nlu.ListSessionLabelsOfAllSessionsRequ"
+  "est\032%.ondewo.nlu.ListSessionLabelsRespon"
+  "se\"5\202\323\344\223\002/\022-/v2/{parent=projects/*/agent"
+  "}/sessions/labels\022\271\001\n\036ListLanguageCodesO"
+  "fAllSessions\0221.ondewo.nlu.ListLanguageCo"
+  "desOfAllSessionsRequest\032%.ondewo.nlu.Lis"
+  "tLanguageCodesResponse\"=\202\323\344\223\0027\0225/v2/{par"
+  "ent=projects/*/agent}/sessions/language_"
+  "codes\022\275\001\n\037ListMatchedIntentsOfAllSession"
+  "s\0222.ondewo.nlu.ListMatchedIntentsOfAllSe"
+  "ssionsRequest\032&.ondewo.nlu.ListMatchedIn"
+  "tentsResponse\">\202\323\344\223\0028\0226/v2/{parent=proje"
+  "cts/*/agent}/sessions/matched_intents\022\316\001"
+  "\n#ListMatchedEntityTypesOfAllSessions\0226."
+  "ondewo.nlu.ListMatchedEntityTypesOfAllSe"
+  "ssionsRequest\032*.ondewo.nlu.ListMatchedEn"
+  "tityTypesResponse\"C\202\323\344\223\002=\022;/v2/{parent=p"
+  "rojects/*/agent}/sessions/matched_entity"
+  "_types\022\241\001\n\030ListUserIdsOfAllSessions\022+.on"
+  "dewo.nlu.ListUserIdsOfAllSessionsRequest"
+  "\032\037.ondewo.nlu.ListUserIdsResponse\"7\202\323\344\223\002"
+  "1\022//v2/{parent=projects/*/agent}/session"
+  "s/user_ids\022\312\001\n\"ListIdentifiedUserIdsOfAl"
+  "lSessions\0225.ondewo.nlu.ListIdentifiedUse"
+  "rIdsOfAllSessionsRequest\032).ondewo.nlu.Li"
+  "stIdentifiedUserIdsResponse\"B\202\323\344\223\002<\022:/v2"
+  "/{parent=projects/*/agent}/sessions/iden"
+  "tified_user_ids\022\224\001\n\025ListTagsOfAllSession"
+  "s\022(.ondewo.nlu.ListTagsOfAllSessionsRequ"
+  "est\032\034.ondewo.nlu.ListTagsResponse\"3\202\323\344\223\002"
+  "-\022+/v2/{parent=projects/*/agent}/session"
+  "s/tags\022\271\001\n\036ListInputContextsOfAllSession"
+  "s\0221.ondewo.nlu.ListInputContextsOfAllSes"
+  "sionsRequest\032%.ondewo.nlu.ListInputConte"
+  "xtsResponse\"=\202\323\344\223\0027\0225/v2/{parent=project"
+  "s/*/agent}/sessions/input_contexts\022\275\001\n\037L"
+  "istOutputContextsOfAllSessions\0222.ondewo."
+  "nlu.ListOutputContextsOfAllSessionsReque"
+  "st\032&.ondewo.nlu.ListOutputContextsRespon"
+  "se\">\202\323\344\223\0028\0226/v2/{parent=projects/*/agent"
+  "}/sessions/output_contexts\022\250\001\n\032ListPlatf"
+  "ormsOfAllSessions\022-.ondewo.nlu.ListPlatf"
+  "ormsOfAllSessionsRequest\032!.ondewo.nlu.Li"
+  "stPlatformsResponse\"8\202\323\344\223\0022\0220/v2/{parent"
+  "=projects/*/agent}/sessions/platforms\022\255\001"
+  "\n\033ListAccountIdsOfAllSessions\022..ondewo.n"
+  "lu.ListAccountIdsOfAllSessionsRequest\032\"."
+  "ondewo.nlu.ListAccountIdsResponse\":\202\323\344\223\002"
+  "4\0222/v2/{parent=projects/*/agent}/session"
+  "s/account_ids\022\261\001\n\034ListPropertyIdsOfAllSe"
+  "ssions\022/.ondewo.nlu.ListPropertyIdsOfAll"
+  "SessionsRequest\032#.ondewo.nlu.ListPropert"
+  "yIdsResponse\";\202\323\344\223\0025\0223/v2/{parent=projec"
+  "ts/*/agent}/sessions/property_ids\022\271\001\n\036Li"
+  "stDatastreamIdsOfAllSessions\0221.ondewo.nl"
+  "u.ListDatastreamIdsOfAllSessionsRequest\032"
+  "%.ondewo.nlu.ListDatastreamIdsResponse\"="
+  "\202\323\344\223\0027\0225/v2/{parent=projects/*/agent}/se"
+  "ssions/datastream_ids\022\251\001\n\032ListOriginIdsO"
+  "fAllSessions\022-.ondewo.nlu.ListOriginIdsO"
+  "fAllSessionsRequest\032!.ondewo.nlu.ListOri"
+  "ginIdsResponse\"9\202\323\344\223\0023\0221/v2/{parent=proj"
+  "ects/*/agent}/sessions/origin_ids\022\220\001\n\020Ad"
+  "dSessionLabels\022#.ondewo.nlu.AddSessionLa"
+  "belsRequest\032\023.ondewo.nlu.Session\"B\202\323\344\223\002<"
+  "\"7/v2/{session_id=projects/*/agent/sessi"
+  "ons/*}/labels:add:\001*\022\231\001\n\023DeleteSessionLa"
+  "bels\022&.ondewo.nlu.DeleteSessionLabelsReq"
+  "uest\032\023.ondewo.nlu.Session\"E\202\323\344\223\002\?\":/v2/{"
+  "session_id=projects/*/agent/sessions/*}/"
+  "labels:delete:\001*\022\224\001\n\021AddSessionComment\022$"
+  ".ondewo.nlu.AddSessionCommentRequest\032\023.o"
+  "ndewo.nlu.Comment\"D\202\323\344\223\002>\"9/v2/{session_"
+  "id=projects/*/agent/sessions/*}/comments"
+  ":add:\001*\022\237\001\n\025DeleteSessionComments\022(.onde"
+  "wo.nlu.DeleteSessionCommentsRequest\032\023.on"
+  "dewo.nlu.Session\"G\202\323\344\223\002A\"</v2/{session_i"
+  "d=projects/*/agent/sessions/*}/comments:"
+  "delete:\001*\022\237\001\n\025UpdateSessionComments\022(.on"
+  "dewo.nlu.UpdateSessionCommentsRequest\032\023."
+  "ondewo.nlu.Session\"G\202\323\344\223\002A\"</v2/{session"
+  "_id=projects/*/agent/sessions/*}/comment"
+  "s:update:\001*\022\245\001\n\023ListSessionComments\022&.on"
+  "dewo.nlu.ListSessionCommentsRequest\032\'.on"
+  "dewo.nlu.ListSessionCommentsResponse\"=\202\323"
+  "\344\223\0027\0225/v2/{session_id=projects/*/agent/s"
+  "essions/*}/comments\022\271\001\n ListSessionComme"
+  "ntsOfAllSessions\0223.ondewo.nlu.ListSessio"
+  "nCommentsOfAllSessionsRequest\032\'.ondewo.n"
+  "lu.ListSessionCommentsResponse\"7\202\323\344\223\0021\022/"
+  "/v2/{parent=projects/*/agent}/sessions/c"
+  "omments\022\236\001\n\022AddSessionFeedback\022%.ondewo."
+  "nlu.AddSessionFeedbackRequest\032\033.ondewo.n"
+  "lu.SessionFeedback\"D\202\323\344\223\002>\"9/v2/{session"
+  "_id=projects/*/agent/sessions/*}/feedbac"
+  "k:add:\001*\022\263\001\n\026AddSessionStepFeedback\022).on"
+  "dewo.nlu.AddSessionStepFeedbackRequest\032\033"
+  ".ondewo.nlu.SessionFeedback\"Q\202\323\344\223\002K\"F/v2"
   "/{session_id=projects/*/agent/sessions/*"
-  "}:createSessionReview:\001*\022V\n\rGetAudioFile"
-  "s\022 .ondewo.nlu.GetAudioFilesRequest\032!.on"
-  "dewo.nlu.GetAudioFilesResponse\"\000\022V\n\rAddA"
-  "udioFiles\022 .ondewo.nlu.AddAudioFilesRequ"
-  "est\032!.ondewo.nlu.AddAudioFilesResponse\"\000"
-  "\022_\n\020DeleteAudioFiles\022#.ondewo.nlu.Delete"
-  "AudioFilesRequest\032$.ondewo.nlu.DeleteAud"
-  "ioFilesResponse\"\000\022b\n\025GetAudioFileOfSessi"
-  "on\022(.ondewo.nlu.GetAudioFileOfSessionReq"
-  "uest\032\035.ondewo.nlu.AudioFileResource\"\000\022Y\n"
-  "\016ListAudioFiles\022!.ondewo.nlu.ListAudioFi"
-  "lesRequest\032\".ondewo.nlu.ListAudioFilesRe"
-  "sponse\"\000B\233\001\n\036com.google.cloud.dialogflow"
-  ".v2B\014SessionProtoP\001ZDgoogle.golang.org/g"
-  "enproto/googleapis/cloud/dialogflow/v2;d"
-  "ialogflow\370\001\001\242\002\002DF\252\002\032Google.Cloud.Dialogf"
-  "low.V2b\006proto3"
+  "}/sessionSteps/feedback:add:\001*\022\223\001\n\022GetSe"
+  "ssionFeedback\022%.ondewo.nlu.GetSessionFee"
+  "dbackRequest\032\033.ondewo.nlu.SessionFeedbac"
+  "k\"9\202\323\344\223\0023\0221/v2/{name=projects/*/agent/se"
+  "ssions/*/feedback/*}\022\254\001\n\025UpdateSessionFe"
+  "edback\022(.ondewo.nlu.UpdateSessionFeedbac"
+  "kRequest\032\033.ondewo.nlu.SessionFeedback\"L\202"
+  "\323\344\223\002F\"A/v2/{feedback.name=projects/*/age"
+  "nt/sessions/*/feedback/*}:update:\001*\022\236\001\n\025"
+  "DeleteSessionFeedback\022(.ondewo.nlu.Delet"
+  "eSessionFeedbackRequest\032\026.google.protobu"
+  "f.Empty\"C\202\323\344\223\002=\"8/v2/{name=projects/*/ag"
+  "ent/sessions/*/feedback/*}:delete:\001*\022\245\001\n"
+  "\023ListSessionFeedback\022&.ondewo.nlu.ListSe"
+  "ssionFeedbackRequest\032\'.ondewo.nlu.ListSe"
+  "ssionFeedbackResponse\"=\202\323\344\223\0027\0225/v2/{sess"
+  "ion_id=projects/*/agent/sessions/*}/feed"
+  "back\022\271\001\n ListSessionFeedbackOfAllSession"
+  "s\0223.ondewo.nlu.ListSessionFeedbackOfAllS"
+  "essionsRequest\032\'.ondewo.nlu.ListSessionF"
+  "eedbackResponse\"7\202\323\344\223\0021\022//v2/{parent=pro"
+  "jects/*/agent}/sessions/feedback\022\246\001\n\025Get"
+  "FeedbackStatistics\022(.ondewo.nlu.GetFeedb"
+  "ackStatisticsRequest\032).ondewo.nlu.GetFee"
+  "dbackStatisticsResponse\"8\202\323\344\223\0022\0220/v2/{pa"
+  "rent=projects/*/agent}/feedbackStatistic"
+  "s\022\317\001\n\037GetFeedbackStatisticsTimeSeries\0222."
+  "ondewo.nlu.GetFeedbackStatisticsTimeSeri"
+  "esRequest\0323.ondewo.nlu.GetFeedbackStatis"
+  "ticsTimeSeriesResponse\"C\202\323\344\223\002=\022;/v2/{par"
+  "ent=projects/*/agent}/feedbackStatistics"
+  ":timeSeries\022\241\001\n\022ListSessionReviews\022%.ond"
+  "ewo.nlu.ListSessionReviewsRequest\032&.onde"
+  "wo.nlu.ListSessionReviewsResponse\"<\202\323\344\223\002"
+  "6\0224/v2/{session_id=projects/*/agent/sess"
+  "ions/*}/reviews\022\231\001\n\020GetSessionReview\022#.o"
+  "ndewo.nlu.GetSessionReviewRequest\032\031.onde"
+  "wo.nlu.SessionReview\"E\202\323\344\223\002\?\022=/v2/{sessi"
+  "on_review_id=projects/*/agent/sessions/*"
+  "/reviews/*}\022\263\001\n\026GetLatestSessionReview\022)"
+  ".ondewo.nlu.GetLatestSessionReviewReques"
+  "t\032\031.ondewo.nlu.SessionReview\"S\202\323\344\223\002M\022K/v"
+  "2/{session_id=projects/*/agent/sessions/"
+  "*}/reviews:getLatestSessionReview\022\245\001\n\023Cr"
+  "eateSessionReview\022&.ondewo.nlu.CreateSes"
+  "sionReviewRequest\032\031.ondewo.nlu.SessionRe"
+  "view\"K\202\323\344\223\002E\"@/v2/{session_id=projects/*"
+  "/agent/sessions/*}:createSessionReview:\001"
+  "*\022V\n\rGetAudioFiles\022 .ondewo.nlu.GetAudio"
+  "FilesRequest\032!.ondewo.nlu.GetAudioFilesR"
+  "esponse\"\000\022V\n\rAddAudioFiles\022 .ondewo.nlu."
+  "AddAudioFilesRequest\032!.ondewo.nlu.AddAud"
+  "ioFilesResponse\"\000\022_\n\020DeleteAudioFiles\022#."
+  "ondewo.nlu.DeleteAudioFilesRequest\032$.ond"
+  "ewo.nlu.DeleteAudioFilesResponse\"\000\022b\n\025Ge"
+  "tAudioFileOfSession\022(.ondewo.nlu.GetAudi"
+  "oFileOfSessionRequest\032\035.ondewo.nlu.Audio"
+  "FileResource\"\000\022Y\n\016ListAudioFiles\022!.ondew"
+  "o.nlu.ListAudioFilesRequest\032\".ondewo.nlu"
+  ".ListAudioFilesResponse\"\000B\233\001\n\036com.google"
+  ".cloud.dialogflow.v2B\014SessionProtoP\001ZDgo"
+  "ogle.golang.org/genproto/googleapis/clou"
+  "d/dialogflow/v2;dialogflow\370\001\001\242\002\002DF\252\002\032Goo"
+  "gle.Cloud.Dialogflow.V2b\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_ondewo_2fnlu_2fsession_2eproto_deps[13] = {
   &::descriptor_table_google_2fapi_2fannotations_2eproto,
@@ -5863,9 +5928,9 @@ static const ::_pbi::DescriptorTable* const descriptor_table_ondewo_2fnlu_2fsess
 };
 static ::_pbi::once_flag descriptor_table_ondewo_2fnlu_2fsession_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_ondewo_2fnlu_2fsession_2eproto = {
-    false, false, 44774, descriptor_table_protodef_ondewo_2fnlu_2fsession_2eproto,
+    false, false, 45551, descriptor_table_protodef_ondewo_2fnlu_2fsession_2eproto,
     "ondewo/nlu/session.proto",
-    &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once, descriptor_table_ondewo_2fnlu_2fsession_2eproto_deps, 13, 147,
+    &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once, descriptor_table_ondewo_2fnlu_2fsession_2eproto_deps, 13, 148,
     schemas, file_default_instances, TableStruct_ondewo_2fnlu_2fsession_2eproto::offsets,
     file_level_metadata_ondewo_2fnlu_2fsession_2eproto, file_level_enum_descriptors_ondewo_2fnlu_2fsession_2eproto,
     file_level_service_descriptors_ondewo_2fnlu_2fsession_2eproto,
@@ -6055,6 +6120,8 @@ bool HeardTextPrecision_IsValid(int value) {
     case 2:
     case 3:
     case 4:
+    case 5:
+    case 6:
       return true;
     default:
       return false;
@@ -6167,9 +6234,24 @@ bool AudioEncoding_IsValid(int value) {
   }
 }
 
-const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* ComparisonOperator_descriptor() {
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* SessionStepInterruptionPhase_descriptor() {
   ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_ondewo_2fnlu_2fsession_2eproto);
   return file_level_enum_descriptors_ondewo_2fnlu_2fsession_2eproto[16];
+}
+bool SessionStepInterruptionPhase_IsValid(int value) {
+  switch (value) {
+    case 0:
+    case 1:
+    case 2:
+      return true;
+    default:
+      return false;
+  }
+}
+
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* ComparisonOperator_descriptor() {
+  ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_ondewo_2fnlu_2fsession_2eproto);
+  return file_level_enum_descriptors_ondewo_2fnlu_2fsession_2eproto[17];
 }
 bool ComparisonOperator_IsValid(int value) {
   switch (value) {
@@ -6188,7 +6270,7 @@ bool ComparisonOperator_IsValid(int value) {
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* FeedbackRating_descriptor() {
   ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_ondewo_2fnlu_2fsession_2eproto);
-  return file_level_enum_descriptors_ondewo_2fnlu_2fsession_2eproto[17];
+  return file_level_enum_descriptors_ondewo_2fnlu_2fsession_2eproto[18];
 }
 bool FeedbackRating_IsValid(int value) {
   switch (value) {
@@ -6203,7 +6285,7 @@ bool FeedbackRating_IsValid(int value) {
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* FeedbackAuthorType_descriptor() {
   ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_ondewo_2fnlu_2fsession_2eproto);
-  return file_level_enum_descriptors_ondewo_2fnlu_2fsession_2eproto[18];
+  return file_level_enum_descriptors_ondewo_2fnlu_2fsession_2eproto[19];
 }
 bool FeedbackAuthorType_IsValid(int value) {
   switch (value) {
@@ -6219,7 +6301,7 @@ bool FeedbackAuthorType_IsValid(int value) {
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* FeedbackScope_descriptor() {
   ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_ondewo_2fnlu_2fsession_2eproto);
-  return file_level_enum_descriptors_ondewo_2fnlu_2fsession_2eproto[19];
+  return file_level_enum_descriptors_ondewo_2fnlu_2fsession_2eproto[20];
 }
 bool FeedbackScope_IsValid(int value) {
   switch (value) {
@@ -6234,7 +6316,7 @@ bool FeedbackScope_IsValid(int value) {
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* FeedbackTimeGranularity_descriptor() {
   ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_ondewo_2fnlu_2fsession_2eproto);
-  return file_level_enum_descriptors_ondewo_2fnlu_2fsession_2eproto[20];
+  return file_level_enum_descriptors_ondewo_2fnlu_2fsession_2eproto[21];
 }
 bool FeedbackTimeGranularity_IsValid(int value) {
   switch (value) {
@@ -6252,7 +6334,7 @@ bool FeedbackTimeGranularity_IsValid(int value) {
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* ResourceView_descriptor() {
   ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_ondewo_2fnlu_2fsession_2eproto);
-  return file_level_enum_descriptors_ondewo_2fnlu_2fsession_2eproto[21];
+  return file_level_enum_descriptors_ondewo_2fnlu_2fsession_2eproto[22];
 }
 bool ResourceView_IsValid(int value) {
   switch (value) {
@@ -6268,7 +6350,7 @@ bool ResourceView_IsValid(int value) {
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* AudioFileResourceType_descriptor() {
   ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_ondewo_2fnlu_2fsession_2eproto);
-  return file_level_enum_descriptors_ondewo_2fnlu_2fsession_2eproto[22];
+  return file_level_enum_descriptors_ondewo_2fnlu_2fsession_2eproto[23];
 }
 bool AudioFileResourceType_IsValid(int value) {
   switch (value) {
@@ -32148,6 +32230,7 @@ class SessionStep::_Internal {
   static const ::PROTOBUF_NAMESPACE_ID::Timestamp& created_at(const SessionStep* msg);
   static const ::PROTOBUF_NAMESPACE_ID::Timestamp& modified_at(const SessionStep* msg);
   static const ::ondewo::nlu::LlmTelemetryReport& llm_telemetry_report(const SessionStep* msg);
+  static const ::ondewo::nlu::SessionStepInterruption& interruption(const SessionStep* msg);
 };
 
 const ::ondewo::nlu::DetectIntentRequest&
@@ -32173,6 +32256,10 @@ SessionStep::_Internal::modified_at(const SessionStep* msg) {
 const ::ondewo::nlu::LlmTelemetryReport&
 SessionStep::_Internal::llm_telemetry_report(const SessionStep* msg) {
   return *msg->_impl_.llm_telemetry_report_;
+}
+const ::ondewo::nlu::SessionStepInterruption&
+SessionStep::_Internal::interruption(const SessionStep* msg) {
+  return *msg->_impl_.interruption_;
 }
 void SessionStep::clear_contexts() {
   _impl_.contexts_.Clear();
@@ -32216,6 +32303,7 @@ SessionStep::SessionStep(const SessionStep& from)
     , decltype(_impl_.created_at_){nullptr}
     , decltype(_impl_.modified_at_){nullptr}
     , decltype(_impl_.llm_telemetry_report_){nullptr}
+    , decltype(_impl_.interruption_){nullptr}
     , /*decltype(_impl_._cached_size_)*/{}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
@@ -32261,6 +32349,9 @@ SessionStep::SessionStep(const SessionStep& from)
   if (from._internal_has_llm_telemetry_report()) {
     _this->_impl_.llm_telemetry_report_ = new ::ondewo::nlu::LlmTelemetryReport(*from._impl_.llm_telemetry_report_);
   }
+  if (from._internal_has_interruption()) {
+    _this->_impl_.interruption_ = new ::ondewo::nlu::SessionStepInterruption(*from._impl_.interruption_);
+  }
   // @@protoc_insertion_point(copy_constructor:ondewo.nlu.SessionStep)
 }
 
@@ -32280,6 +32371,7 @@ inline void SessionStep::SharedCtor(
     , decltype(_impl_.created_at_){nullptr}
     , decltype(_impl_.modified_at_){nullptr}
     , decltype(_impl_.llm_telemetry_report_){nullptr}
+    , decltype(_impl_.interruption_){nullptr}
     , /*decltype(_impl_._cached_size_)*/{}
   };
   _impl_.name_.InitDefault();
@@ -32318,6 +32410,7 @@ inline void SessionStep::SharedDtor() {
   if (this != internal_default_instance()) delete _impl_.created_at_;
   if (this != internal_default_instance()) delete _impl_.modified_at_;
   if (this != internal_default_instance()) delete _impl_.llm_telemetry_report_;
+  if (this != internal_default_instance()) delete _impl_.interruption_;
 }
 
 void SessionStep::SetCachedSize(int size) const {
@@ -32359,6 +32452,10 @@ void SessionStep::Clear() {
     delete _impl_.llm_telemetry_report_;
   }
   _impl_.llm_telemetry_report_ = nullptr;
+  if (GetArenaForAllocation() == nullptr && _impl_.interruption_ != nullptr) {
+    delete _impl_.interruption_;
+  }
+  _impl_.interruption_ = nullptr;
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -32468,6 +32565,14 @@ const char* SessionStep::_InternalParse(const char* ptr, ::_pbi::ParseContext* c
       case 11:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 90)) {
           ptr = ctx->ParseMessage(_internal_mutable_llm_telemetry_report(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .ondewo.nlu.SessionStepInterruption interruption = 12;
+      case 12:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 98)) {
+          ptr = ctx->ParseMessage(_internal_mutable_interruption(), ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -32589,6 +32694,13 @@ uint8_t* SessionStep::_InternalSerialize(
         _Internal::llm_telemetry_report(this).GetCachedSize(), target, stream);
   }
 
+  // .ondewo.nlu.SessionStepInterruption interruption = 12;
+  if (this->_internal_has_interruption()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(12, _Internal::interruption(this),
+        _Internal::interruption(this).GetCachedSize(), target, stream);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -32682,6 +32794,13 @@ size_t SessionStep::ByteSizeLong() const {
         *_impl_.llm_telemetry_report_);
   }
 
+  // .ondewo.nlu.SessionStepInterruption interruption = 12;
+  if (this->_internal_has_interruption()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *_impl_.interruption_);
+  }
+
   return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
 }
 
@@ -32735,6 +32854,10 @@ void SessionStep::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PR
     _this->_internal_mutable_llm_telemetry_report()->::ondewo::nlu::LlmTelemetryReport::MergeFrom(
         from._internal_llm_telemetry_report());
   }
+  if (from._internal_has_interruption()) {
+    _this->_internal_mutable_interruption()->::ondewo::nlu::SessionStepInterruption::MergeFrom(
+        from._internal_interruption());
+  }
   _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
 
@@ -32769,8 +32892,8 @@ void SessionStep::InternalSwap(SessionStep* other) {
       &other->_impl_.modified_by_, rhs_arena
   );
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(SessionStep, _impl_.llm_telemetry_report_)
-      + sizeof(SessionStep::_impl_.llm_telemetry_report_)
+      PROTOBUF_FIELD_OFFSET(SessionStep, _impl_.interruption_)
+      + sizeof(SessionStep::_impl_.interruption_)
       - PROTOBUF_FIELD_OFFSET(SessionStep, _impl_.detect_intent_request_)>(
           reinterpret_cast<char*>(&_impl_.detect_intent_request_),
           reinterpret_cast<char*>(&other->_impl_.detect_intent_request_));
@@ -32780,6 +32903,521 @@ void SessionStep::InternalSwap(SessionStep* other) {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
       file_level_metadata_ondewo_2fnlu_2fsession_2eproto[57]);
+}
+
+// ===================================================================
+
+class SessionStepInterruption::_Internal {
+ public:
+};
+
+SessionStepInterruption::SessionStepInterruption(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:ondewo.nlu.SessionStepInterruption)
+}
+SessionStepInterruption::SessionStepInterruption(const SessionStepInterruption& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  SessionStepInterruption* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.tools_in_flight_){from._impl_.tools_in_flight_}
+    , decltype(_impl_.generated_text_){}
+    , decltype(_impl_.interrupted_){}
+    , decltype(_impl_.cancelled_){}
+    , decltype(_impl_.phase_){}
+    , decltype(_impl_.turn_interruption_reason_){}
+    , decltype(_impl_.heard_report_revision_){}
+    , decltype(_impl_.heard_text_precision_){}
+    , decltype(_impl_.heard_char_count_){}
+    , decltype(_impl_.total_char_count_){}
+    , decltype(_impl_.skipped_sip_trigger_count_){}
+    , decltype(_impl_.caller_overlap_duration_in_s_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _impl_.generated_text_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.generated_text_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_generated_text().empty()) {
+    _this->_impl_.generated_text_.Set(from._internal_generated_text(), 
+      _this->GetArenaForAllocation());
+  }
+  ::memcpy(&_impl_.interrupted_, &from._impl_.interrupted_,
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.caller_overlap_duration_in_s_) -
+    reinterpret_cast<char*>(&_impl_.interrupted_)) + sizeof(_impl_.caller_overlap_duration_in_s_));
+  // @@protoc_insertion_point(copy_constructor:ondewo.nlu.SessionStepInterruption)
+}
+
+inline void SessionStepInterruption::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.tools_in_flight_){arena}
+    , decltype(_impl_.generated_text_){}
+    , decltype(_impl_.interrupted_){false}
+    , decltype(_impl_.cancelled_){false}
+    , decltype(_impl_.phase_){0}
+    , decltype(_impl_.turn_interruption_reason_){0}
+    , decltype(_impl_.heard_report_revision_){0}
+    , decltype(_impl_.heard_text_precision_){0}
+    , decltype(_impl_.heard_char_count_){0}
+    , decltype(_impl_.total_char_count_){0}
+    , decltype(_impl_.skipped_sip_trigger_count_){0}
+    , decltype(_impl_.caller_overlap_duration_in_s_){0}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+  _impl_.generated_text_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.generated_text_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+}
+
+SessionStepInterruption::~SessionStepInterruption() {
+  // @@protoc_insertion_point(destructor:ondewo.nlu.SessionStepInterruption)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void SessionStepInterruption::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.tools_in_flight_.~RepeatedPtrField();
+  _impl_.generated_text_.Destroy();
+}
+
+void SessionStepInterruption::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void SessionStepInterruption::Clear() {
+// @@protoc_insertion_point(message_clear_start:ondewo.nlu.SessionStepInterruption)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.tools_in_flight_.Clear();
+  _impl_.generated_text_.ClearToEmpty();
+  ::memset(&_impl_.interrupted_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&_impl_.caller_overlap_duration_in_s_) -
+      reinterpret_cast<char*>(&_impl_.interrupted_)) + sizeof(_impl_.caller_overlap_duration_in_s_));
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* SessionStepInterruption::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // bool interrupted = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
+          _impl_.interrupted_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // bool cancelled = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 16)) {
+          _impl_.cancelled_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .ondewo.nlu.SessionStepInterruptionPhase phase = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 24)) {
+          uint64_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+          _internal_set_phase(static_cast<::ondewo::nlu::SessionStepInterruptionPhase>(val));
+        } else
+          goto handle_unusual;
+        continue;
+      // .ondewo.nlu.TurnInterruptionReason turn_interruption_reason = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 32)) {
+          uint64_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+          _internal_set_turn_interruption_reason(static_cast<::ondewo::nlu::TurnInterruptionReason>(val));
+        } else
+          goto handle_unusual;
+        continue;
+      // int32 heard_report_revision = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 40)) {
+          _impl_.heard_report_revision_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .ondewo.nlu.HeardTextPrecision heard_text_precision = 6;
+      case 6:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 48)) {
+          uint64_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+          _internal_set_heard_text_precision(static_cast<::ondewo::nlu::HeardTextPrecision>(val));
+        } else
+          goto handle_unusual;
+        continue;
+      // int32 heard_char_count = 7;
+      case 7:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 56)) {
+          _impl_.heard_char_count_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // int32 total_char_count = 8;
+      case 8:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 64)) {
+          _impl_.total_char_count_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // string generated_text = 9;
+      case 9:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 74)) {
+          auto str = _internal_mutable_generated_text();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "ondewo.nlu.SessionStepInterruption.generated_text"));
+        } else
+          goto handle_unusual;
+        continue;
+      // repeated string tools_in_flight = 10;
+      case 10:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 82)) {
+          ptr -= 1;
+          do {
+            ptr += 1;
+            auto str = _internal_add_tools_in_flight();
+            ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+            CHK_(ptr);
+            CHK_(::_pbi::VerifyUTF8(str, "ondewo.nlu.SessionStepInterruption.tools_in_flight"));
+            if (!ctx->DataAvailable(ptr)) break;
+          } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<82>(ptr));
+        } else
+          goto handle_unusual;
+        continue;
+      // int32 skipped_sip_trigger_count = 11;
+      case 11:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 88)) {
+          _impl_.skipped_sip_trigger_count_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // float caller_overlap_duration_in_s = 12;
+      case 12:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 101)) {
+          _impl_.caller_overlap_duration_in_s_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr);
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* SessionStepInterruption::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:ondewo.nlu.SessionStepInterruption)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // bool interrupted = 1;
+  if (this->_internal_interrupted() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(1, this->_internal_interrupted(), target);
+  }
+
+  // bool cancelled = 2;
+  if (this->_internal_cancelled() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(2, this->_internal_cancelled(), target);
+  }
+
+  // .ondewo.nlu.SessionStepInterruptionPhase phase = 3;
+  if (this->_internal_phase() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteEnumToArray(
+      3, this->_internal_phase(), target);
+  }
+
+  // .ondewo.nlu.TurnInterruptionReason turn_interruption_reason = 4;
+  if (this->_internal_turn_interruption_reason() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteEnumToArray(
+      4, this->_internal_turn_interruption_reason(), target);
+  }
+
+  // int32 heard_report_revision = 5;
+  if (this->_internal_heard_report_revision() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteInt32ToArray(5, this->_internal_heard_report_revision(), target);
+  }
+
+  // .ondewo.nlu.HeardTextPrecision heard_text_precision = 6;
+  if (this->_internal_heard_text_precision() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteEnumToArray(
+      6, this->_internal_heard_text_precision(), target);
+  }
+
+  // int32 heard_char_count = 7;
+  if (this->_internal_heard_char_count() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteInt32ToArray(7, this->_internal_heard_char_count(), target);
+  }
+
+  // int32 total_char_count = 8;
+  if (this->_internal_total_char_count() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteInt32ToArray(8, this->_internal_total_char_count(), target);
+  }
+
+  // string generated_text = 9;
+  if (!this->_internal_generated_text().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_generated_text().data(), static_cast<int>(this->_internal_generated_text().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "ondewo.nlu.SessionStepInterruption.generated_text");
+    target = stream->WriteStringMaybeAliased(
+        9, this->_internal_generated_text(), target);
+  }
+
+  // repeated string tools_in_flight = 10;
+  for (int i = 0, n = this->_internal_tools_in_flight_size(); i < n; i++) {
+    const auto& s = this->_internal_tools_in_flight(i);
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      s.data(), static_cast<int>(s.length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "ondewo.nlu.SessionStepInterruption.tools_in_flight");
+    target = stream->WriteString(10, s, target);
+  }
+
+  // int32 skipped_sip_trigger_count = 11;
+  if (this->_internal_skipped_sip_trigger_count() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteInt32ToArray(11, this->_internal_skipped_sip_trigger_count(), target);
+  }
+
+  // float caller_overlap_duration_in_s = 12;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_caller_overlap_duration_in_s = this->_internal_caller_overlap_duration_in_s();
+  uint32_t raw_caller_overlap_duration_in_s;
+  memcpy(&raw_caller_overlap_duration_in_s, &tmp_caller_overlap_duration_in_s, sizeof(tmp_caller_overlap_duration_in_s));
+  if (raw_caller_overlap_duration_in_s != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(12, this->_internal_caller_overlap_duration_in_s(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:ondewo.nlu.SessionStepInterruption)
+  return target;
+}
+
+size_t SessionStepInterruption::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:ondewo.nlu.SessionStepInterruption)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // repeated string tools_in_flight = 10;
+  total_size += 1 *
+      ::PROTOBUF_NAMESPACE_ID::internal::FromIntSize(_impl_.tools_in_flight_.size());
+  for (int i = 0, n = _impl_.tools_in_flight_.size(); i < n; i++) {
+    total_size += ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+      _impl_.tools_in_flight_.Get(i));
+  }
+
+  // string generated_text = 9;
+  if (!this->_internal_generated_text().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_generated_text());
+  }
+
+  // bool interrupted = 1;
+  if (this->_internal_interrupted() != 0) {
+    total_size += 1 + 1;
+  }
+
+  // bool cancelled = 2;
+  if (this->_internal_cancelled() != 0) {
+    total_size += 1 + 1;
+  }
+
+  // .ondewo.nlu.SessionStepInterruptionPhase phase = 3;
+  if (this->_internal_phase() != 0) {
+    total_size += 1 +
+      ::_pbi::WireFormatLite::EnumSize(this->_internal_phase());
+  }
+
+  // .ondewo.nlu.TurnInterruptionReason turn_interruption_reason = 4;
+  if (this->_internal_turn_interruption_reason() != 0) {
+    total_size += 1 +
+      ::_pbi::WireFormatLite::EnumSize(this->_internal_turn_interruption_reason());
+  }
+
+  // int32 heard_report_revision = 5;
+  if (this->_internal_heard_report_revision() != 0) {
+    total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(this->_internal_heard_report_revision());
+  }
+
+  // .ondewo.nlu.HeardTextPrecision heard_text_precision = 6;
+  if (this->_internal_heard_text_precision() != 0) {
+    total_size += 1 +
+      ::_pbi::WireFormatLite::EnumSize(this->_internal_heard_text_precision());
+  }
+
+  // int32 heard_char_count = 7;
+  if (this->_internal_heard_char_count() != 0) {
+    total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(this->_internal_heard_char_count());
+  }
+
+  // int32 total_char_count = 8;
+  if (this->_internal_total_char_count() != 0) {
+    total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(this->_internal_total_char_count());
+  }
+
+  // int32 skipped_sip_trigger_count = 11;
+  if (this->_internal_skipped_sip_trigger_count() != 0) {
+    total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(this->_internal_skipped_sip_trigger_count());
+  }
+
+  // float caller_overlap_duration_in_s = 12;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_caller_overlap_duration_in_s = this->_internal_caller_overlap_duration_in_s();
+  uint32_t raw_caller_overlap_duration_in_s;
+  memcpy(&raw_caller_overlap_duration_in_s, &tmp_caller_overlap_duration_in_s, sizeof(tmp_caller_overlap_duration_in_s));
+  if (raw_caller_overlap_duration_in_s != 0) {
+    total_size += 1 + 4;
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData SessionStepInterruption::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    SessionStepInterruption::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*SessionStepInterruption::GetClassData() const { return &_class_data_; }
+
+
+void SessionStepInterruption::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<SessionStepInterruption*>(&to_msg);
+  auto& from = static_cast<const SessionStepInterruption&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:ondewo.nlu.SessionStepInterruption)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  _this->_impl_.tools_in_flight_.MergeFrom(from._impl_.tools_in_flight_);
+  if (!from._internal_generated_text().empty()) {
+    _this->_internal_set_generated_text(from._internal_generated_text());
+  }
+  if (from._internal_interrupted() != 0) {
+    _this->_internal_set_interrupted(from._internal_interrupted());
+  }
+  if (from._internal_cancelled() != 0) {
+    _this->_internal_set_cancelled(from._internal_cancelled());
+  }
+  if (from._internal_phase() != 0) {
+    _this->_internal_set_phase(from._internal_phase());
+  }
+  if (from._internal_turn_interruption_reason() != 0) {
+    _this->_internal_set_turn_interruption_reason(from._internal_turn_interruption_reason());
+  }
+  if (from._internal_heard_report_revision() != 0) {
+    _this->_internal_set_heard_report_revision(from._internal_heard_report_revision());
+  }
+  if (from._internal_heard_text_precision() != 0) {
+    _this->_internal_set_heard_text_precision(from._internal_heard_text_precision());
+  }
+  if (from._internal_heard_char_count() != 0) {
+    _this->_internal_set_heard_char_count(from._internal_heard_char_count());
+  }
+  if (from._internal_total_char_count() != 0) {
+    _this->_internal_set_total_char_count(from._internal_total_char_count());
+  }
+  if (from._internal_skipped_sip_trigger_count() != 0) {
+    _this->_internal_set_skipped_sip_trigger_count(from._internal_skipped_sip_trigger_count());
+  }
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_caller_overlap_duration_in_s = from._internal_caller_overlap_duration_in_s();
+  uint32_t raw_caller_overlap_duration_in_s;
+  memcpy(&raw_caller_overlap_duration_in_s, &tmp_caller_overlap_duration_in_s, sizeof(tmp_caller_overlap_duration_in_s));
+  if (raw_caller_overlap_duration_in_s != 0) {
+    _this->_internal_set_caller_overlap_duration_in_s(from._internal_caller_overlap_duration_in_s());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void SessionStepInterruption::CopyFrom(const SessionStepInterruption& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:ondewo.nlu.SessionStepInterruption)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool SessionStepInterruption::IsInitialized() const {
+  return true;
+}
+
+void SessionStepInterruption::InternalSwap(SessionStepInterruption* other) {
+  using std::swap;
+  auto* lhs_arena = GetArenaForAllocation();
+  auto* rhs_arena = other->GetArenaForAllocation();
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  _impl_.tools_in_flight_.InternalSwap(&other->_impl_.tools_in_flight_);
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.generated_text_, lhs_arena,
+      &other->_impl_.generated_text_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(SessionStepInterruption, _impl_.caller_overlap_duration_in_s_)
+      + sizeof(SessionStepInterruption::_impl_.caller_overlap_duration_in_s_)
+      - PROTOBUF_FIELD_OFFSET(SessionStepInterruption, _impl_.interrupted_)>(
+          reinterpret_cast<char*>(&_impl_.interrupted_),
+          reinterpret_cast<char*>(&other->_impl_.interrupted_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata SessionStepInterruption::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[58]);
 }
 
 // ===================================================================
@@ -33030,7 +33668,7 @@ void GetSessionStepRequest::InternalSwap(GetSessionStepRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata GetSessionStepRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[58]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[59]);
 }
 
 // ===================================================================
@@ -33322,7 +33960,7 @@ void UpdateSessionStepRequest::InternalSwap(UpdateSessionStepRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata UpdateSessionStepRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[59]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[60]);
 }
 
 // ===================================================================
@@ -33525,7 +34163,7 @@ void DeleteSessionStepRequest::InternalSwap(DeleteSessionStepRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata DeleteSessionStepRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[60]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[61]);
 }
 
 // ===================================================================
@@ -33822,7 +34460,7 @@ void CreateSessionStepRequest::InternalSwap(CreateSessionStepRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CreateSessionStepRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[61]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[62]);
 }
 
 // ===================================================================
@@ -34198,7 +34836,7 @@ void ListSessionsRequest::InternalSwap(ListSessionsRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListSessionsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[62]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[63]);
 }
 
 // ===================================================================
@@ -34531,7 +35169,7 @@ void ContextFilter::InternalSwap(ContextFilter* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ContextFilter::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[63]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[64]);
 }
 
 // ===================================================================
@@ -36620,7 +37258,7 @@ void SessionFilter::InternalSwap(SessionFilter* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SessionFilter::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[64]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[65]);
 }
 
 // ===================================================================
@@ -36808,7 +37446,7 @@ void SessionInfo_ContextSteps::InternalSwap(SessionInfo_ContextSteps* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SessionInfo_ContextSteps::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[65]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[66]);
 }
 
 // ===================================================================
@@ -38255,7 +38893,7 @@ void SessionInfo::InternalSwap(SessionInfo* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SessionInfo::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[66]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[67]);
 }
 
 // ===================================================================
@@ -38492,7 +39130,7 @@ void ListSessionsResponse::InternalSwap(ListSessionsResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListSessionsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[67]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[68]);
 }
 
 // ===================================================================
@@ -38777,7 +39415,7 @@ void GetSessionRequest::InternalSwap(GetSessionRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata GetSessionRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[68]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[69]);
 }
 
 // ===================================================================
@@ -39106,7 +39744,7 @@ void CreateSessionRequest::InternalSwap(CreateSessionRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CreateSessionRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[69]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[70]);
 }
 
 // ===================================================================
@@ -39309,7 +39947,7 @@ void DeleteSessionRequest::InternalSwap(DeleteSessionRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata DeleteSessionRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[70]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[71]);
 }
 
 // ===================================================================
@@ -39638,7 +40276,7 @@ void CreateSessionReviewRequest::InternalSwap(CreateSessionReviewRequest* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata CreateSessionReviewRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[71]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[72]);
 }
 
 // ===================================================================
@@ -40075,7 +40713,7 @@ void SessionReview::InternalSwap(SessionReview* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SessionReview::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[72]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[73]);
 }
 
 // ===================================================================
@@ -40860,7 +41498,7 @@ void SessionReviewStep::InternalSwap(SessionReviewStep* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SessionReviewStep::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[73]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[74]);
 }
 
 // ===================================================================
@@ -41219,7 +41857,7 @@ void DetectedIntent::InternalSwap(DetectedIntent* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata DetectedIntent::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[74]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[75]);
 }
 
 // ===================================================================
@@ -41422,7 +42060,7 @@ void ListSessionLabelsRequest::InternalSwap(ListSessionLabelsRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListSessionLabelsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[75]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[76]);
 }
 
 // ===================================================================
@@ -41719,7 +42357,7 @@ void ListSessionLabelsOfAllSessionsRequest::InternalSwap(ListSessionLabelsOfAllS
 ::PROTOBUF_NAMESPACE_ID::Metadata ListSessionLabelsOfAllSessionsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[76]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[77]);
 }
 
 // ===================================================================
@@ -41909,7 +42547,7 @@ void ListSessionLabelsResponse::InternalSwap(ListSessionLabelsResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListSessionLabelsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[77]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[78]);
 }
 
 // ===================================================================
@@ -42206,7 +42844,7 @@ void ListLanguageCodesOfAllSessionsRequest::InternalSwap(ListLanguageCodesOfAllS
 ::PROTOBUF_NAMESPACE_ID::Metadata ListLanguageCodesOfAllSessionsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[78]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[79]);
 }
 
 // ===================================================================
@@ -42396,7 +43034,7 @@ void ListLanguageCodesResponse::InternalSwap(ListLanguageCodesResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListLanguageCodesResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[79]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[80]);
 }
 
 // ===================================================================
@@ -42693,7 +43331,7 @@ void ListMatchedIntentsOfAllSessionsRequest::InternalSwap(ListMatchedIntentsOfAl
 ::PROTOBUF_NAMESPACE_ID::Metadata ListMatchedIntentsOfAllSessionsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[80]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[81]);
 }
 
 // ===================================================================
@@ -42883,7 +43521,7 @@ void ListMatchedIntentsResponse::InternalSwap(ListMatchedIntentsResponse* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata ListMatchedIntentsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[81]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[82]);
 }
 
 // ===================================================================
@@ -43180,7 +43818,7 @@ void ListMatchedEntityTypesOfAllSessionsRequest::InternalSwap(ListMatchedEntityT
 ::PROTOBUF_NAMESPACE_ID::Metadata ListMatchedEntityTypesOfAllSessionsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[82]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[83]);
 }
 
 // ===================================================================
@@ -43370,7 +44008,7 @@ void ListMatchedEntityTypesResponse::InternalSwap(ListMatchedEntityTypesResponse
 ::PROTOBUF_NAMESPACE_ID::Metadata ListMatchedEntityTypesResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[83]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[84]);
 }
 
 // ===================================================================
@@ -43667,7 +44305,7 @@ void ListUserIdsOfAllSessionsRequest::InternalSwap(ListUserIdsOfAllSessionsReque
 ::PROTOBUF_NAMESPACE_ID::Metadata ListUserIdsOfAllSessionsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[84]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[85]);
 }
 
 // ===================================================================
@@ -43857,7 +44495,7 @@ void ListUserIdsResponse::InternalSwap(ListUserIdsResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListUserIdsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[85]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[86]);
 }
 
 // ===================================================================
@@ -44154,7 +44792,7 @@ void ListIdentifiedUserIdsOfAllSessionsRequest::InternalSwap(ListIdentifiedUserI
 ::PROTOBUF_NAMESPACE_ID::Metadata ListIdentifiedUserIdsOfAllSessionsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[86]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[87]);
 }
 
 // ===================================================================
@@ -44344,7 +44982,7 @@ void ListIdentifiedUserIdsResponse::InternalSwap(ListIdentifiedUserIdsResponse* 
 ::PROTOBUF_NAMESPACE_ID::Metadata ListIdentifiedUserIdsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[87]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[88]);
 }
 
 // ===================================================================
@@ -44641,7 +45279,7 @@ void ListTagsOfAllSessionsRequest::InternalSwap(ListTagsOfAllSessionsRequest* ot
 ::PROTOBUF_NAMESPACE_ID::Metadata ListTagsOfAllSessionsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[88]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[89]);
 }
 
 // ===================================================================
@@ -44831,7 +45469,7 @@ void ListTagsResponse::InternalSwap(ListTagsResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListTagsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[89]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[90]);
 }
 
 // ===================================================================
@@ -45128,7 +45766,7 @@ void ListInputContextsOfAllSessionsRequest::InternalSwap(ListInputContextsOfAllS
 ::PROTOBUF_NAMESPACE_ID::Metadata ListInputContextsOfAllSessionsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[90]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[91]);
 }
 
 // ===================================================================
@@ -45318,7 +45956,7 @@ void ListInputContextsResponse::InternalSwap(ListInputContextsResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListInputContextsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[91]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[92]);
 }
 
 // ===================================================================
@@ -45615,7 +46253,7 @@ void ListOutputContextsOfAllSessionsRequest::InternalSwap(ListOutputContextsOfAl
 ::PROTOBUF_NAMESPACE_ID::Metadata ListOutputContextsOfAllSessionsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[92]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[93]);
 }
 
 // ===================================================================
@@ -45805,7 +46443,7 @@ void ListOutputContextsResponse::InternalSwap(ListOutputContextsResponse* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata ListOutputContextsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[93]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[94]);
 }
 
 // ===================================================================
@@ -46102,7 +46740,7 @@ void ListPlatformsOfAllSessionsRequest::InternalSwap(ListPlatformsOfAllSessionsR
 ::PROTOBUF_NAMESPACE_ID::Metadata ListPlatformsOfAllSessionsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[94]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[95]);
 }
 
 // ===================================================================
@@ -46292,7 +46930,7 @@ void ListPlatformsResponse::InternalSwap(ListPlatformsResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListPlatformsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[95]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[96]);
 }
 
 // ===================================================================
@@ -46589,7 +47227,7 @@ void ListAccountIdsOfAllSessionsRequest::InternalSwap(ListAccountIdsOfAllSession
 ::PROTOBUF_NAMESPACE_ID::Metadata ListAccountIdsOfAllSessionsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[96]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[97]);
 }
 
 // ===================================================================
@@ -46779,7 +47417,7 @@ void ListAccountIdsResponse::InternalSwap(ListAccountIdsResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListAccountIdsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[97]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[98]);
 }
 
 // ===================================================================
@@ -47024,7 +47662,7 @@ void ListPropertyIdsOfAllSessionsRequest::InternalSwap(ListPropertyIdsOfAllSessi
 ::PROTOBUF_NAMESPACE_ID::Metadata ListPropertyIdsOfAllSessionsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[98]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[99]);
 }
 
 // ===================================================================
@@ -47214,7 +47852,7 @@ void ListPropertyIdsResponse::InternalSwap(ListPropertyIdsResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListPropertyIdsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[99]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[100]);
 }
 
 // ===================================================================
@@ -47459,7 +48097,7 @@ void ListDatastreamIdsOfAllSessionsRequest::InternalSwap(ListDatastreamIdsOfAllS
 ::PROTOBUF_NAMESPACE_ID::Metadata ListDatastreamIdsOfAllSessionsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[100]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[101]);
 }
 
 // ===================================================================
@@ -47649,7 +48287,7 @@ void ListDatastreamIdsResponse::InternalSwap(ListDatastreamIdsResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListDatastreamIdsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[101]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[102]);
 }
 
 // ===================================================================
@@ -47946,7 +48584,7 @@ void ListOriginIdsOfAllSessionsRequest::InternalSwap(ListOriginIdsOfAllSessionsR
 ::PROTOBUF_NAMESPACE_ID::Metadata ListOriginIdsOfAllSessionsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[102]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[103]);
 }
 
 // ===================================================================
@@ -48136,7 +48774,7 @@ void ListOriginIdsResponse::InternalSwap(ListOriginIdsResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListOriginIdsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[103]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[104]);
 }
 
 // ===================================================================
@@ -48378,7 +49016,7 @@ void AddSessionLabelsRequest::InternalSwap(AddSessionLabelsRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata AddSessionLabelsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[104]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[105]);
 }
 
 // ===================================================================
@@ -48620,7 +49258,7 @@ void DeleteSessionLabelsRequest::InternalSwap(DeleteSessionLabelsRequest* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata DeleteSessionLabelsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[105]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[106]);
 }
 
 // ===================================================================
@@ -48871,7 +49509,7 @@ void AddSessionCommentRequest::InternalSwap(AddSessionCommentRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata AddSessionCommentRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[106]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[107]);
 }
 
 // ===================================================================
@@ -49113,7 +49751,7 @@ void DeleteSessionCommentsRequest::InternalSwap(DeleteSessionCommentsRequest* ot
 ::PROTOBUF_NAMESPACE_ID::Metadata DeleteSessionCommentsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[107]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[108]);
 }
 
 // ===================================================================
@@ -49364,7 +50002,7 @@ void UpdateSessionCommentsRequest::InternalSwap(UpdateSessionCommentsRequest* ot
 ::PROTOBUF_NAMESPACE_ID::Metadata UpdateSessionCommentsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[108]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[109]);
 }
 
 // ===================================================================
@@ -49708,7 +50346,7 @@ void ListSessionCommentsRequest::InternalSwap(ListSessionCommentsRequest* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata ListSessionCommentsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[109]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[110]);
 }
 
 // ===================================================================
@@ -50093,7 +50731,7 @@ void ListSessionCommentsOfAllSessionsRequest::InternalSwap(ListSessionCommentsOf
 ::PROTOBUF_NAMESPACE_ID::Metadata ListSessionCommentsOfAllSessionsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[110]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[111]);
 }
 
 // ===================================================================
@@ -50333,7 +50971,7 @@ void ListSessionCommentsResponse::InternalSwap(ListSessionCommentsResponse* othe
 ::PROTOBUF_NAMESPACE_ID::Metadata ListSessionCommentsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[111]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[112]);
 }
 
 // ===================================================================
@@ -51379,7 +52017,7 @@ void SessionFeedback::InternalSwap(SessionFeedback* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SessionFeedback::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[112]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[113]);
 }
 
 // ===================================================================
@@ -51624,7 +52262,7 @@ void AddSessionFeedbackRequest::InternalSwap(AddSessionFeedbackRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata AddSessionFeedbackRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[113]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[114]);
 }
 
 // ===================================================================
@@ -51919,7 +52557,7 @@ void AddSessionStepFeedbackRequest::InternalSwap(AddSessionStepFeedbackRequest* 
 ::PROTOBUF_NAMESPACE_ID::Metadata AddSessionStepFeedbackRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[114]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[115]);
 }
 
 // ===================================================================
@@ -52170,7 +52808,7 @@ void GetSessionFeedbackRequest::InternalSwap(GetSessionFeedbackRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata GetSessionFeedbackRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[115]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[116]);
 }
 
 // ===================================================================
@@ -52415,7 +53053,7 @@ void UpdateSessionFeedbackRequest::InternalSwap(UpdateSessionFeedbackRequest* ot
 ::PROTOBUF_NAMESPACE_ID::Metadata UpdateSessionFeedbackRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[116]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[117]);
 }
 
 // ===================================================================
@@ -52618,7 +53256,7 @@ void DeleteSessionFeedbackRequest::InternalSwap(DeleteSessionFeedbackRequest* ot
 ::PROTOBUF_NAMESPACE_ID::Metadata DeleteSessionFeedbackRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[117]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[118]);
 }
 
 // ===================================================================
@@ -52919,7 +53557,7 @@ void ListSessionFeedbackRequest::InternalSwap(ListSessionFeedbackRequest* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata ListSessionFeedbackRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[118]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[119]);
 }
 
 // ===================================================================
@@ -53357,7 +53995,7 @@ void ListSessionFeedbackOfAllSessionsRequest::InternalSwap(ListSessionFeedbackOf
 ::PROTOBUF_NAMESPACE_ID::Metadata ListSessionFeedbackOfAllSessionsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[119]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[120]);
 }
 
 // ===================================================================
@@ -53621,7 +54259,7 @@ void ListSessionFeedbackResponse::InternalSwap(ListSessionFeedbackResponse* othe
 ::PROTOBUF_NAMESPACE_ID::Metadata ListSessionFeedbackResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[120]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[121]);
 }
 
 // ===================================================================
@@ -54255,7 +54893,7 @@ void FeedbackFilter::InternalSwap(FeedbackFilter* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata FeedbackFilter::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[121]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[122]);
 }
 
 // ===================================================================
@@ -54542,7 +55180,7 @@ void FeedbackBreakdownBucket::InternalSwap(FeedbackBreakdownBucket* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata FeedbackBreakdownBucket::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[122]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[123]);
 }
 
 // ===================================================================
@@ -55151,7 +55789,7 @@ void FeedbackStatistics::InternalSwap(FeedbackStatistics* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata FeedbackStatistics::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[123]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[124]);
 }
 
 // ===================================================================
@@ -55515,7 +56153,7 @@ void GetFeedbackStatisticsRequest::InternalSwap(GetFeedbackStatisticsRequest* ot
 ::PROTOBUF_NAMESPACE_ID::Metadata GetFeedbackStatisticsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[124]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[125]);
 }
 
 // ===================================================================
@@ -55708,7 +56346,7 @@ void GetFeedbackStatisticsResponse::InternalSwap(GetFeedbackStatisticsResponse* 
 ::PROTOBUF_NAMESPACE_ID::Metadata GetFeedbackStatisticsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[125]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[126]);
 }
 
 // ===================================================================
@@ -56037,7 +56675,7 @@ void FeedbackTimeSeriesBucket::InternalSwap(FeedbackTimeSeriesBucket* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata FeedbackTimeSeriesBucket::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[126]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[127]);
 }
 
 // ===================================================================
@@ -56600,7 +57238,7 @@ void GetFeedbackStatisticsTimeSeriesRequest::InternalSwap(GetFeedbackStatisticsT
 ::PROTOBUF_NAMESPACE_ID::Metadata GetFeedbackStatisticsTimeSeriesRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[127]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[128]);
 }
 
 // ===================================================================
@@ -56785,7 +57423,7 @@ void GetFeedbackStatisticsTimeSeriesResponse::InternalSwap(GetFeedbackStatistics
 ::PROTOBUF_NAMESPACE_ID::Metadata GetFeedbackStatisticsTimeSeriesResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[128]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[129]);
 }
 
 // ===================================================================
@@ -57068,7 +57706,7 @@ void ListSessionReviewsRequest::InternalSwap(ListSessionReviewsRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListSessionReviewsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[129]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[130]);
 }
 
 // ===================================================================
@@ -57305,7 +57943,7 @@ void ListSessionReviewsResponse::InternalSwap(ListSessionReviewsResponse* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata ListSessionReviewsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[130]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[131]);
 }
 
 // ===================================================================
@@ -57590,7 +58228,7 @@ void GetSessionReviewRequest::InternalSwap(GetSessionReviewRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata GetSessionReviewRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[131]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[132]);
 }
 
 // ===================================================================
@@ -57875,7 +58513,7 @@ void GetLatestSessionReviewRequest::InternalSwap(GetLatestSessionReviewRequest* 
 ::PROTOBUF_NAMESPACE_ID::Metadata GetLatestSessionReviewRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[132]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[133]);
 }
 
 // ===================================================================
@@ -58296,7 +58934,7 @@ void FileResource::InternalSwap(FileResource* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata FileResource::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[133]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[134]);
 }
 
 // ===================================================================
@@ -58794,7 +59432,7 @@ void DocumentFileResource::InternalSwap(DocumentFileResource* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata DocumentFileResource::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[134]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[135]);
 }
 
 // ===================================================================
@@ -59292,7 +59930,7 @@ void ImageFileResource::InternalSwap(ImageFileResource* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ImageFileResource::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[135]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[136]);
 }
 
 // ===================================================================
@@ -59967,7 +60605,7 @@ void AudioFileResource::InternalSwap(AudioFileResource* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata AudioFileResource::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[136]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[137]);
 }
 
 // ===================================================================
@@ -60593,7 +61231,7 @@ void VideoFileResource::InternalSwap(VideoFileResource* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata VideoFileResource::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[137]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[138]);
 }
 
 // ===================================================================
@@ -60998,7 +61636,7 @@ void GetAudioFilesRequest::InternalSwap(GetAudioFilesRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata GetAudioFilesRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[138]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[139]);
 }
 
 // ===================================================================
@@ -61285,7 +61923,7 @@ void GetAudioFilesResponse::InternalSwap(GetAudioFilesResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata GetAudioFilesResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[139]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[140]);
 }
 
 // ===================================================================
@@ -61622,7 +62260,7 @@ void AddAudioFilesRequest::InternalSwap(AddAudioFilesRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata AddAudioFilesRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[140]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[141]);
 }
 
 // ===================================================================
@@ -61859,7 +62497,7 @@ void AddAudioFilesResponse::InternalSwap(AddAudioFilesResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata AddAudioFilesResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[141]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[142]);
 }
 
 // ===================================================================
@@ -62101,7 +62739,7 @@ void DeleteAudioFilesRequest::InternalSwap(DeleteAudioFilesRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata DeleteAudioFilesRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[142]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[143]);
 }
 
 // ===================================================================
@@ -62343,7 +62981,7 @@ void DeleteAudioFilesResponse::InternalSwap(DeleteAudioFilesResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata DeleteAudioFilesResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[143]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[144]);
 }
 
 // ===================================================================
@@ -62759,7 +63397,7 @@ void ListAudioFilesRequest::InternalSwap(ListAudioFilesRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListAudioFilesRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[144]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[145]);
 }
 
 // ===================================================================
@@ -63046,7 +63684,7 @@ void ListAudioFilesResponse::InternalSwap(ListAudioFilesResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListAudioFilesResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[145]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[146]);
 }
 
 // ===================================================================
@@ -63381,7 +64019,7 @@ void GetAudioFileOfSessionRequest::InternalSwap(GetAudioFileOfSessionRequest* ot
 ::PROTOBUF_NAMESPACE_ID::Metadata GetAudioFileOfSessionRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fnlu_2fsession_2eproto_getter, &descriptor_table_ondewo_2fnlu_2fsession_2eproto_once,
-      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[146]);
+      file_level_metadata_ondewo_2fnlu_2fsession_2eproto[147]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
@@ -63619,6 +64257,10 @@ Arena::CreateMaybeMessage< ::ondewo::nlu::Session >(Arena* arena) {
 template<> PROTOBUF_NOINLINE ::ondewo::nlu::SessionStep*
 Arena::CreateMaybeMessage< ::ondewo::nlu::SessionStep >(Arena* arena) {
   return Arena::CreateMessageInternal< ::ondewo::nlu::SessionStep >(arena);
+}
+template<> PROTOBUF_NOINLINE ::ondewo::nlu::SessionStepInterruption*
+Arena::CreateMaybeMessage< ::ondewo::nlu::SessionStepInterruption >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::ondewo::nlu::SessionStepInterruption >(arena);
 }
 template<> PROTOBUF_NOINLINE ::ondewo::nlu::GetSessionStepRequest*
 Arena::CreateMaybeMessage< ::ondewo::nlu::GetSessionStepRequest >(Arena* arena) {

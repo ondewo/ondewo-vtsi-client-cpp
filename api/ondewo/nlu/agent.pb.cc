@@ -152,6 +152,7 @@ PROTOBUF_CONSTEXPR CreateAgentRequest::CreateAgentRequest(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_.agent_)*/nullptr
   , /*decltype(_impl_.agent_view_)*/0
+  , /*decltype(_impl_.skip_system_entities_)*/false
   , /*decltype(_impl_._cached_size_)*/{}} {}
 struct CreateAgentRequestDefaultTypeInternal {
   PROTOBUF_CONSTEXPR CreateAgentRequestDefaultTypeInternal()
@@ -1546,6 +1547,7 @@ const uint32_t TableStruct_ondewo_2fnlu_2fagent_2eproto::offsets[] PROTOBUF_SECT
   ~0u,  // no _inlined_string_donated_
   PROTOBUF_FIELD_OFFSET(::ondewo::nlu::CreateAgentRequest, _impl_.agent_),
   PROTOBUF_FIELD_OFFSET(::ondewo::nlu::CreateAgentRequest, _impl_.agent_view_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::nlu::CreateAgentRequest, _impl_.skip_system_entities_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::ondewo::nlu::UpdateAgentRequest, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -2379,82 +2381,82 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 79, -1, -1, sizeof(::ondewo::nlu::AgentWithOwner)},
   { 87, -1, -1, sizeof(::ondewo::nlu::AgentOfUserWithOwner)},
   { 95, -1, -1, sizeof(::ondewo::nlu::CreateAgentRequest)},
-  { 103, -1, -1, sizeof(::ondewo::nlu::UpdateAgentRequest)},
-  { 112, -1, -1, sizeof(::ondewo::nlu::DeleteAgentRequest)},
-  { 119, -1, -1, sizeof(::ondewo::nlu::GetAgentRequest)},
-  { 128, -1, -1, sizeof(::ondewo::nlu::ListAgentsRequest)},
-  { 138, -1, -1, sizeof(::ondewo::nlu::ListAgentsResponse)},
-  { 146, -1, -1, sizeof(::ondewo::nlu::ListAgentsOfUserResponse)},
-  { 154, -1, -1, sizeof(::ondewo::nlu::TrainAgentRequest)},
-  { 163, -1, -1, sizeof(::ondewo::nlu::BuildCacheRequest)},
-  { 171, -1, -1, sizeof(::ondewo::nlu::ExportAgentRequest)},
-  { 180, -1, -1, sizeof(::ondewo::nlu::ExportAgentResponse)},
-  { 189, -1, -1, sizeof(::ondewo::nlu::ExportBenchmarkAgentRequest)},
-  { 200, 208, -1, sizeof(::ondewo::nlu::ExportBenchmarkAgentResponse_TrainingPhrasesEntry_DoNotUse)},
-  { 210, -1, -1, sizeof(::ondewo::nlu::ExportBenchmarkAgentResponse)},
-  { 218, -1, -1, sizeof(::ondewo::nlu::OptimizeRankingMatchRequest)},
-  { 228, -1, -1, sizeof(::ondewo::nlu::RankingMatchOptimizationConfig)},
-  { 238, -1, -1, sizeof(::ondewo::nlu::OptimizeRankingMatchResponse)},
-  { 246, -1, -1, sizeof(::ondewo::nlu::ImportAgentRequest)},
-  { 256, -1, -1, sizeof(::ondewo::nlu::RestoreAgentRequest)},
-  { 266, -1, -1, sizeof(::ondewo::nlu::MigrateAgentRequest)},
-  { 273, -1, -1, sizeof(::ondewo::nlu::GetAgentStatisticsRequest)},
-  { 290, -1, -1, sizeof(::ondewo::nlu::GetAgentStatisticsResponse)},
-  { 300, -1, -1, sizeof(::ondewo::nlu::GetSessionsStatisticsRequest)},
-  { 322, -1, -1, sizeof(::ondewo::nlu::GetSessionsStatisticsResponse)},
-  { 332, -1, -1, sizeof(::ondewo::nlu::GetSessionsStatisticsTimeSeriesRequest)},
-  { 350, -1, -1, sizeof(::ondewo::nlu::LlmTelemetryTimeSeriesBucket)},
-  { 359, -1, -1, sizeof(::ondewo::nlu::GetSessionsStatisticsTimeSeriesResponse)},
-  { 367, -1, -1, sizeof(::ondewo::nlu::AddUserToProjectRequest)},
-  { 376, -1, -1, sizeof(::ondewo::nlu::RemoveUserFromProjectRequest)},
-  { 384, -1, -1, sizeof(::ondewo::nlu::ListUsersInProjectRequest)},
-  { 393, -1, -1, sizeof(::ondewo::nlu::UserInProject)},
-  { 402, -1, -1, sizeof(::ondewo::nlu::ListUsersInProjectResponse)},
-  { 410, -1, -1, sizeof(::ondewo::nlu::GetPlatformInfoResponse)},
-  { 418, -1, -1, sizeof(::ondewo::nlu::ListProjectPermissionsRequest)},
-  { 426, -1, -1, sizeof(::ondewo::nlu::ListProjectPermissionsResponse)},
-  { 434, -1, -1, sizeof(::ondewo::nlu::SetAgentStatusRequest)},
-  { 443, -1, -1, sizeof(::ondewo::nlu::AgentSorting)},
-  { 451, -1, -1, sizeof(::ondewo::nlu::SetResourcesRequest)},
-  { 462, -1, -1, sizeof(::ondewo::nlu::DeleteResourcesRequest)},
-  { 472, -1, -1, sizeof(::ondewo::nlu::ExportResourcesRequest)},
-  { 482, -1, -1, sizeof(::ondewo::nlu::ExportResourcesResponse)},
-  { 493, -1, -1, sizeof(::ondewo::nlu::GetModelStatusesRequest)},
-  { 503, -1, -1, sizeof(::ondewo::nlu::ModelStatus)},
-  { 515, -1, -1, sizeof(::ondewo::nlu::GetModelStatusesResponse)},
-  { 522, -1, -1, sizeof(::ondewo::nlu::CustomPlatformInfo)},
-  { 535, -1, -1, sizeof(::ondewo::nlu::GetPlatformMappingRequest)},
-  { 542, -1, -1, sizeof(::ondewo::nlu::PlatformMapping)},
-  { 550, -1, -1, sizeof(::ondewo::nlu::FullTextSearchRequest)},
-  { 560, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseEntityType_EntityTypeSearchResult)},
-  { 573, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseEntityType)},
-  { 586, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseEntity_EntitySearchResult)},
-  { 601, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseEntity)},
-  { 614, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseEntitySynonym_EntitySynonymSearchResult)},
-  { 631, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseEntitySynonym)},
-  { 644, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntent_IntentSearchResult)},
-  { 659, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntent)},
-  { 672, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntentContextIn_IntentContextInSearchResult)},
-  { 687, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntentContextIn)},
-  { 700, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntentContextOut_IntentContextOutSearchResult)},
-  { 715, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntentContextOut)},
-  { 728, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntentUsersays_IntentUsersaysSearchResult)},
-  { 747, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntentUsersays)},
-  { 760, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntentTags_IntentTagsSearchResult)},
-  { 776, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntentTags)},
-  { 789, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntentResponse_IntentResponseSearchResult)},
-  { 806, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntentResponse)},
-  { 819, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntentParameters_IntentParametersSearchResult)},
-  { 835, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntentParameters)},
-  { 848, -1, -1, sizeof(::ondewo::nlu::ReindexAgentRequest)},
-  { 857, -1, -1, sizeof(::ondewo::nlu::CreateProjectTechnicalUserRequest)},
-  { 865, -1, -1, sizeof(::ondewo::nlu::CreateProjectTechnicalUserResponse)},
-  { 874, -1, -1, sizeof(::ondewo::nlu::ListProjectTechnicalUsersRequest)},
-  { 882, -1, -1, sizeof(::ondewo::nlu::ProjectTechnicalUser)},
-  { 892, -1, -1, sizeof(::ondewo::nlu::ListProjectTechnicalUsersResponse)},
-  { 900, -1, -1, sizeof(::ondewo::nlu::DeleteProjectTechnicalUserRequest)},
-  { 908, -1, -1, sizeof(::ondewo::nlu::RotateProjectTechnicalUserPasswordRequest)},
-  { 916, -1, -1, sizeof(::ondewo::nlu::RotateProjectTechnicalUserPasswordResponse)},
+  { 104, -1, -1, sizeof(::ondewo::nlu::UpdateAgentRequest)},
+  { 113, -1, -1, sizeof(::ondewo::nlu::DeleteAgentRequest)},
+  { 120, -1, -1, sizeof(::ondewo::nlu::GetAgentRequest)},
+  { 129, -1, -1, sizeof(::ondewo::nlu::ListAgentsRequest)},
+  { 139, -1, -1, sizeof(::ondewo::nlu::ListAgentsResponse)},
+  { 147, -1, -1, sizeof(::ondewo::nlu::ListAgentsOfUserResponse)},
+  { 155, -1, -1, sizeof(::ondewo::nlu::TrainAgentRequest)},
+  { 164, -1, -1, sizeof(::ondewo::nlu::BuildCacheRequest)},
+  { 172, -1, -1, sizeof(::ondewo::nlu::ExportAgentRequest)},
+  { 181, -1, -1, sizeof(::ondewo::nlu::ExportAgentResponse)},
+  { 190, -1, -1, sizeof(::ondewo::nlu::ExportBenchmarkAgentRequest)},
+  { 201, 209, -1, sizeof(::ondewo::nlu::ExportBenchmarkAgentResponse_TrainingPhrasesEntry_DoNotUse)},
+  { 211, -1, -1, sizeof(::ondewo::nlu::ExportBenchmarkAgentResponse)},
+  { 219, -1, -1, sizeof(::ondewo::nlu::OptimizeRankingMatchRequest)},
+  { 229, -1, -1, sizeof(::ondewo::nlu::RankingMatchOptimizationConfig)},
+  { 239, -1, -1, sizeof(::ondewo::nlu::OptimizeRankingMatchResponse)},
+  { 247, -1, -1, sizeof(::ondewo::nlu::ImportAgentRequest)},
+  { 257, -1, -1, sizeof(::ondewo::nlu::RestoreAgentRequest)},
+  { 267, -1, -1, sizeof(::ondewo::nlu::MigrateAgentRequest)},
+  { 274, -1, -1, sizeof(::ondewo::nlu::GetAgentStatisticsRequest)},
+  { 291, -1, -1, sizeof(::ondewo::nlu::GetAgentStatisticsResponse)},
+  { 301, -1, -1, sizeof(::ondewo::nlu::GetSessionsStatisticsRequest)},
+  { 323, -1, -1, sizeof(::ondewo::nlu::GetSessionsStatisticsResponse)},
+  { 333, -1, -1, sizeof(::ondewo::nlu::GetSessionsStatisticsTimeSeriesRequest)},
+  { 351, -1, -1, sizeof(::ondewo::nlu::LlmTelemetryTimeSeriesBucket)},
+  { 360, -1, -1, sizeof(::ondewo::nlu::GetSessionsStatisticsTimeSeriesResponse)},
+  { 368, -1, -1, sizeof(::ondewo::nlu::AddUserToProjectRequest)},
+  { 377, -1, -1, sizeof(::ondewo::nlu::RemoveUserFromProjectRequest)},
+  { 385, -1, -1, sizeof(::ondewo::nlu::ListUsersInProjectRequest)},
+  { 394, -1, -1, sizeof(::ondewo::nlu::UserInProject)},
+  { 403, -1, -1, sizeof(::ondewo::nlu::ListUsersInProjectResponse)},
+  { 411, -1, -1, sizeof(::ondewo::nlu::GetPlatformInfoResponse)},
+  { 419, -1, -1, sizeof(::ondewo::nlu::ListProjectPermissionsRequest)},
+  { 427, -1, -1, sizeof(::ondewo::nlu::ListProjectPermissionsResponse)},
+  { 435, -1, -1, sizeof(::ondewo::nlu::SetAgentStatusRequest)},
+  { 444, -1, -1, sizeof(::ondewo::nlu::AgentSorting)},
+  { 452, -1, -1, sizeof(::ondewo::nlu::SetResourcesRequest)},
+  { 463, -1, -1, sizeof(::ondewo::nlu::DeleteResourcesRequest)},
+  { 473, -1, -1, sizeof(::ondewo::nlu::ExportResourcesRequest)},
+  { 483, -1, -1, sizeof(::ondewo::nlu::ExportResourcesResponse)},
+  { 494, -1, -1, sizeof(::ondewo::nlu::GetModelStatusesRequest)},
+  { 504, -1, -1, sizeof(::ondewo::nlu::ModelStatus)},
+  { 516, -1, -1, sizeof(::ondewo::nlu::GetModelStatusesResponse)},
+  { 523, -1, -1, sizeof(::ondewo::nlu::CustomPlatformInfo)},
+  { 536, -1, -1, sizeof(::ondewo::nlu::GetPlatformMappingRequest)},
+  { 543, -1, -1, sizeof(::ondewo::nlu::PlatformMapping)},
+  { 551, -1, -1, sizeof(::ondewo::nlu::FullTextSearchRequest)},
+  { 561, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseEntityType_EntityTypeSearchResult)},
+  { 574, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseEntityType)},
+  { 587, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseEntity_EntitySearchResult)},
+  { 602, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseEntity)},
+  { 615, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseEntitySynonym_EntitySynonymSearchResult)},
+  { 632, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseEntitySynonym)},
+  { 645, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntent_IntentSearchResult)},
+  { 660, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntent)},
+  { 673, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntentContextIn_IntentContextInSearchResult)},
+  { 688, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntentContextIn)},
+  { 701, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntentContextOut_IntentContextOutSearchResult)},
+  { 716, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntentContextOut)},
+  { 729, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntentUsersays_IntentUsersaysSearchResult)},
+  { 748, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntentUsersays)},
+  { 761, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntentTags_IntentTagsSearchResult)},
+  { 777, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntentTags)},
+  { 790, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntentResponse_IntentResponseSearchResult)},
+  { 807, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntentResponse)},
+  { 820, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntentParameters_IntentParametersSearchResult)},
+  { 836, -1, -1, sizeof(::ondewo::nlu::FullTextSearchResponseIntentParameters)},
+  { 849, -1, -1, sizeof(::ondewo::nlu::ReindexAgentRequest)},
+  { 858, -1, -1, sizeof(::ondewo::nlu::CreateProjectTechnicalUserRequest)},
+  { 866, -1, -1, sizeof(::ondewo::nlu::CreateProjectTechnicalUserResponse)},
+  { 875, -1, -1, sizeof(::ondewo::nlu::ListProjectTechnicalUsersRequest)},
+  { 883, -1, -1, sizeof(::ondewo::nlu::ProjectTechnicalUser)},
+  { 893, -1, -1, sizeof(::ondewo::nlu::ListProjectTechnicalUsersResponse)},
+  { 901, -1, -1, sizeof(::ondewo::nlu::DeleteProjectTechnicalUserRequest)},
+  { 909, -1, -1, sizeof(::ondewo::nlu::RotateProjectTechnicalUserPasswordRequest)},
+  { 917, -1, -1, sizeof(::ondewo::nlu::RotateProjectTechnicalUserPasswordResponse)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -2591,549 +2593,550 @@ const char descriptor_table_protodef_ondewo_2fnlu_2fagent_2eproto[] PROTOBUF_SEC
   "gentOfUserWithOwner\0224\n\020agent_with_owner\030"
   "\001 \001(\0132\032.ondewo.nlu.AgentWithOwner\022-\n\014pro"
   "ject_role\030\002 \001(\0132\027.ondewo.nlu.ProjectRole"
-  "\"a\n\022CreateAgentRequest\022 \n\005agent\030\001 \001(\0132\021."
+  "\"\177\n\022CreateAgentRequest\022 \n\005agent\030\001 \001(\0132\021."
   "ondewo.nlu.Agent\022)\n\nagent_view\030\002 \001(\0162\025.o"
-  "ndewo.nlu.AgentView\"\222\001\n\022UpdateAgentReque"
-  "st\022 \n\005agent\030\001 \001(\0132\021.ondewo.nlu.Agent\022)\n\n"
-  "agent_view\030\002 \001(\0162\025.ondewo.nlu.AgentView\022"
-  "/\n\013update_mask\030\003 \001(\0132\032.google.protobuf.F"
-  "ieldMask\"$\n\022DeleteAgentRequest\022\016\n\006parent"
-  "\030\001 \001(\t\"|\n\017GetAgentRequest\022\016\n\006parent\030\001 \001("
-  "\t\022)\n\nagent_view\030\002 \001(\0162\025.ondewo.nlu.Agent"
-  "View\022.\n\nfield_mask\030\003 \001(\0132\032.google.protob"
-  "uf.FieldMask\"\263\001\n\021ListAgentsRequest\022)\n\nag"
-  "ent_view\030\001 \001(\0162\025.ondewo.nlu.AgentView\022\022\n"
-  "\npage_token\030\002 \001(\t\022/\n\rsort_by_field\030\003 \001(\013"
-  "2\030.ondewo.nlu.AgentSorting\022.\n\nfield_mask"
-  "\030\004 \001(\0132\032.google.protobuf.FieldMask\"e\n\022Li"
-  "stAgentsResponse\0226\n\022agents_with_owners\030\001"
-  " \003(\0132\032.ondewo.nlu.AgentWithOwner\022\027\n\017next"
-  "_page_token\030\002 \001(\t\"y\n\030ListAgentsOfUserRes"
-  "ponse\022D\n\032agents_of_user_with_owners\030\001 \003("
-  "\0132 .ondewo.nlu.AgentOfUserWithOwner\022\027\n\017n"
-  "ext_page_token\030\002 \001(\t\"p\n\021TrainAgentReques"
-  "t\022\016\n\006parent\030\001 \001(\t\022\016\n\006branch\030\002 \001(\t\022;\n\023ini"
-  "tiation_protocol\030\003 \001(\0162\036.ondewo.nlu.Init"
-  "iationProtocol\"3\n\021BuildCacheRequest\022\016\n\006p"
-  "arent\030\001 \001(\t\022\016\n\006branch\030\002 \001(\t\"R\n\022ExportAge"
-  "ntRequest\022\016\n\006parent\030\001 \001(\t\022\021\n\tagent_uri\030\002"
-  " \001(\t\022\031\n\021compression_level\030\003 \001(\005\"L\n\023Expor"
-  "tAgentResponse\022\023\n\tagent_uri\030\001 \001(\tH\000\022\027\n\ra"
-  "gent_content\030\002 \001(\014H\000B\007\n\005agent\"\205\001\n\033Export"
-  "BenchmarkAgentRequest\022\016\n\006parent\030\001 \001(\t\022\031\n"
-  "\021compression_level\030\002 \001(\005\022\021\n\ttest_size\030\003 "
-  "\001(\002\022\022\n\ntrain_size\030\004 \001(\002\022\024\n\014random_state\030"
-  "\005 \001(\005\"\357\001\n\034ExportBenchmarkAgentResponse\022\025"
-  "\n\ragent_content\030\001 \001(\014\022W\n\020training_phrase"
-  "s\030\002 \003(\0132=.ondewo.nlu.ExportBenchmarkAgen"
-  "tResponse.TrainingPhrasesEntry\032_\n\024Traini"
-  "ngPhrasesEntry\022\013\n\003key\030\001 \001(\t\0226\n\005value\030\002 \001"
-  "(\0132\'.ondewo.nlu.ListTrainingPhrasesRespo"
-  "nse:\0028\001\"\241\001\n\033OptimizeRankingMatchRequest\022"
-  "\016\n\006parent\030\001 \001(\t\022\026\n\016language_codes\030\002 \003(\t\022"
-  "H\n\024optimization_configs\030\003 \003(\0132*.ondewo.n"
-  "lu.RankingMatchOptimizationConfig\022\020\n\010in_"
-  "place\030\004 \001(\010\"\223\001\n\036RankingMatchOptimization"
-  "Config\022\025\n\rlanguage_code\030\001 \001(\t\022\020\n\010n_split"
-  "s\030\002 \001(\005\022\023\n\013random_seed\030\003 \001(\005\0223\n\022initial_"
-  "thresholds\030\004 \001(\0132\027.google.protobuf.Struc"
-  "t\"\214\001\n\034OptimizeRankingMatchResponse\0222\n\021op"
-  "timization_info\030\001 \001(\0132\027.google.protobuf."
-  "Struct\0228\n\027optimized_ondewo_config\030\003 \001(\0132"
-  "\027.google.protobuf.Struct\"[\n\022ImportAgentR"
-  "equest\022\016\n\006parent\030\001 \001(\t\022\023\n\tagent_uri\030\002 \001("
-  "\tH\000\022\027\n\ragent_content\030\003 \001(\014H\000B\007\n\005agent\"\\\n"
-  "\023RestoreAgentRequest\022\016\n\006parent\030\001 \001(\t\022\023\n\t"
-  "agent_uri\030\002 \001(\tH\000\022\027\n\ragent_content\030\003 \001(\014"
-  "H\000B\007\n\005agent\",\n\023MigrateAgentRequest\022\025\n\rag"
-  "ent_content\030\001 \001(\014\"\227\003\n\031GetAgentStatistics"
-  "Request\022\016\n\006parent\030\001 \001(\t\022(\n\006format\030\002 \001(\0162"
-  "\030.ondewo.nlu.ReportFormat\022\025\n\rlanguage_co"
-  "de\030\003 \001(\t\022$\n\004type\030\004 \001(\0162\026.ondewo.nlu.Repo"
-  "rtType\022\030\n\020llm_model_filter\030\005 \003(\t\022\033\n\023llm_"
-  "provider_filter\030\006 \003(\t\022\035\n\025llm_agent_name_"
-  "filter\030\007 \003(\t\022\025\n\rllm_group_bys\030\010 \003(\t\022.\n\nf"
-  "ield_mask\030\t \001(\0132\032.google.protobuf.FieldM"
-  "ask\022I\n llm_ccai_service_provider_filter\030"
-  "\n \003(\0162\037.ondewo.nlu.CcaiServiceProvider\022\033"
-  "\n\023llm_base_url_filter\030\013 \003(\t\"\273\001\n\032GetAgent"
-  "StatisticsResponse\022\017\n\007reports\030\001 \001(\014\022(\n\006f"
-  "ormat\030\002 \001(\0162\030.ondewo.nlu.ReportFormat\022$\n"
-  "\004type\030\003 \001(\0162\026.ondewo.nlu.ReportType\022<\n\024l"
-  "lm_telemetry_report\030\004 \001(\0132\036.ondewo.nlu.L"
-  "lmTelemetryReport\"\301\004\n\034GetSessionsStatist"
-  "icsRequest\022\016\n\006parent\030\001 \001(\t\022(\n\006format\030\002 \001"
-  "(\0162\030.ondewo.nlu.ReportFormat\022,\n\004type\030\003 \001"
-  "(\0162\036.ondewo.nlu.SessionsReportType\0221\n\016se"
-  "ssion_filter\030\004 \001(\0132\031.ondewo.nlu.SessionF"
-  "ilter\0222\n\017context_filters\030\005 \003(\0132\031.ondewo."
-  "nlu.ContextFilter\022\r\n\005limit\030\006 \001(\005\022\021\n\tgrou"
-  "p_bys\030\007 \003(\t\022\021\n\torder_bys\030\010 \003(\t\022.\n\nfield_"
-  "mask\030\t \001(\0132\032.google.protobuf.FieldMask\022\021"
-  "\n\tsql_query\030\n \001(\t\022\030\n\020llm_model_filter\030\013 "
-  "\003(\t\022\033\n\023llm_provider_filter\030\014 \003(\t\022\035\n\025llm_"
-  "agent_name_filter\030\r \003(\t\022\034\n\024llm_tool_name"
-  "_filter\030\016 \003(\t\022I\n llm_ccai_service_provid"
-  "er_filter\030\017 \003(\0162\037.ondewo.nlu.CcaiService"
-  "Provider\022\033\n\023llm_base_url_filter\030\020 \003(\t\"\306\001"
-  "\n\035GetSessionsStatisticsResponse\022\017\n\007repor"
-  "ts\030\001 \001(\014\022(\n\006format\030\002 \001(\0162\030.ondewo.nlu.Re"
-  "portFormat\022,\n\004type\030\003 \001(\0162\036.ondewo.nlu.Se"
-  "ssionsReportType\022<\n\024llm_telemetry_report"
-  "\030\004 \001(\0132\036.ondewo.nlu.LlmTelemetryReport\"\330"
-  "\003\n&GetSessionsStatisticsTimeSeriesReques"
-  "t\022\016\n\006parent\030\001 \001(\t\022,\n\004type\030\002 \001(\0162\036.ondewo"
-  ".nlu.SessionsReportType\0221\n\016session_filte"
-  "r\030\003 \001(\0132\031.ondewo.nlu.SessionFilter\022\034\n\024bu"
-  "cket_width_seconds\030\004 \001(\005\022\023\n\013max_buckets\030"
-  "\005 \001(\005\022\030\n\020llm_model_filter\030\006 \003(\t\022\033\n\023llm_p"
-  "rovider_filter\030\007 \003(\t\022\035\n\025llm_agent_name_f"
-  "ilter\030\010 \003(\t\022\034\n\024llm_tool_name_filter\030\t \003("
-  "\t\022I\n llm_ccai_service_provider_filter\030\n "
-  "\003(\0162\037.ondewo.nlu.CcaiServiceProvider\022.\n\n"
-  "field_mask\030\013 \001(\0132\032.google.protobuf.Field"
-  "Mask\022\033\n\023llm_base_url_filter\030\014 \003(\t\"\276\001\n\034Ll"
-  "mTelemetryTimeSeriesBucket\0220\n\014bucket_sta"
-  "rt\030\001 \001(\0132\032.google.protobuf.Timestamp\022.\n\n"
-  "bucket_end\030\002 \001(\0132\032.google.protobuf.Times"
-  "tamp\022<\n\024llm_telemetry_report\030\003 \001(\0132\036.ond"
-  "ewo.nlu.LlmTelemetryReport\"\234\001\n\'GetSessio"
-  "nsStatisticsTimeSeriesResponse\022S\n!llm_te"
-  "lemetry_time_series_buckets\030\001 \003(\0132(.onde"
-  "wo.nlu.LlmTelemetryTimeSeriesBucket\022\034\n\024b"
-  "ucket_width_seconds\030\002 \001(\005\"S\n\027AddUserToPr"
+  "ndewo.nlu.AgentView\022\034\n\024skip_system_entit"
+  "ies\030\003 \001(\010\"\222\001\n\022UpdateAgentRequest\022 \n\005agen"
+  "t\030\001 \001(\0132\021.ondewo.nlu.Agent\022)\n\nagent_view"
+  "\030\002 \001(\0162\025.ondewo.nlu.AgentView\022/\n\013update_"
+  "mask\030\003 \001(\0132\032.google.protobuf.FieldMask\"$"
+  "\n\022DeleteAgentRequest\022\016\n\006parent\030\001 \001(\t\"|\n\017"
+  "GetAgentRequest\022\016\n\006parent\030\001 \001(\t\022)\n\nagent"
+  "_view\030\002 \001(\0162\025.ondewo.nlu.AgentView\022.\n\nfi"
+  "eld_mask\030\003 \001(\0132\032.google.protobuf.FieldMa"
+  "sk\"\263\001\n\021ListAgentsRequest\022)\n\nagent_view\030\001"
+  " \001(\0162\025.ondewo.nlu.AgentView\022\022\n\npage_toke"
+  "n\030\002 \001(\t\022/\n\rsort_by_field\030\003 \001(\0132\030.ondewo."
+  "nlu.AgentSorting\022.\n\nfield_mask\030\004 \001(\0132\032.g"
+  "oogle.protobuf.FieldMask\"e\n\022ListAgentsRe"
+  "sponse\0226\n\022agents_with_owners\030\001 \003(\0132\032.ond"
+  "ewo.nlu.AgentWithOwner\022\027\n\017next_page_toke"
+  "n\030\002 \001(\t\"y\n\030ListAgentsOfUserResponse\022D\n\032a"
+  "gents_of_user_with_owners\030\001 \003(\0132 .ondewo"
+  ".nlu.AgentOfUserWithOwner\022\027\n\017next_page_t"
+  "oken\030\002 \001(\t\"p\n\021TrainAgentRequest\022\016\n\006paren"
+  "t\030\001 \001(\t\022\016\n\006branch\030\002 \001(\t\022;\n\023initiation_pr"
+  "otocol\030\003 \001(\0162\036.ondewo.nlu.InitiationProt"
+  "ocol\"3\n\021BuildCacheRequest\022\016\n\006parent\030\001 \001("
+  "\t\022\016\n\006branch\030\002 \001(\t\"R\n\022ExportAgentRequest\022"
+  "\016\n\006parent\030\001 \001(\t\022\021\n\tagent_uri\030\002 \001(\t\022\031\n\021co"
+  "mpression_level\030\003 \001(\005\"L\n\023ExportAgentResp"
+  "onse\022\023\n\tagent_uri\030\001 \001(\tH\000\022\027\n\ragent_conte"
+  "nt\030\002 \001(\014H\000B\007\n\005agent\"\205\001\n\033ExportBenchmarkA"
+  "gentRequest\022\016\n\006parent\030\001 \001(\t\022\031\n\021compressi"
+  "on_level\030\002 \001(\005\022\021\n\ttest_size\030\003 \001(\002\022\022\n\ntra"
+  "in_size\030\004 \001(\002\022\024\n\014random_state\030\005 \001(\005\"\357\001\n\034"
+  "ExportBenchmarkAgentResponse\022\025\n\ragent_co"
+  "ntent\030\001 \001(\014\022W\n\020training_phrases\030\002 \003(\0132=."
+  "ondewo.nlu.ExportBenchmarkAgentResponse."
+  "TrainingPhrasesEntry\032_\n\024TrainingPhrasesE"
+  "ntry\022\013\n\003key\030\001 \001(\t\0226\n\005value\030\002 \001(\0132\'.ondew"
+  "o.nlu.ListTrainingPhrasesResponse:\0028\001\"\241\001"
+  "\n\033OptimizeRankingMatchRequest\022\016\n\006parent\030"
+  "\001 \001(\t\022\026\n\016language_codes\030\002 \003(\t\022H\n\024optimiz"
+  "ation_configs\030\003 \003(\0132*.ondewo.nlu.Ranking"
+  "MatchOptimizationConfig\022\020\n\010in_place\030\004 \001("
+  "\010\"\223\001\n\036RankingMatchOptimizationConfig\022\025\n\r"
+  "language_code\030\001 \001(\t\022\020\n\010n_splits\030\002 \001(\005\022\023\n"
+  "\013random_seed\030\003 \001(\005\0223\n\022initial_thresholds"
+  "\030\004 \001(\0132\027.google.protobuf.Struct\"\214\001\n\034Opti"
+  "mizeRankingMatchResponse\0222\n\021optimization"
+  "_info\030\001 \001(\0132\027.google.protobuf.Struct\0228\n\027"
+  "optimized_ondewo_config\030\003 \001(\0132\027.google.p"
+  "rotobuf.Struct\"[\n\022ImportAgentRequest\022\016\n\006"
+  "parent\030\001 \001(\t\022\023\n\tagent_uri\030\002 \001(\tH\000\022\027\n\rage"
+  "nt_content\030\003 \001(\014H\000B\007\n\005agent\"\\\n\023RestoreAg"
+  "entRequest\022\016\n\006parent\030\001 \001(\t\022\023\n\tagent_uri\030"
+  "\002 \001(\tH\000\022\027\n\ragent_content\030\003 \001(\014H\000B\007\n\005agen"
+  "t\",\n\023MigrateAgentRequest\022\025\n\ragent_conten"
+  "t\030\001 \001(\014\"\227\003\n\031GetAgentStatisticsRequest\022\016\n"
+  "\006parent\030\001 \001(\t\022(\n\006format\030\002 \001(\0162\030.ondewo.n"
+  "lu.ReportFormat\022\025\n\rlanguage_code\030\003 \001(\t\022$"
+  "\n\004type\030\004 \001(\0162\026.ondewo.nlu.ReportType\022\030\n\020"
+  "llm_model_filter\030\005 \003(\t\022\033\n\023llm_provider_f"
+  "ilter\030\006 \003(\t\022\035\n\025llm_agent_name_filter\030\007 \003"
+  "(\t\022\025\n\rllm_group_bys\030\010 \003(\t\022.\n\nfield_mask\030"
+  "\t \001(\0132\032.google.protobuf.FieldMask\022I\n llm"
+  "_ccai_service_provider_filter\030\n \003(\0162\037.on"
+  "dewo.nlu.CcaiServiceProvider\022\033\n\023llm_base"
+  "_url_filter\030\013 \003(\t\"\273\001\n\032GetAgentStatistics"
+  "Response\022\017\n\007reports\030\001 \001(\014\022(\n\006format\030\002 \001("
+  "\0162\030.ondewo.nlu.ReportFormat\022$\n\004type\030\003 \001("
+  "\0162\026.ondewo.nlu.ReportType\022<\n\024llm_telemet"
+  "ry_report\030\004 \001(\0132\036.ondewo.nlu.LlmTelemetr"
+  "yReport\"\301\004\n\034GetSessionsStatisticsRequest"
+  "\022\016\n\006parent\030\001 \001(\t\022(\n\006format\030\002 \001(\0162\030.ondew"
+  "o.nlu.ReportFormat\022,\n\004type\030\003 \001(\0162\036.ondew"
+  "o.nlu.SessionsReportType\0221\n\016session_filt"
+  "er\030\004 \001(\0132\031.ondewo.nlu.SessionFilter\0222\n\017c"
+  "ontext_filters\030\005 \003(\0132\031.ondewo.nlu.Contex"
+  "tFilter\022\r\n\005limit\030\006 \001(\005\022\021\n\tgroup_bys\030\007 \003("
+  "\t\022\021\n\torder_bys\030\010 \003(\t\022.\n\nfield_mask\030\t \001(\013"
+  "2\032.google.protobuf.FieldMask\022\021\n\tsql_quer"
+  "y\030\n \001(\t\022\030\n\020llm_model_filter\030\013 \003(\t\022\033\n\023llm"
+  "_provider_filter\030\014 \003(\t\022\035\n\025llm_agent_name"
+  "_filter\030\r \003(\t\022\034\n\024llm_tool_name_filter\030\016 "
+  "\003(\t\022I\n llm_ccai_service_provider_filter\030"
+  "\017 \003(\0162\037.ondewo.nlu.CcaiServiceProvider\022\033"
+  "\n\023llm_base_url_filter\030\020 \003(\t\"\306\001\n\035GetSessi"
+  "onsStatisticsResponse\022\017\n\007reports\030\001 \001(\014\022("
+  "\n\006format\030\002 \001(\0162\030.ondewo.nlu.ReportFormat"
+  "\022,\n\004type\030\003 \001(\0162\036.ondewo.nlu.SessionsRepo"
+  "rtType\022<\n\024llm_telemetry_report\030\004 \001(\0132\036.o"
+  "ndewo.nlu.LlmTelemetryReport\"\330\003\n&GetSess"
+  "ionsStatisticsTimeSeriesRequest\022\016\n\006paren"
+  "t\030\001 \001(\t\022,\n\004type\030\002 \001(\0162\036.ondewo.nlu.Sessi"
+  "onsReportType\0221\n\016session_filter\030\003 \001(\0132\031."
+  "ondewo.nlu.SessionFilter\022\034\n\024bucket_width"
+  "_seconds\030\004 \001(\005\022\023\n\013max_buckets\030\005 \001(\005\022\030\n\020l"
+  "lm_model_filter\030\006 \003(\t\022\033\n\023llm_provider_fi"
+  "lter\030\007 \003(\t\022\035\n\025llm_agent_name_filter\030\010 \003("
+  "\t\022\034\n\024llm_tool_name_filter\030\t \003(\t\022I\n llm_c"
+  "cai_service_provider_filter\030\n \003(\0162\037.onde"
+  "wo.nlu.CcaiServiceProvider\022.\n\nfield_mask"
+  "\030\013 \001(\0132\032.google.protobuf.FieldMask\022\033\n\023ll"
+  "m_base_url_filter\030\014 \003(\t\"\276\001\n\034LlmTelemetry"
+  "TimeSeriesBucket\0220\n\014bucket_start\030\001 \001(\0132\032"
+  ".google.protobuf.Timestamp\022.\n\nbucket_end"
+  "\030\002 \001(\0132\032.google.protobuf.Timestamp\022<\n\024ll"
+  "m_telemetry_report\030\003 \001(\0132\036.ondewo.nlu.Ll"
+  "mTelemetryReport\"\234\001\n\'GetSessionsStatisti"
+  "csTimeSeriesResponse\022S\n!llm_telemetry_ti"
+  "me_series_buckets\030\001 \003(\0132(.ondewo.nlu.Llm"
+  "TelemetryTimeSeriesBucket\022\034\n\024bucket_widt"
+  "h_seconds\030\002 \001(\005\"S\n\027AddUserToProjectReque"
+  "st\022\016\n\006parent\030\001 \001(\t\022\017\n\007user_id\030\002 \001(\t\022\027\n\017p"
+  "roject_role_id\030\004 \001(\r\"\?\n\034RemoveUserFromPr"
   "ojectRequest\022\016\n\006parent\030\001 \001(\t\022\017\n\007user_id\030"
-  "\002 \001(\t\022\027\n\017project_role_id\030\004 \001(\r\"\?\n\034Remove"
-  "UserFromProjectRequest\022\016\n\006parent\030\001 \001(\t\022\017"
-  "\n\007user_id\030\002 \001(\t\"o\n\031ListUsersInProjectReq"
-  "uest\022\016\n\006parent\030\001 \001(\t\022\022\n\npage_token\030\002 \001(\t"
-  "\022.\n\nfield_mask\030\003 \001(\0132\032.google.protobuf.F"
-  "ieldMask\"P\n\rUserInProject\022\016\n\006parent\030\001 \001("
-  "\t\022\036\n\004user\030\002 \001(\0132\020.ondewo.nlu.User\022\017\n\007rol"
-  "e_id\030\003 \001(\r\"_\n\032ListUsersInProjectResponse"
-  "\022(\n\005users\030\001 \003(\0132\031.ondewo.nlu.UserInProje"
-  "ct\022\027\n\017next_page_token\030\002 \001(\t\"\?\n\027GetPlatfo"
-  "rmInfoResponse\022\017\n\007version\030\001 \001(\t\022\023\n\013commi"
-  "t_hash\030\002 \001(\t\"c\n\035ListProjectPermissionsRe"
-  "quest\022\022\n\npage_token\030\001 \001(\t\022.\n\nfield_mask\030"
-  "\002 \001(\0132\032.google.protobuf.FieldMask\"N\n\036Lis"
-  "tProjectPermissionsResponse\022\023\n\013permissio"
-  "ns\030\001 \003(\t\022\027\n\017next_page_token\030\002 \001(\t\"{\n\025Set"
-  "AgentStatusRequest\022\016\n\006parent\030\001 \001(\t\022\'\n\006st"
-  "atus\030\002 \001(\0162\027.ondewo.nlu.AgentStatus\022)\n\na"
-  "gent_view\030\003 \001(\0162\025.ondewo.nlu.AgentView\"\243"
-  "\002\n\014AgentSorting\022A\n\rsorting_field\030\001 \001(\0162*"
-  ".ondewo.nlu.AgentSorting.AgentSortingFie"
-  "ld\022-\n\014sorting_mode\030\002 \001(\0162\027.ondewo.nlu.So"
-  "rtingMode\"\240\001\n\021AgentSortingField\022\024\n\020NO_AG"
-  "ENT_SORTING\020\000\022\026\n\022SORT_AGENT_BY_NAME\020\001\022\037\n"
-  "\033SORT_AGENT_BY_CREATION_DATE\020\002\022\036\n\032SORT_A"
-  "GENT_BY_LAST_UPDATED\020\003\022\034\n\030SORT_AGENT_BY_"
-  "OWNER_NAME\020\004\"o\n\023SetResourcesRequest\022\016\n\006p"
-  "arent\030\001 \001(\t\022\014\n\004name\030\002 \001(\t\022\014\n\004type\030\003 \001(\t\022"
-  "\025\n\rresource_file\030\004 \001(\014\022\025\n\rlanguage_code\030"
-  "\005 \001(\t\"[\n\026DeleteResourcesRequest\022\016\n\006paren"
-  "t\030\001 \001(\t\022\014\n\004name\030\002 \001(\t\022\014\n\004type\030\003 \001(\t\022\025\n\rl"
-  "anguage_code\030\004 \001(\t\"[\n\026ExportResourcesReq"
-  "uest\022\016\n\006parent\030\001 \001(\t\022\014\n\004name\030\002 \001(\t\022\014\n\004ty"
-  "pe\030\003 \001(\t\022\025\n\rlanguage_code\030\004 \001(\t\"s\n\027Expor"
-  "tResourcesResponse\022\016\n\006parent\030\001 \001(\t\022\014\n\004na"
-  "me\030\002 \001(\t\022\014\n\004type\030\003 \001(\t\022\025\n\rlanguage_code\030"
-  "\004 \001(\t\022\025\n\rresource_file\030\005 \001(\014\"k\n\027GetModel"
-  "StatusesRequest\022\016\n\006parent\030\001 \001(\t\022\025\n\rcache"
-  "_version\030\002 \001(\005\022\025\n\rlanguage_code\030\003 \001(\t\022\022\n"
-  "\nmodel_name\030\004 \001(\t\"\300\002\n\013ModelStatus\022\025\n\rcac"
-  "he_version\030\001 \001(\005\022\025\n\rlanguage_code\030\002 \001(\t\022"
-  "\022\n\nmodel_name\030\003 \001(\t\0223\n\017status_set_time\030\004"
-  " \001(\0132\032.google.protobuf.Timestamp\022\016\n\006conf"
-  "ig\030\005 \001(\t\0222\n\006status\030\006 \001(\0162\".ondewo.nlu.Mo"
-  "delStatus.StatusName\"v\n\nStatusName\022\013\n\007UN"
-  "KNOWN\020\000\022\020\n\014INITIALIZING\020\001\022\017\n\013INITIALIZED"
-  "\020\002\022\020\n\014LOADING_DATA\020\003\022\014\n\010TRAINING\020\004\022\013\n\007TE"
-  "STING\020\005\022\013\n\007TRAINED\020\006\"K\n\030GetModelStatuses"
-  "Response\022/\n\016model_statuses\030\001 \003(\0132\027.ondew"
-  "o.nlu.ModelStatus\"\375\001\n\022CustomPlatformInfo"
-  "\0225\n\010platform\030\001 \001(\0162#.ondewo.nlu.Intent.M"
-  "essage.Platform\022\024\n\014display_name\030\002 \001(\t\022\020\n"
-  "\010position\030\003 \001(\r\022.\n\ncreated_at\030\004 \001(\0132\032.go"
-  "ogle.protobuf.Timestamp\022/\n\013modified_at\030\005"
-  " \001(\0132\032.google.protobuf.Timestamp\022\022\n\ncrea"
-  "ted_by\030\006 \001(\t\022\023\n\013modified_by\030\007 \001(\t\"+\n\031Get"
-  "PlatformMappingRequest\022\016\n\006parent\030\001 \001(\t\"X"
-  "\n\017PlatformMapping\022\016\n\006parent\030\001 \001(\t\0225\n\rpla"
-  "tform_info\030\002 \003(\0132\036.ondewo.nlu.CustomPlat"
-  "formInfo\"\231\003\n\025FullTextSearchRequest\022\016\n\006pa"
-  "rent\030\001 \001(\t\022\025\n\rlanguage_code\030\002 \001(\t\022\014\n\004ter"
-  "m\030\003 \001(\t\022\022\n\npage_token\030\004 \001(\t\"\266\002\n\tQueryTyp"
-  "e\022\007\n\003ALL\020\000\022\025\n\021OndewoEntityQuery\020\001\022\031\n\025Ond"
-  "ewoEntityTypeQuery\020\002\022\034\n\030OndewoEntitySyno"
-  "nymQuery\020\003\022\025\n\021OndewoIntentQuery\020\004\022\036\n\032Ond"
-  "ewoIntentContextInQuery\020\005\022\037\n\033OndewoInten"
-  "tContextOutQuery\020\006\022\035\n\031OndewoIntentUsersa"
-  "ysQuery\020\007\022\031\n\025OndewoIntentTagsQuery\020\010\022\037\n\033"
-  "OndewoIntentParametersQuery\020\t\022\035\n\031OndewoI"
-  "ntentResponseQuery\020\n\"\322\003\n FullTextSearchR"
-  "esponseEntityType\022\016\n\006parent\030\001 \001(\t\022\025\n\rlan"
-  "guage_code\030\002 \001(\t\022`\n\023entity_type_results\030"
-  "\003 \003(\0132C.ondewo.nlu.FullTextSearchRespons"
-  "eEntityType.EntityTypeSearchResult\022\014\n\004te"
-  "rm\030\004 \001(\t\022\025\n\relastic_query\030\005 \001(\t\022\014\n\004time\030"
-  "\006 \001(\002\022\027\n\017next_page_token\030\007 \001(\t\032\330\001\n\026Entit"
-  "yTypeSearchResult\022\014\n\004name\030\001 \001(\t\022\024\n\014displ"
-  "ay_name\030\002 \001(\t\022\020\n\010language\030\003 \001(\t\022.\n\ncreat"
-  "ed_at\030\004 \001(\0132\032.google.protobuf.Timestamp\022"
-  "/\n\013modified_at\030\005 \001(\0132\032.google.protobuf.T"
-  "imestamp\022\022\n\ncreated_by\030\006 \001(\t\022\023\n\013modified"
-  "_by\030\007 \001(\t\"\371\003\n\034FullTextSearchResponseEnti"
-  "ty\022\016\n\006parent\030\001 \001(\t\022\025\n\rlanguage_code\030\002 \001("
-  "\t\022S\n\016entity_results\030\003 \003(\0132;.ondewo.nlu.F"
-  "ullTextSearchResponseEntity.EntitySearch"
-  "Result\022\014\n\004term\030\004 \001(\t\022\025\n\relastic_query\030\005 "
-  "\001(\t\022\014\n\004time\030\006 \001(\002\022\027\n\017next_page_token\030\007 \001"
-  "(\t\032\220\002\n\022EntitySearchResult\022\014\n\004name\030\001 \001(\t\022"
-  "\024\n\014display_name\030\002 \001(\t\022\030\n\020entity_type_nam"
-  "e\030\003 \001(\t\022 \n\030entity_type_display_name\030\004 \001("
-  "\t\022\020\n\010language\030\005 \001(\t\022.\n\ncreated_at\030\006 \001(\0132"
-  "\032.google.protobuf.Timestamp\022/\n\013modified_"
-  "at\030\007 \001(\0132\032.google.protobuf.Timestamp\022\022\n\n"
-  "created_by\030\010 \001(\t\022\023\n\013modified_by\030\t \001(\t\"\317\004"
-  "\n#FullTextSearchResponseEntitySynonym\022\016\n"
-  "\006parent\030\001 \001(\t\022\025\n\rlanguage_code\030\002 \001(\t\022i\n\026"
-  "entity_synonym_results\030\003 \003(\0132I.ondewo.nl"
-  "u.FullTextSearchResponseEntitySynonym.En"
-  "titySynonymSearchResult\022\014\n\004term\030\004 \001(\t\022\025\n"
-  "\relastic_query\030\005 \001(\t\022\014\n\004time\030\006 \001(\002\022\027\n\017ne"
-  "xt_page_token\030\007 \001(\t\032\311\002\n\031EntitySynonymSea"
-  "rchResult\022\014\n\004name\030\001 \001(\t\022\024\n\014display_name\030"
-  "\002 \001(\t\022\030\n\020entity_type_name\030\003 \001(\t\022 \n\030entit"
-  "y_type_display_name\030\004 \001(\t\022\023\n\013entity_name"
-  "\030\005 \001(\t\022\033\n\023entity_display_name\030\006 \001(\t\022\020\n\010l"
-  "anguage\030\007 \001(\t\022.\n\ncreated_at\030\010 \001(\0132\032.goog"
-  "le.protobuf.Timestamp\022/\n\013modified_at\030\t \001"
-  "(\0132\032.google.protobuf.Timestamp\022\022\n\ncreate"
-  "d_by\030\n \001(\t\022\023\n\013modified_by\030\013 \001(\t\"\340\003\n\034Full"
-  "TextSearchResponseIntent\022\016\n\006parent\030\001 \001(\t"
-  "\022\025\n\rlanguage_code\030\002 \001(\t\022S\n\016intent_result"
-  "s\030\003 \003(\0132;.ondewo.nlu.FullTextSearchRespo"
-  "nseIntent.IntentSearchResult\022\014\n\004term\030\004 \001"
-  "(\t\022\025\n\relastic_query\030\005 \001(\t\022\014\n\004time\030\006 \001(\002\022"
-  "\027\n\017next_page_token\030\007 \001(\t\032\367\001\n\022IntentSearc"
+  "\002 \001(\t\"o\n\031ListUsersInProjectRequest\022\016\n\006pa"
+  "rent\030\001 \001(\t\022\022\n\npage_token\030\002 \001(\t\022.\n\nfield_"
+  "mask\030\003 \001(\0132\032.google.protobuf.FieldMask\"P"
+  "\n\rUserInProject\022\016\n\006parent\030\001 \001(\t\022\036\n\004user\030"
+  "\002 \001(\0132\020.ondewo.nlu.User\022\017\n\007role_id\030\003 \001(\r"
+  "\"_\n\032ListUsersInProjectResponse\022(\n\005users\030"
+  "\001 \003(\0132\031.ondewo.nlu.UserInProject\022\027\n\017next"
+  "_page_token\030\002 \001(\t\"\?\n\027GetPlatformInfoResp"
+  "onse\022\017\n\007version\030\001 \001(\t\022\023\n\013commit_hash\030\002 \001"
+  "(\t\"c\n\035ListProjectPermissionsRequest\022\022\n\np"
+  "age_token\030\001 \001(\t\022.\n\nfield_mask\030\002 \001(\0132\032.go"
+  "ogle.protobuf.FieldMask\"N\n\036ListProjectPe"
+  "rmissionsResponse\022\023\n\013permissions\030\001 \003(\t\022\027"
+  "\n\017next_page_token\030\002 \001(\t\"{\n\025SetAgentStatu"
+  "sRequest\022\016\n\006parent\030\001 \001(\t\022\'\n\006status\030\002 \001(\016"
+  "2\027.ondewo.nlu.AgentStatus\022)\n\nagent_view\030"
+  "\003 \001(\0162\025.ondewo.nlu.AgentView\"\243\002\n\014AgentSo"
+  "rting\022A\n\rsorting_field\030\001 \001(\0162*.ondewo.nl"
+  "u.AgentSorting.AgentSortingField\022-\n\014sort"
+  "ing_mode\030\002 \001(\0162\027.ondewo.nlu.SortingMode\""
+  "\240\001\n\021AgentSortingField\022\024\n\020NO_AGENT_SORTIN"
+  "G\020\000\022\026\n\022SORT_AGENT_BY_NAME\020\001\022\037\n\033SORT_AGEN"
+  "T_BY_CREATION_DATE\020\002\022\036\n\032SORT_AGENT_BY_LA"
+  "ST_UPDATED\020\003\022\034\n\030SORT_AGENT_BY_OWNER_NAME"
+  "\020\004\"o\n\023SetResourcesRequest\022\016\n\006parent\030\001 \001("
+  "\t\022\014\n\004name\030\002 \001(\t\022\014\n\004type\030\003 \001(\t\022\025\n\rresourc"
+  "e_file\030\004 \001(\014\022\025\n\rlanguage_code\030\005 \001(\t\"[\n\026D"
+  "eleteResourcesRequest\022\016\n\006parent\030\001 \001(\t\022\014\n"
+  "\004name\030\002 \001(\t\022\014\n\004type\030\003 \001(\t\022\025\n\rlanguage_co"
+  "de\030\004 \001(\t\"[\n\026ExportResourcesRequest\022\016\n\006pa"
+  "rent\030\001 \001(\t\022\014\n\004name\030\002 \001(\t\022\014\n\004type\030\003 \001(\t\022\025"
+  "\n\rlanguage_code\030\004 \001(\t\"s\n\027ExportResources"
+  "Response\022\016\n\006parent\030\001 \001(\t\022\014\n\004name\030\002 \001(\t\022\014"
+  "\n\004type\030\003 \001(\t\022\025\n\rlanguage_code\030\004 \001(\t\022\025\n\rr"
+  "esource_file\030\005 \001(\014\"k\n\027GetModelStatusesRe"
+  "quest\022\016\n\006parent\030\001 \001(\t\022\025\n\rcache_version\030\002"
+  " \001(\005\022\025\n\rlanguage_code\030\003 \001(\t\022\022\n\nmodel_nam"
+  "e\030\004 \001(\t\"\300\002\n\013ModelStatus\022\025\n\rcache_version"
+  "\030\001 \001(\005\022\025\n\rlanguage_code\030\002 \001(\t\022\022\n\nmodel_n"
+  "ame\030\003 \001(\t\0223\n\017status_set_time\030\004 \001(\0132\032.goo"
+  "gle.protobuf.Timestamp\022\016\n\006config\030\005 \001(\t\0222"
+  "\n\006status\030\006 \001(\0162\".ondewo.nlu.ModelStatus."
+  "StatusName\"v\n\nStatusName\022\013\n\007UNKNOWN\020\000\022\020\n"
+  "\014INITIALIZING\020\001\022\017\n\013INITIALIZED\020\002\022\020\n\014LOAD"
+  "ING_DATA\020\003\022\014\n\010TRAINING\020\004\022\013\n\007TESTING\020\005\022\013\n"
+  "\007TRAINED\020\006\"K\n\030GetModelStatusesResponse\022/"
+  "\n\016model_statuses\030\001 \003(\0132\027.ondewo.nlu.Mode"
+  "lStatus\"\375\001\n\022CustomPlatformInfo\0225\n\010platfo"
+  "rm\030\001 \001(\0162#.ondewo.nlu.Intent.Message.Pla"
+  "tform\022\024\n\014display_name\030\002 \001(\t\022\020\n\010position\030"
+  "\003 \001(\r\022.\n\ncreated_at\030\004 \001(\0132\032.google.proto"
+  "buf.Timestamp\022/\n\013modified_at\030\005 \001(\0132\032.goo"
+  "gle.protobuf.Timestamp\022\022\n\ncreated_by\030\006 \001"
+  "(\t\022\023\n\013modified_by\030\007 \001(\t\"+\n\031GetPlatformMa"
+  "ppingRequest\022\016\n\006parent\030\001 \001(\t\"X\n\017Platform"
+  "Mapping\022\016\n\006parent\030\001 \001(\t\0225\n\rplatform_info"
+  "\030\002 \003(\0132\036.ondewo.nlu.CustomPlatformInfo\"\231"
+  "\003\n\025FullTextSearchRequest\022\016\n\006parent\030\001 \001(\t"
+  "\022\025\n\rlanguage_code\030\002 \001(\t\022\014\n\004term\030\003 \001(\t\022\022\n"
+  "\npage_token\030\004 \001(\t\"\266\002\n\tQueryType\022\007\n\003ALL\020\000"
+  "\022\025\n\021OndewoEntityQuery\020\001\022\031\n\025OndewoEntityT"
+  "ypeQuery\020\002\022\034\n\030OndewoEntitySynonymQuery\020\003"
+  "\022\025\n\021OndewoIntentQuery\020\004\022\036\n\032OndewoIntentC"
+  "ontextInQuery\020\005\022\037\n\033OndewoIntentContextOu"
+  "tQuery\020\006\022\035\n\031OndewoIntentUsersaysQuery\020\007\022"
+  "\031\n\025OndewoIntentTagsQuery\020\010\022\037\n\033OndewoInte"
+  "ntParametersQuery\020\t\022\035\n\031OndewoIntentRespo"
+  "nseQuery\020\n\"\322\003\n FullTextSearchResponseEnt"
+  "ityType\022\016\n\006parent\030\001 \001(\t\022\025\n\rlanguage_code"
+  "\030\002 \001(\t\022`\n\023entity_type_results\030\003 \003(\0132C.on"
+  "dewo.nlu.FullTextSearchResponseEntityTyp"
+  "e.EntityTypeSearchResult\022\014\n\004term\030\004 \001(\t\022\025"
+  "\n\relastic_query\030\005 \001(\t\022\014\n\004time\030\006 \001(\002\022\027\n\017n"
+  "ext_page_token\030\007 \001(\t\032\330\001\n\026EntityTypeSearc"
   "hResult\022\014\n\004name\030\001 \001(\t\022\024\n\014display_name\030\002 "
-  "\001(\t\022\023\n\013domain_name\030\003 \001(\t\022\014\n\004tags\030\004 \003(\t\022\020"
-  "\n\010language\030\005 \001(\t\022.\n\ncreated_at\030\006 \001(\0132\032.g"
-  "oogle.protobuf.Timestamp\022/\n\013modified_at\030"
-  "\007 \001(\0132\032.google.protobuf.Timestamp\022\022\n\ncre"
-  "ated_by\030\010 \001(\t\022\023\n\013modified_by\030\t \001(\t\"\226\004\n%F"
-  "ullTextSearchResponseIntentContextIn\022\016\n\006"
-  "parent\030\001 \001(\t\022\025\n\rlanguage_code\030\002 \001(\t\022p\n\031i"
-  "ntent_context_in_results\030\003 \003(\0132M.ondewo."
-  "nlu.FullTextSearchResponseIntentContextI"
-  "n.IntentContextInSearchResult\022\014\n\004term\030\004 "
-  "\001(\t\022\025\n\relastic_query\030\005 \001(\t\022\014\n\004time\030\006 \001(\002"
-  "\022\027\n\017next_page_token\030\007 \001(\t\032\207\002\n\033IntentCont"
-  "extInSearchResult\022\014\n\004name\030\001 \001(\t\022\023\n\013inten"
-  "t_name\030\002 \001(\t\022\033\n\023intent_display_name\030\003 \001("
-  "\t\022\014\n\004tags\030\004 \003(\t\022\020\n\010language\030\005 \001(\t\022.\n\ncre"
-  "ated_at\030\006 \001(\0132\032.google.protobuf.Timestam"
-  "p\022/\n\013modified_at\030\007 \001(\0132\032.google.protobuf"
-  ".Timestamp\022\022\n\ncreated_by\030\010 \001(\t\022\023\n\013modifi"
-  "ed_by\030\t \001(\t\"\233\004\n&FullTextSearchResponseIn"
-  "tentContextOut\022\016\n\006parent\030\001 \001(\t\022\025\n\rlangua"
-  "ge_code\030\002 \001(\t\022s\n\032intent_context_out_resu"
-  "lts\030\003 \003(\0132O.ondewo.nlu.FullTextSearchRes"
-  "ponseIntentContextOut.IntentContextOutSe"
-  "archResult\022\014\n\004term\030\004 \001(\t\022\025\n\relastic_quer"
-  "y\030\005 \001(\t\022\014\n\004time\030\006 \001(\002\022\027\n\017next_page_token"
-  "\030\007 \001(\t\032\210\002\n\034IntentContextOutSearchResult\022"
-  "\014\n\004name\030\001 \001(\t\022\023\n\013intent_name\030\002 \001(\t\022\033\n\023in"
-  "tent_display_name\030\003 \001(\t\022\014\n\004tags\030\004 \003(\t\022\020\n"
-  "\010language\030\005 \001(\t\022.\n\ncreated_at\030\006 \001(\0132\032.go"
-  "ogle.protobuf.Timestamp\022/\n\013modified_at\030\007"
-  " \001(\0132\032.google.protobuf.Timestamp\022\022\n\ncrea"
-  "ted_by\030\010 \001(\t\022\023\n\013modified_by\030\t \001(\t\"\351\004\n$Fu"
-  "llTextSearchResponseIntentUsersays\022\016\n\006pa"
-  "rent\030\001 \001(\t\022\025\n\rlanguage_code\030\002 \001(\t\022l\n\027int"
-  "ent_usersays_results\030\003 \003(\0132K.ondewo.nlu."
-  "FullTextSearchResponseIntentUsersays.Int"
-  "entUsersaysSearchResult\022\014\n\004term\030\004 \001(\t\022\025\n"
-  "\relastic_query\030\005 \001(\t\022\014\n\004time\030\006 \001(\002\022\027\n\017ne"
-  "xt_page_token\030\007 \001(\t\032\337\002\n\032IntentUsersaysSe"
-  "archResult\022\014\n\004name\030\001 \001(\t\022\014\n\004text\030\002 \001(\t\022\034"
-  "\n\024text_as_entity_types\030\003 \001(\t\022\035\n\025text_as_"
-  "entity_values\030\004 \001(\t\022\014\n\004type\030\005 \001(\t\022\023\n\013int"
-  "ent_name\030\006 \001(\t\022\033\n\023intent_display_name\030\007 "
-  "\001(\t\022\014\n\004tags\030\010 \003(\t\022\020\n\010language\030\t \001(\t\022.\n\nc"
-  "reated_at\030\n \001(\0132\032.google.protobuf.Timest"
-  "amp\022/\n\013modified_at\030\013 \001(\0132\032.google.protob"
-  "uf.Timestamp\022\022\n\ncreated_by\030\014 \001(\t\022\023\n\013modi"
-  "fied_by\030\r \001(\t\"\212\004\n FullTextSearchResponse"
-  "IntentTags\022\016\n\006parent\030\001 \001(\t\022\025\n\rlanguage_c"
-  "ode\030\002 \001(\t\022`\n\023intent_tags_results\030\003 \003(\0132C"
+  "\001(\t\022\020\n\010language\030\003 \001(\t\022.\n\ncreated_at\030\004 \001("
+  "\0132\032.google.protobuf.Timestamp\022/\n\013modifie"
+  "d_at\030\005 \001(\0132\032.google.protobuf.Timestamp\022\022"
+  "\n\ncreated_by\030\006 \001(\t\022\023\n\013modified_by\030\007 \001(\t\""
+  "\371\003\n\034FullTextSearchResponseEntity\022\016\n\006pare"
+  "nt\030\001 \001(\t\022\025\n\rlanguage_code\030\002 \001(\t\022S\n\016entit"
+  "y_results\030\003 \003(\0132;.ondewo.nlu.FullTextSea"
+  "rchResponseEntity.EntitySearchResult\022\014\n\004"
+  "term\030\004 \001(\t\022\025\n\relastic_query\030\005 \001(\t\022\014\n\004tim"
+  "e\030\006 \001(\002\022\027\n\017next_page_token\030\007 \001(\t\032\220\002\n\022Ent"
+  "itySearchResult\022\014\n\004name\030\001 \001(\t\022\024\n\014display"
+  "_name\030\002 \001(\t\022\030\n\020entity_type_name\030\003 \001(\t\022 \n"
+  "\030entity_type_display_name\030\004 \001(\t\022\020\n\010langu"
+  "age\030\005 \001(\t\022.\n\ncreated_at\030\006 \001(\0132\032.google.p"
+  "rotobuf.Timestamp\022/\n\013modified_at\030\007 \001(\0132\032"
+  ".google.protobuf.Timestamp\022\022\n\ncreated_by"
+  "\030\010 \001(\t\022\023\n\013modified_by\030\t \001(\t\"\317\004\n#FullText"
+  "SearchResponseEntitySynonym\022\016\n\006parent\030\001 "
+  "\001(\t\022\025\n\rlanguage_code\030\002 \001(\t\022i\n\026entity_syn"
+  "onym_results\030\003 \003(\0132I.ondewo.nlu.FullText"
+  "SearchResponseEntitySynonym.EntitySynony"
+  "mSearchResult\022\014\n\004term\030\004 \001(\t\022\025\n\relastic_q"
+  "uery\030\005 \001(\t\022\014\n\004time\030\006 \001(\002\022\027\n\017next_page_to"
+  "ken\030\007 \001(\t\032\311\002\n\031EntitySynonymSearchResult\022"
+  "\014\n\004name\030\001 \001(\t\022\024\n\014display_name\030\002 \001(\t\022\030\n\020e"
+  "ntity_type_name\030\003 \001(\t\022 \n\030entity_type_dis"
+  "play_name\030\004 \001(\t\022\023\n\013entity_name\030\005 \001(\t\022\033\n\023"
+  "entity_display_name\030\006 \001(\t\022\020\n\010language\030\007 "
+  "\001(\t\022.\n\ncreated_at\030\010 \001(\0132\032.google.protobu"
+  "f.Timestamp\022/\n\013modified_at\030\t \001(\0132\032.googl"
+  "e.protobuf.Timestamp\022\022\n\ncreated_by\030\n \001(\t"
+  "\022\023\n\013modified_by\030\013 \001(\t\"\340\003\n\034FullTextSearch"
+  "ResponseIntent\022\016\n\006parent\030\001 \001(\t\022\025\n\rlangua"
+  "ge_code\030\002 \001(\t\022S\n\016intent_results\030\003 \003(\0132;."
+  "ondewo.nlu.FullTextSearchResponseIntent."
+  "IntentSearchResult\022\014\n\004term\030\004 \001(\t\022\025\n\relas"
+  "tic_query\030\005 \001(\t\022\014\n\004time\030\006 \001(\002\022\027\n\017next_pa"
+  "ge_token\030\007 \001(\t\032\367\001\n\022IntentSearchResult\022\014\n"
+  "\004name\030\001 \001(\t\022\024\n\014display_name\030\002 \001(\t\022\023\n\013dom"
+  "ain_name\030\003 \001(\t\022\014\n\004tags\030\004 \003(\t\022\020\n\010language"
+  "\030\005 \001(\t\022.\n\ncreated_at\030\006 \001(\0132\032.google.prot"
+  "obuf.Timestamp\022/\n\013modified_at\030\007 \001(\0132\032.go"
+  "ogle.protobuf.Timestamp\022\022\n\ncreated_by\030\010 "
+  "\001(\t\022\023\n\013modified_by\030\t \001(\t\"\226\004\n%FullTextSea"
+  "rchResponseIntentContextIn\022\016\n\006parent\030\001 \001"
+  "(\t\022\025\n\rlanguage_code\030\002 \001(\t\022p\n\031intent_cont"
+  "ext_in_results\030\003 \003(\0132M.ondewo.nlu.FullTe"
+  "xtSearchResponseIntentContextIn.IntentCo"
+  "ntextInSearchResult\022\014\n\004term\030\004 \001(\t\022\025\n\rela"
+  "stic_query\030\005 \001(\t\022\014\n\004time\030\006 \001(\002\022\027\n\017next_p"
+  "age_token\030\007 \001(\t\032\207\002\n\033IntentContextInSearc"
+  "hResult\022\014\n\004name\030\001 \001(\t\022\023\n\013intent_name\030\002 \001"
+  "(\t\022\033\n\023intent_display_name\030\003 \001(\t\022\014\n\004tags\030"
+  "\004 \003(\t\022\020\n\010language\030\005 \001(\t\022.\n\ncreated_at\030\006 "
+  "\001(\0132\032.google.protobuf.Timestamp\022/\n\013modif"
+  "ied_at\030\007 \001(\0132\032.google.protobuf.Timestamp"
+  "\022\022\n\ncreated_by\030\010 \001(\t\022\023\n\013modified_by\030\t \001("
+  "\t\"\233\004\n&FullTextSearchResponseIntentContex"
+  "tOut\022\016\n\006parent\030\001 \001(\t\022\025\n\rlanguage_code\030\002 "
+  "\001(\t\022s\n\032intent_context_out_results\030\003 \003(\0132"
+  "O.ondewo.nlu.FullTextSearchResponseInten"
+  "tContextOut.IntentContextOutSearchResult"
+  "\022\014\n\004term\030\004 \001(\t\022\025\n\relastic_query\030\005 \001(\t\022\014\n"
+  "\004time\030\006 \001(\002\022\027\n\017next_page_token\030\007 \001(\t\032\210\002\n"
+  "\034IntentContextOutSearchResult\022\014\n\004name\030\001 "
+  "\001(\t\022\023\n\013intent_name\030\002 \001(\t\022\033\n\023intent_displ"
+  "ay_name\030\003 \001(\t\022\014\n\004tags\030\004 \003(\t\022\020\n\010language\030"
+  "\005 \001(\t\022.\n\ncreated_at\030\006 \001(\0132\032.google.proto"
+  "buf.Timestamp\022/\n\013modified_at\030\007 \001(\0132\032.goo"
+  "gle.protobuf.Timestamp\022\022\n\ncreated_by\030\010 \001"
+  "(\t\022\023\n\013modified_by\030\t \001(\t\"\351\004\n$FullTextSear"
+  "chResponseIntentUsersays\022\016\n\006parent\030\001 \001(\t"
+  "\022\025\n\rlanguage_code\030\002 \001(\t\022l\n\027intent_usersa"
+  "ys_results\030\003 \003(\0132K.ondewo.nlu.FullTextSe"
+  "archResponseIntentUsersays.IntentUsersay"
+  "sSearchResult\022\014\n\004term\030\004 \001(\t\022\025\n\relastic_q"
+  "uery\030\005 \001(\t\022\014\n\004time\030\006 \001(\002\022\027\n\017next_page_to"
+  "ken\030\007 \001(\t\032\337\002\n\032IntentUsersaysSearchResult"
+  "\022\014\n\004name\030\001 \001(\t\022\014\n\004text\030\002 \001(\t\022\034\n\024text_as_"
+  "entity_types\030\003 \001(\t\022\035\n\025text_as_entity_val"
+  "ues\030\004 \001(\t\022\014\n\004type\030\005 \001(\t\022\023\n\013intent_name\030\006"
+  " \001(\t\022\033\n\023intent_display_name\030\007 \001(\t\022\014\n\004tag"
+  "s\030\010 \003(\t\022\020\n\010language\030\t \001(\t\022.\n\ncreated_at\030"
+  "\n \001(\0132\032.google.protobuf.Timestamp\022/\n\013mod"
+  "ified_at\030\013 \001(\0132\032.google.protobuf.Timesta"
+  "mp\022\022\n\ncreated_by\030\014 \001(\t\022\023\n\013modified_by\030\r "
+  "\001(\t\"\212\004\n FullTextSearchResponseIntentTags"
+  "\022\016\n\006parent\030\001 \001(\t\022\025\n\rlanguage_code\030\002 \001(\t\022"
+  "`\n\023intent_tags_results\030\003 \003(\0132C.ondewo.nl"
+  "u.FullTextSearchResponseIntentTags.Inten"
+  "tTagsSearchResult\022\014\n\004term\030\004 \001(\t\022\025\n\relast"
+  "ic_query\030\005 \001(\t\022\014\n\004time\030\006 \001(\002\022\027\n\017next_pag"
+  "e_token\030\007 \001(\t\032\220\002\n\026IntentTagsSearchResult"
+  "\022\014\n\004name\030\001 \001(\t\022\014\n\004text\030\002 \001(\t\022\023\n\013intent_n"
+  "ame\030\003 \001(\t\022\033\n\023intent_display_name\030\004 \001(\t\022\014"
+  "\n\004tags\030\005 \003(\t\022\020\n\010language\030\006 \001(\t\022.\n\ncreate"
+  "d_at\030\007 \001(\0132\032.google.protobuf.Timestamp\022/"
+  "\n\013modified_at\030\010 \001(\0132\032.google.protobuf.Ti"
+  "mestamp\022\022\n\ncreated_by\030\t \001(\t\022\023\n\013modified_"
+  "by\030\n \001(\t\"\271\004\n$FullTextSearchResponseInten"
+  "tResponse\022\016\n\006parent\030\001 \001(\t\022\025\n\rlanguage_co"
+  "de\030\002 \001(\t\022l\n\027intent_response_results\030\003 \003("
+  "\0132K.ondewo.nlu.FullTextSearchResponseInt"
+  "entResponse.IntentResponseSearchResult\022\014"
+  "\n\004term\030\004 \001(\t\022\025\n\relastic_query\030\005 \001(\t\022\014\n\004t"
+  "ime\030\006 \001(\002\022\027\n\017next_page_token\030\007 \001(\t\032\257\002\n\032I"
+  "ntentResponseSearchResult\022\014\n\004text\030\001 \001(\t\022"
+  "\020\n\010platform\030\002 \001(\t\022\025\n\rresponse_type\030\003 \001(\t"
+  "\022\023\n\013intent_name\030\004 \001(\t\022\033\n\023intent_display_"
+  "name\030\005 \001(\t\022\014\n\004tags\030\006 \003(\t\022\020\n\010language\030\007 \001"
+  "(\t\022.\n\ncreated_at\030\010 \001(\0132\032.google.protobuf"
+  ".Timestamp\022/\n\013modified_at\030\t \001(\0132\032.google"
+  ".protobuf.Timestamp\022\022\n\ncreated_by\030\n \001(\t\022"
+  "\023\n\013modified_by\030\013 \001(\t\"\304\004\n&FullTextSearchR"
+  "esponseIntentParameters\022\016\n\006parent\030\001 \001(\t\022"
+  "\025\n\rlanguage_code\030\002 \001(\t\022r\n\031intent_paramet"
+  "ers_results\030\003 \003(\0132O.ondewo.nlu.FullTextS"
+  "earchResponseIntentParameters.IntentPara"
+  "metersSearchResult\022\014\n\004term\030\004 \001(\t\022\025\n\relas"
+  "tic_query\030\005 \001(\t\022\014\n\004time\030\006 \001(\002\022\027\n\017next_pa"
+  "ge_token\030\007 \001(\t\032\262\002\n\034IntentParametersSearc"
+  "hResult\022\026\n\016parameter_name\030\001 \001(\t\022\036\n\026param"
+  "eter_display_name\030\002 \001(\t\022\023\n\013intent_name\030\003"
+  " \001(\t\022\033\n\023intent_display_name\030\004 \001(\t\022\014\n\004tag"
+  "s\030\005 \003(\t\022\020\n\010language\030\006 \001(\t\022.\n\ncreated_at\030"
+  "\007 \001(\0132\032.google.protobuf.Timestamp\022/\n\013mod"
+  "ified_at\030\010 \001(\0132\032.google.protobuf.Timesta"
+  "mp\022\022\n\ncreated_by\030\t \001(\t\022\023\n\013modified_by\030\n "
+  "\001(\t\"|\n\023ReindexAgentRequest\022\016\n\006parent\030\001 \001"
+  "(\t\022\023\n\013branch_name\030\002 \001(\t\022@\n\013index_types\030\003"
+  " \003(\0162+.ondewo.nlu.FullTextSearchRequest."
+  "QueryType\"A\n!CreateProjectTechnicalUserR"
+  "equest\022\016\n\006parent\030\001 \001(\t\022\014\n\004name\030\002 \001(\t\"Y\n\""
+  "CreateProjectTechnicalUserResponse\022\017\n\007us"
+  "er_id\030\001 \001(\t\022\020\n\010username\030\002 \001(\t\022\020\n\010passwor"
+  "d\030\003 \001(\t\"F\n ListProjectTechnicalUsersRequ"
+  "est\022\016\n\006parent\030\001 \001(\t\022\022\n\npage_token\030\002 \001(\t\""
+  "}\n\024ProjectTechnicalUser\022\017\n\007user_id\030\001 \001(\t"
+  "\022\020\n\010username\030\002 \001(\t\022.\n\ncreated_at\030\003 \001(\0132\032"
+  ".google.protobuf.Timestamp\022\022\n\ncreated_by"
+  "\030\004 \001(\t\"w\n!ListProjectTechnicalUsersRespo"
+  "nse\0229\n\017technical_users\030\001 \003(\0132 .ondewo.nl"
+  "u.ProjectTechnicalUser\022\027\n\017next_page_toke"
+  "n\030\002 \001(\t\"D\n!DeleteProjectTechnicalUserReq"
+  "uest\022\016\n\006parent\030\001 \001(\t\022\017\n\007user_id\030\002 \001(\t\"L\n"
+  ")RotateProjectTechnicalUserPasswordReque"
+  "st\022\016\n\006parent\030\001 \001(\t\022\017\n\007user_id\030\002 \001(\t\"a\n*R"
+  "otateProjectTechnicalUserPasswordRespons"
+  "e\022\017\n\007user_id\030\001 \001(\t\022\020\n\010username\030\002 \001(\t\022\020\n\010"
+  "password\030\003 \001(\t*l\n\tAgentView\022\032\n\026AGENT_VIE"
+  "W_UNSPECIFIED\020\000\022\023\n\017AGENT_VIEW_FULL\020\001\022\026\n\022"
+  "AGENT_VIEW_SHALLOW\020\002\022\026\n\022AGENT_VIEW_MINIM"
+  "UM\020\003*J\n\022InitiationProtocol\022\027\n\023AS_SOON_AS"
+  "_POSSIBLE\020\000\022\020\n\014WHEN_TRAINED\020\001\022\t\n\005NEVER\020\002"
+  "*\360\005\n\nReportType\022\007\n\003ALL\020\000\022\027\n\023INTENT_PER_L"
+  "ANGUAGE\020\001\022\027\n\023ENTITY_PER_LANGUAGE\020\002\022\024\n\020EN"
+  "TITY_COLLISION\020\003\022\022\n\016INTENT_GENERAL\020\004\022\031\n\025"
+  "AGENT_LLM_TOKEN_USAGE\020\005\022\031\n\025AGENT_LLM_MOD"
+  "ELS_USED\020\006\022\034\n\030AGENT_LLM_PROVIDERS_USED\020\007"
+  "\022 \n\034AGENT_LLM_CCAI_SERVICES_USED\020\010\022\031\n\025AG"
+  "ENT_LLM_AGENTS_USED\020\t\022\024\n\020AGENT_LLM_ERROR"
+  "S\020\n\022\036\n\032AGENT_LLM_CACHE_EFFICIENCY\020\013\022\036\n\032A"
+  "GENT_LLM_REASONING_EFFORT\020\014\022\031\n\025AGENT_LLM"
+  "_TOP_X_TOOLS\020\r\022\033\n\027AGENT_LLM_LEAST_X_TOOL"
+  "S\020\016\022\025\n\021AGENT_LLM_LATENCY\020\017\022\034\n\030AGENT_LLM_"
+  "FINISH_REASONS\020\020\022\036\n\032AGENT_LLM_TOTAL_STAT"
+  "ISTICS\020\021\022\037\n\033AGENT_LLM_INPUT_TOKEN_USAGE\020"
+  "\022\022 \n\034AGENT_LLM_OUTPUT_TOKEN_USAGE\020\023\022\"\n\036A"
+  "GENT_LLM_THINKING_TOKEN_USAGE\020\024\022#\n\037AGENT"
+  "_LLM_TOOL_CALL_TOKEN_USAGE\020\025\022\032\n\026AGENT_LL"
+  "M_TOP_X_MODELS\020\026\022*\n&AGENT_LLM_TOP_X_CCAI"
+  "_SERVICE_PROVIDERS\020\027\022\037\n\033AGENT_LLM_TOP_X_"
+  "AGENT_NAMES\020\030\022\024\n\020AGENT_LLM_SAFETY\020\031*\366\t\n\022"
+  "SessionsReportType\022\014\n\010SESSIONS\020\000\022\021\n\rSESS"
+  "ION_STEPS\020\001\022\031\n\025SESSION_TOP_X_INTENTS\020\002\022\036"
+  "\n\032SESSION_TOP_X_ENTITY_TYPES\020\003\022\037\n\033SESSIO"
+  "N_TOP_X_ENTITY_VALUES\020\004\022\027\n\023SESSION_TOP_X"
+  "_USERS\020\005\022\030\n\024SESSION_TOP_X_LABELS\020\006\022\026\n\022SE"
+  "SSION_TOP_X_TAGS\020\007\022\037\n\033SESSION_TOP_X_PHON"
+  "E_NUMBERS\020\010\022\033\n\027SESSION_HUMAN_HANDOVERS\020\t"
+  "\022\025\n\021SESSION_SQL_QUERY\020\n\022\033\n\027SESSION_LEAST"
+  "_X_INTENTS\020\013\022 \n\034SESSION_LEAST_X_ENTITY_T"
+  "YPES\020\014\022!\n\035SESSION_LEAST_X_ENTITY_VALUES\020"
+  "\r\022\031\n\025SESSION_LEAST_X_USERS\020\016\022\032\n\026SESSION_"
+  "LEAST_X_LABELS\020\017\022\030\n\024SESSION_LEAST_X_TAGS"
+  "\020\020\022\024\n\020TOTAL_STATISTICS\020\021\022\033\n\027SESSION_LLM_"
+  "TOKEN_USAGE\020\022\022\032\n\026SESSION_LLM_TOOL_CALLS\020"
+  "\023\022\030\n\024SESSION_LLM_THINKING\020\024\022\036\n\032SESSION_L"
+  "LM_FINISH_REASONS\020\025\022\027\n\023SESSION_LLM_LATEN"
+  "CY\020\026\022\033\n\027SESSION_LLM_RAG_METRICS\020\027\022\033\n\027SES"
+  "SION_LLM_MODELS_USED\020\030\022\036\n\032SESSION_LLM_PR"
+  "OVIDERS_USED\020\031\022\"\n\036SESSION_LLM_CCAI_SERVI"
+  "CES_USED\020\032\022\033\n\027SESSION_LLM_AGENTS_USED\020\033\022"
+  "\026\n\022SESSION_LLM_ERRORS\020\034\022 \n\034SESSION_LLM_C"
+  "ACHE_EFFICIENCY\020\035\022 \n\034SESSION_LLM_REASONI"
+  "NG_EFFORT\020\036\022\033\n\027SESSION_LLM_TOP_X_TOOLS\020\037"
+  "\022\035\n\031SESSION_LLM_LEAST_X_TOOLS\020 \022 \n\034SESSI"
+  "ON_LLM_TOTAL_STATISTICS\020!\022!\n\035SESSION_LLM"
+  "_INPUT_TOKEN_USAGE\020\"\022\"\n\036SESSION_LLM_OUTP"
+  "UT_TOKEN_USAGE\020#\022$\n SESSION_LLM_THINKING"
+  "_TOKEN_USAGE\020$\022%\n!SESSION_LLM_TOOL_CALL_"
+  "TOKEN_USAGE\020%\022\034\n\030SESSION_LLM_TOP_X_MODEL"
+  "S\020&\022,\n(SESSION_LLM_TOP_X_CCAI_SERVICE_PR"
+  "OVIDERS\020\'\022!\n\035SESSION_LLM_TOP_X_AGENT_NAM"
+  "ES\020(\022\026\n\022SESSION_LLM_SAFETY\020)*+\n\014ReportFo"
+  "rmat\022\007\n\003CSV\020\000\022\010\n\004HTML\020\001\022\010\n\004JSON\020\002*\'\n\013Age"
+  "ntStatus\022\n\n\006ACTIVE\020\000\022\014\n\010INACTIVE\020\0012\331-\n\006A"
+  "gents\022Y\n\013CreateAgent\022\036.ondewo.nlu.Create"
+  "AgentRequest\032\021.ondewo.nlu.Agent\"\027\202\323\344\223\002\021\""
+  "\014/v2/projects:\001*\022p\n\013UpdateAgent\022\036.ondewo"
+  ".nlu.UpdateAgentRequest\032\021.ondewo.nlu.Age"
+  "nt\".\202\323\344\223\002(2#/v2/{agent.parent=projects/*"
+  "/agent}:\001*\022a\n\010GetAgent\022\033.ondewo.nlu.GetA"
+  "gentRequest\032\021.ondewo.nlu.Agent\"%\202\323\344\223\002\037\022\035"
+  "/v2/{parent=projects/*/agent}\022l\n\013DeleteA"
+  "gent\022\036.ondewo.nlu.DeleteAgentRequest\032\026.g"
+  "oogle.protobuf.Empty\"%\202\323\344\223\002\037*\035/v2/{paren"
+  "t=projects/*/agent}\022W\n\017DeleteAllAgents\022\026"
+  ".google.protobuf.Empty\032\026.google.protobuf"
+  ".Empty\"\024\202\323\344\223\002\016*\014/v2/projects\022a\n\nListAgen"
+  "ts\022\035.ondewo.nlu.ListAgentsRequest\032\036.onde"
+  "wo.nlu.ListAgentsResponse\"\024\202\323\344\223\002\016\022\014/v2/p"
+  "rojects\022m\n\020ListAgentsOfUser\022\035.ondewo.nlu"
+  ".ListAgentsRequest\032$.ondewo.nlu.ListAgen"
+  "tsOfUserResponse\"\024\202\323\344\223\002\016\022\014/v2/projects\022h"
+  "\n\rListAllAgents\022\035.ondewo.nlu.ListAgentsR"
+  "equest\032\036.ondewo.nlu.ListAgentsResponse\"\030"
+  "\202\323\344\223\002\022\022\020/v2/projects:all\022\213\001\n\020AddUserToPr"
+  "oject\022#.ondewo.nlu.AddUserToProjectReque"
+  "st\032\026.google.protobuf.Empty\":\202\323\344\223\0024\"//v2/"
+  "{parent=projects/*/agent}/users/{user_id"
+  "=*}:\001*\022\222\001\n\025RemoveUserFromProject\022(.ondew"
+  "o.nlu.RemoveUserFromProjectRequest\032\026.goo"
+  "gle.protobuf.Empty\"7\202\323\344\223\0021*//v2/{parent="
+  "projects/*/agent}/users/{user_id=*}\022\220\001\n\022"
+  "ListUsersInProject\022%.ondewo.nlu.ListUser"
+  "sInProjectRequest\032&.ondewo.nlu.ListUsers"
+  "InProjectResponse\"+\202\323\344\223\002%\022#/v2/{parent=p"
+  "rojects/*/agent}/users\022c\n\017GetPlatformInf"
+  "o\022\026.google.protobuf.Empty\032#.ondewo.nlu.G"
+  "etPlatformInfoResponse\"\023\202\323\344\223\002\r\022\013/v2/vers"
+  "ion\022\220\001\n\026ListProjectPermissions\022).ondewo."
+  "nlu.ListProjectPermissionsRequest\032*.onde"
+  "wo.nlu.ListProjectPermissionsResponse\"\037\202"
+  "\323\344\223\002\031\022\027/v2/project_permissions\022r\n\nTrainA"
+  "gent\022\035.ondewo.nlu.TrainAgentRequest\032\025.on"
+  "dewo.nlu.Operation\".\202\323\344\223\002(\"#/v2/{parent="
+  "projects/*/agent}:train:\001*\022x\n\nBuildCache"
+  "\022\035.ondewo.nlu.BuildCacheRequest\032\025.ondewo"
+  ".nlu.Operation\"4\202\323\344\223\002.\")/v2/{parent=proj"
+  "ects/*/agent}:build_cache:\001*\022u\n\013ExportAg"
+  "ent\022\036.ondewo.nlu.ExportAgentRequest\032\025.on"
+  "dewo.nlu.Operation\"/\202\323\344\223\002)\"$/v2/{parent="
+  "projects/*/agent}:export:\001*\022\221\001\n\024ExportBe"
+  "nchmarkAgent\022\'.ondewo.nlu.ExportBenchmar"
+  "kAgentRequest\032\025.ondewo.nlu.Operation\"9\202\323"
+  "\344\223\0023\"./v2/{parent=projects/*/agent}:expo"
+  "rt_benchmark:\001*\022u\n\013ImportAgent\022\036.ondewo."
+  "nlu.ImportAgentRequest\032\025.ondewo.nlu.Oper"
+  "ation\"/\202\323\344\223\002)\"$/v2/{parent=projects/*/ag"
+  "ent}:import:\001*\022x\n\014MigrateAgent\022\037.ondewo."
+  "nlu.MigrateAgentRequest\032\025.ondewo.nlu.Ope"
+  "ration\"0\202\323\344\223\002*\"%/v2/{parent=projects/*/a"
+  "gent}:migrate:\001*\022\227\001\n\024OptimizeRankingMatc"
+  "h\022\'.ondewo.nlu.OptimizeRankingMatchReque"
+  "st\032\025.ondewo.nlu.Operation\"\?\202\323\344\223\0029\"4/v2/{"
+  "parent=projects/*/agent}:optimize_rankin"
+  "g_match:\001*\022x\n\014RestoreAgent\022\037.ondewo.nlu."
+  "RestoreAgentRequest\032\025.ondewo.nlu.Operati"
+  "on\"0\202\323\344\223\002*\"%/v2/{parent=projects/*/agent"
+  "}:restore:\001*\022\225\001\n\022GetAgentStatistics\022%.on"
+  "dewo.nlu.GetAgentStatisticsRequest\032&.ond"
+  "ewo.nlu.GetAgentStatisticsResponse\"0\202\323\344\223"
+  "\002*\022(/v2/{parent=projects/*/agent}:statis"
+  "tics\022\246\001\n\025GetSessionsStatistics\022(.ondewo."
+  "nlu.GetSessionsStatisticsRequest\032).ondew"
+  "o.nlu.GetSessionsStatisticsResponse\"8\202\323\344"
+  "\223\0022\0220/v2/{parent=projects/*/agent}:sessi"
+  "on_statistics\022\320\001\n\037GetSessionsStatisticsT"
+  "imeSeries\0222.ondewo.nlu.GetSessionsStatis"
+  "ticsTimeSeriesRequest\0323.ondewo.nlu.GetSe"
+  "ssionsStatisticsTimeSeriesResponse\"D\202\323\344\223"
+  "\002>\022</v2/{parent=projects/*/agent}:sessio"
+  "n_statistics_time_series\022w\n\016SetAgentStat"
+  "us\022!.ondewo.nlu.SetAgentStatusRequest\032\021."
+  "ondewo.nlu.Agent\"/\202\323\344\223\002)\"$/v2/{parent=pr"
+  "ojects/*/agent}:status:\001*\022{\n\014SetResource"
+  "s\022\037.ondewo.nlu.SetResourcesRequest\032\026.goo"
+  "gle.protobuf.Empty\"2\202\323\344\223\002,\"\'/v2/{parent="
+  "projects/*/agent}:resources:\001*\022~\n\017Delete"
+  "Resources\022\".ondewo.nlu.DeleteResourcesRe"
+  "quest\032\026.google.protobuf.Empty\"/\202\323\344\223\002)*\'/"
+  "v2/{parent=projects/*/agent}:resources\022\216"
+  "\001\n\017ExportResources\022\".ondewo.nlu.ExportRe"
+  "sourcesRequest\032#.ondewo.nlu.ExportResour"
+  "cesResponse\"2\202\323\344\223\002,\"\'/v2/{parent=project"
+  "s/*/agent}:resources:\001*\022]\n\020GetModelStatu"
+  "ses\022#.ondewo.nlu.GetModelStatusesRequest"
+  "\032$.ondewo.nlu.GetModelStatusesResponse\022X"
+  "\n\022GetPlatformMapping\022%.ondewo.nlu.GetPla"
+  "tformMappingRequest\032\033.ondewo.nlu.Platfor"
+  "mMapping\022N\n\022SetPlatformMapping\022\033.ondewo."
+  "nlu.PlatformMapping\032\033.ondewo.nlu.Platfor"
+  "mMapping\022n\n\033GetFullTextSearchEntityType\022"
+  "!.ondewo.nlu.FullTextSearchRequest\032,.ond"
+  "ewo.nlu.FullTextSearchResponseEntityType"
+  "\022f\n\027GetFullTextSearchEntity\022!.ondewo.nlu"
+  ".FullTextSearchRequest\032(.ondewo.nlu.Full"
+  "TextSearchResponseEntity\022t\n\036GetFullTextS"
+  "earchEntitySynonym\022!.ondewo.nlu.FullText"
+  "SearchRequest\032/.ondewo.nlu.FullTextSearc"
+  "hResponseEntitySynonym\022f\n\027GetFullTextSea"
+  "rchIntent\022!.ondewo.nlu.FullTextSearchReq"
+  "uest\032(.ondewo.nlu.FullTextSearchResponse"
+  "Intent\022x\n GetFullTextSearchIntentContext"
+  "In\022!.ondewo.nlu.FullTextSearchRequest\0321."
+  "ondewo.nlu.FullTextSearchResponseIntentC"
+  "ontextIn\022z\n!GetFullTextSearchIntentConte"
+  "xtOut\022!.ondewo.nlu.FullTextSearchRequest"
+  "\0322.ondewo.nlu.FullTextSearchResponseInte"
+  "ntContextOut\022v\n\037GetFullTextSearchIntentU"
+  "sersays\022!.ondewo.nlu.FullTextSearchReque"
+  "st\0320.ondewo.nlu.FullTextSearchResponseIn"
+  "tentUsersays\022n\n\033GetFullTextSearchIntentT"
+  "ags\022!.ondewo.nlu.FullTextSearchRequest\032,"
   ".ondewo.nlu.FullTextSearchResponseIntent"
-  "Tags.IntentTagsSearchResult\022\014\n\004term\030\004 \001("
-  "\t\022\025\n\relastic_query\030\005 \001(\t\022\014\n\004time\030\006 \001(\002\022\027"
-  "\n\017next_page_token\030\007 \001(\t\032\220\002\n\026IntentTagsSe"
-  "archResult\022\014\n\004name\030\001 \001(\t\022\014\n\004text\030\002 \001(\t\022\023"
-  "\n\013intent_name\030\003 \001(\t\022\033\n\023intent_display_na"
-  "me\030\004 \001(\t\022\014\n\004tags\030\005 \003(\t\022\020\n\010language\030\006 \001(\t"
-  "\022.\n\ncreated_at\030\007 \001(\0132\032.google.protobuf.T"
-  "imestamp\022/\n\013modified_at\030\010 \001(\0132\032.google.p"
-  "rotobuf.Timestamp\022\022\n\ncreated_by\030\t \001(\t\022\023\n"
-  "\013modified_by\030\n \001(\t\"\271\004\n$FullTextSearchRes"
-  "ponseIntentResponse\022\016\n\006parent\030\001 \001(\t\022\025\n\rl"
-  "anguage_code\030\002 \001(\t\022l\n\027intent_response_re"
-  "sults\030\003 \003(\0132K.ondewo.nlu.FullTextSearchR"
-  "esponseIntentResponse.IntentResponseSear"
-  "chResult\022\014\n\004term\030\004 \001(\t\022\025\n\relastic_query\030"
-  "\005 \001(\t\022\014\n\004time\030\006 \001(\002\022\027\n\017next_page_token\030\007"
-  " \001(\t\032\257\002\n\032IntentResponseSearchResult\022\014\n\004t"
-  "ext\030\001 \001(\t\022\020\n\010platform\030\002 \001(\t\022\025\n\rresponse_"
-  "type\030\003 \001(\t\022\023\n\013intent_name\030\004 \001(\t\022\033\n\023inten"
-  "t_display_name\030\005 \001(\t\022\014\n\004tags\030\006 \003(\t\022\020\n\010la"
-  "nguage\030\007 \001(\t\022.\n\ncreated_at\030\010 \001(\0132\032.googl"
-  "e.protobuf.Timestamp\022/\n\013modified_at\030\t \001("
-  "\0132\032.google.protobuf.Timestamp\022\022\n\ncreated"
-  "_by\030\n \001(\t\022\023\n\013modified_by\030\013 \001(\t\"\304\004\n&FullT"
-  "extSearchResponseIntentParameters\022\016\n\006par"
-  "ent\030\001 \001(\t\022\025\n\rlanguage_code\030\002 \001(\t\022r\n\031inte"
-  "nt_parameters_results\030\003 \003(\0132O.ondewo.nlu"
-  ".FullTextSearchResponseIntentParameters."
-  "IntentParametersSearchResult\022\014\n\004term\030\004 \001"
-  "(\t\022\025\n\relastic_query\030\005 \001(\t\022\014\n\004time\030\006 \001(\002\022"
-  "\027\n\017next_page_token\030\007 \001(\t\032\262\002\n\034IntentParam"
-  "etersSearchResult\022\026\n\016parameter_name\030\001 \001("
-  "\t\022\036\n\026parameter_display_name\030\002 \001(\t\022\023\n\013int"
-  "ent_name\030\003 \001(\t\022\033\n\023intent_display_name\030\004 "
-  "\001(\t\022\014\n\004tags\030\005 \003(\t\022\020\n\010language\030\006 \001(\t\022.\n\nc"
-  "reated_at\030\007 \001(\0132\032.google.protobuf.Timest"
-  "amp\022/\n\013modified_at\030\010 \001(\0132\032.google.protob"
-  "uf.Timestamp\022\022\n\ncreated_by\030\t \001(\t\022\023\n\013modi"
-  "fied_by\030\n \001(\t\"|\n\023ReindexAgentRequest\022\016\n\006"
-  "parent\030\001 \001(\t\022\023\n\013branch_name\030\002 \001(\t\022@\n\013ind"
-  "ex_types\030\003 \003(\0162+.ondewo.nlu.FullTextSear"
-  "chRequest.QueryType\"A\n!CreateProjectTech"
-  "nicalUserRequest\022\016\n\006parent\030\001 \001(\t\022\014\n\004name"
-  "\030\002 \001(\t\"Y\n\"CreateProjectTechnicalUserResp"
-  "onse\022\017\n\007user_id\030\001 \001(\t\022\020\n\010username\030\002 \001(\t\022"
-  "\020\n\010password\030\003 \001(\t\"F\n ListProjectTechnica"
-  "lUsersRequest\022\016\n\006parent\030\001 \001(\t\022\022\n\npage_to"
-  "ken\030\002 \001(\t\"}\n\024ProjectTechnicalUser\022\017\n\007use"
-  "r_id\030\001 \001(\t\022\020\n\010username\030\002 \001(\t\022.\n\ncreated_"
-  "at\030\003 \001(\0132\032.google.protobuf.Timestamp\022\022\n\n"
-  "created_by\030\004 \001(\t\"w\n!ListProjectTechnical"
-  "UsersResponse\0229\n\017technical_users\030\001 \003(\0132 "
-  ".ondewo.nlu.ProjectTechnicalUser\022\027\n\017next"
-  "_page_token\030\002 \001(\t\"D\n!DeleteProjectTechni"
-  "calUserRequest\022\016\n\006parent\030\001 \001(\t\022\017\n\007user_i"
-  "d\030\002 \001(\t\"L\n)RotateProjectTechnicalUserPas"
-  "swordRequest\022\016\n\006parent\030\001 \001(\t\022\017\n\007user_id\030"
-  "\002 \001(\t\"a\n*RotateProjectTechnicalUserPassw"
-  "ordResponse\022\017\n\007user_id\030\001 \001(\t\022\020\n\010username"
-  "\030\002 \001(\t\022\020\n\010password\030\003 \001(\t*l\n\tAgentView\022\032\n"
-  "\026AGENT_VIEW_UNSPECIFIED\020\000\022\023\n\017AGENT_VIEW_"
-  "FULL\020\001\022\026\n\022AGENT_VIEW_SHALLOW\020\002\022\026\n\022AGENT_"
-  "VIEW_MINIMUM\020\003*J\n\022InitiationProtocol\022\027\n\023"
-  "AS_SOON_AS_POSSIBLE\020\000\022\020\n\014WHEN_TRAINED\020\001\022"
-  "\t\n\005NEVER\020\002*\360\005\n\nReportType\022\007\n\003ALL\020\000\022\027\n\023IN"
-  "TENT_PER_LANGUAGE\020\001\022\027\n\023ENTITY_PER_LANGUA"
-  "GE\020\002\022\024\n\020ENTITY_COLLISION\020\003\022\022\n\016INTENT_GEN"
-  "ERAL\020\004\022\031\n\025AGENT_LLM_TOKEN_USAGE\020\005\022\031\n\025AGE"
-  "NT_LLM_MODELS_USED\020\006\022\034\n\030AGENT_LLM_PROVID"
-  "ERS_USED\020\007\022 \n\034AGENT_LLM_CCAI_SERVICES_US"
-  "ED\020\010\022\031\n\025AGENT_LLM_AGENTS_USED\020\t\022\024\n\020AGENT"
-  "_LLM_ERRORS\020\n\022\036\n\032AGENT_LLM_CACHE_EFFICIE"
-  "NCY\020\013\022\036\n\032AGENT_LLM_REASONING_EFFORT\020\014\022\031\n"
-  "\025AGENT_LLM_TOP_X_TOOLS\020\r\022\033\n\027AGENT_LLM_LE"
-  "AST_X_TOOLS\020\016\022\025\n\021AGENT_LLM_LATENCY\020\017\022\034\n\030"
-  "AGENT_LLM_FINISH_REASONS\020\020\022\036\n\032AGENT_LLM_"
-  "TOTAL_STATISTICS\020\021\022\037\n\033AGENT_LLM_INPUT_TO"
-  "KEN_USAGE\020\022\022 \n\034AGENT_LLM_OUTPUT_TOKEN_US"
-  "AGE\020\023\022\"\n\036AGENT_LLM_THINKING_TOKEN_USAGE\020"
-  "\024\022#\n\037AGENT_LLM_TOOL_CALL_TOKEN_USAGE\020\025\022\032"
-  "\n\026AGENT_LLM_TOP_X_MODELS\020\026\022*\n&AGENT_LLM_"
-  "TOP_X_CCAI_SERVICE_PROVIDERS\020\027\022\037\n\033AGENT_"
-  "LLM_TOP_X_AGENT_NAMES\020\030\022\024\n\020AGENT_LLM_SAF"
-  "ETY\020\031*\366\t\n\022SessionsReportType\022\014\n\010SESSIONS"
-  "\020\000\022\021\n\rSESSION_STEPS\020\001\022\031\n\025SESSION_TOP_X_I"
-  "NTENTS\020\002\022\036\n\032SESSION_TOP_X_ENTITY_TYPES\020\003"
-  "\022\037\n\033SESSION_TOP_X_ENTITY_VALUES\020\004\022\027\n\023SES"
-  "SION_TOP_X_USERS\020\005\022\030\n\024SESSION_TOP_X_LABE"
-  "LS\020\006\022\026\n\022SESSION_TOP_X_TAGS\020\007\022\037\n\033SESSION_"
-  "TOP_X_PHONE_NUMBERS\020\010\022\033\n\027SESSION_HUMAN_H"
-  "ANDOVERS\020\t\022\025\n\021SESSION_SQL_QUERY\020\n\022\033\n\027SES"
-  "SION_LEAST_X_INTENTS\020\013\022 \n\034SESSION_LEAST_"
-  "X_ENTITY_TYPES\020\014\022!\n\035SESSION_LEAST_X_ENTI"
-  "TY_VALUES\020\r\022\031\n\025SESSION_LEAST_X_USERS\020\016\022\032"
-  "\n\026SESSION_LEAST_X_LABELS\020\017\022\030\n\024SESSION_LE"
-  "AST_X_TAGS\020\020\022\024\n\020TOTAL_STATISTICS\020\021\022\033\n\027SE"
-  "SSION_LLM_TOKEN_USAGE\020\022\022\032\n\026SESSION_LLM_T"
-  "OOL_CALLS\020\023\022\030\n\024SESSION_LLM_THINKING\020\024\022\036\n"
-  "\032SESSION_LLM_FINISH_REASONS\020\025\022\027\n\023SESSION"
-  "_LLM_LATENCY\020\026\022\033\n\027SESSION_LLM_RAG_METRIC"
-  "S\020\027\022\033\n\027SESSION_LLM_MODELS_USED\020\030\022\036\n\032SESS"
-  "ION_LLM_PROVIDERS_USED\020\031\022\"\n\036SESSION_LLM_"
-  "CCAI_SERVICES_USED\020\032\022\033\n\027SESSION_LLM_AGEN"
-  "TS_USED\020\033\022\026\n\022SESSION_LLM_ERRORS\020\034\022 \n\034SES"
-  "SION_LLM_CACHE_EFFICIENCY\020\035\022 \n\034SESSION_L"
-  "LM_REASONING_EFFORT\020\036\022\033\n\027SESSION_LLM_TOP"
-  "_X_TOOLS\020\037\022\035\n\031SESSION_LLM_LEAST_X_TOOLS\020"
-  " \022 \n\034SESSION_LLM_TOTAL_STATISTICS\020!\022!\n\035S"
-  "ESSION_LLM_INPUT_TOKEN_USAGE\020\"\022\"\n\036SESSIO"
-  "N_LLM_OUTPUT_TOKEN_USAGE\020#\022$\n SESSION_LL"
-  "M_THINKING_TOKEN_USAGE\020$\022%\n!SESSION_LLM_"
-  "TOOL_CALL_TOKEN_USAGE\020%\022\034\n\030SESSION_LLM_T"
-  "OP_X_MODELS\020&\022,\n(SESSION_LLM_TOP_X_CCAI_"
-  "SERVICE_PROVIDERS\020\'\022!\n\035SESSION_LLM_TOP_X"
-  "_AGENT_NAMES\020(\022\026\n\022SESSION_LLM_SAFETY\020)*+"
-  "\n\014ReportFormat\022\007\n\003CSV\020\000\022\010\n\004HTML\020\001\022\010\n\004JSO"
-  "N\020\002*\'\n\013AgentStatus\022\n\n\006ACTIVE\020\000\022\014\n\010INACTI"
-  "VE\020\0012\331-\n\006Agents\022Y\n\013CreateAgent\022\036.ondewo."
-  "nlu.CreateAgentRequest\032\021.ondewo.nlu.Agen"
-  "t\"\027\202\323\344\223\002\021\"\014/v2/projects:\001*\022p\n\013UpdateAgen"
-  "t\022\036.ondewo.nlu.UpdateAgentRequest\032\021.onde"
-  "wo.nlu.Agent\".\202\323\344\223\002(2#/v2/{agent.parent="
-  "projects/*/agent}:\001*\022a\n\010GetAgent\022\033.ondew"
-  "o.nlu.GetAgentRequest\032\021.ondewo.nlu.Agent"
-  "\"%\202\323\344\223\002\037\022\035/v2/{parent=projects/*/agent}\022"
-  "l\n\013DeleteAgent\022\036.ondewo.nlu.DeleteAgentR"
-  "equest\032\026.google.protobuf.Empty\"%\202\323\344\223\002\037*\035"
-  "/v2/{parent=projects/*/agent}\022W\n\017DeleteA"
-  "llAgents\022\026.google.protobuf.Empty\032\026.googl"
-  "e.protobuf.Empty\"\024\202\323\344\223\002\016*\014/v2/projects\022a"
-  "\n\nListAgents\022\035.ondewo.nlu.ListAgentsRequ"
-  "est\032\036.ondewo.nlu.ListAgentsResponse\"\024\202\323\344"
-  "\223\002\016\022\014/v2/projects\022m\n\020ListAgentsOfUser\022\035."
-  "ondewo.nlu.ListAgentsRequest\032$.ondewo.nl"
-  "u.ListAgentsOfUserResponse\"\024\202\323\344\223\002\016\022\014/v2/"
-  "projects\022h\n\rListAllAgents\022\035.ondewo.nlu.L"
-  "istAgentsRequest\032\036.ondewo.nlu.ListAgents"
-  "Response\"\030\202\323\344\223\002\022\022\020/v2/projects:all\022\213\001\n\020A"
-  "ddUserToProject\022#.ondewo.nlu.AddUserToPr"
-  "ojectRequest\032\026.google.protobuf.Empty\":\202\323"
-  "\344\223\0024\"//v2/{parent=projects/*/agent}/user"
-  "s/{user_id=*}:\001*\022\222\001\n\025RemoveUserFromProje"
-  "ct\022(.ondewo.nlu.RemoveUserFromProjectReq"
-  "uest\032\026.google.protobuf.Empty\"7\202\323\344\223\0021*//v"
-  "2/{parent=projects/*/agent}/users/{user_"
-  "id=*}\022\220\001\n\022ListUsersInProject\022%.ondewo.nl"
-  "u.ListUsersInProjectRequest\032&.ondewo.nlu"
-  ".ListUsersInProjectResponse\"+\202\323\344\223\002%\022#/v2"
-  "/{parent=projects/*/agent}/users\022c\n\017GetP"
-  "latformInfo\022\026.google.protobuf.Empty\032#.on"
-  "dewo.nlu.GetPlatformInfoResponse\"\023\202\323\344\223\002\r"
-  "\022\013/v2/version\022\220\001\n\026ListProjectPermissions"
-  "\022).ondewo.nlu.ListProjectPermissionsRequ"
-  "est\032*.ondewo.nlu.ListProjectPermissionsR"
-  "esponse\"\037\202\323\344\223\002\031\022\027/v2/project_permissions"
-  "\022r\n\nTrainAgent\022\035.ondewo.nlu.TrainAgentRe"
-  "quest\032\025.ondewo.nlu.Operation\".\202\323\344\223\002(\"#/v"
-  "2/{parent=projects/*/agent}:train:\001*\022x\n\n"
-  "BuildCache\022\035.ondewo.nlu.BuildCacheReques"
-  "t\032\025.ondewo.nlu.Operation\"4\202\323\344\223\002.\")/v2/{p"
-  "arent=projects/*/agent}:build_cache:\001*\022u"
-  "\n\013ExportAgent\022\036.ondewo.nlu.ExportAgentRe"
-  "quest\032\025.ondewo.nlu.Operation\"/\202\323\344\223\002)\"$/v"
-  "2/{parent=projects/*/agent}:export:\001*\022\221\001"
-  "\n\024ExportBenchmarkAgent\022\'.ondewo.nlu.Expo"
-  "rtBenchmarkAgentRequest\032\025.ondewo.nlu.Ope"
-  "ration\"9\202\323\344\223\0023\"./v2/{parent=projects/*/a"
-  "gent}:export_benchmark:\001*\022u\n\013ImportAgent"
-  "\022\036.ondewo.nlu.ImportAgentRequest\032\025.ondew"
-  "o.nlu.Operation\"/\202\323\344\223\002)\"$/v2/{parent=pro"
-  "jects/*/agent}:import:\001*\022x\n\014MigrateAgent"
-  "\022\037.ondewo.nlu.MigrateAgentRequest\032\025.onde"
-  "wo.nlu.Operation\"0\202\323\344\223\002*\"%/v2/{parent=pr"
-  "ojects/*/agent}:migrate:\001*\022\227\001\n\024OptimizeR"
-  "ankingMatch\022\'.ondewo.nlu.OptimizeRanking"
-  "MatchRequest\032\025.ondewo.nlu.Operation\"\?\202\323\344"
-  "\223\0029\"4/v2/{parent=projects/*/agent}:optim"
-  "ize_ranking_match:\001*\022x\n\014RestoreAgent\022\037.o"
-  "ndewo.nlu.RestoreAgentRequest\032\025.ondewo.n"
-  "lu.Operation\"0\202\323\344\223\002*\"%/v2/{parent=projec"
-  "ts/*/agent}:restore:\001*\022\225\001\n\022GetAgentStati"
-  "stics\022%.ondewo.nlu.GetAgentStatisticsReq"
-  "uest\032&.ondewo.nlu.GetAgentStatisticsResp"
-  "onse\"0\202\323\344\223\002*\022(/v2/{parent=projects/*/age"
-  "nt}:statistics\022\246\001\n\025GetSessionsStatistics"
-  "\022(.ondewo.nlu.GetSessionsStatisticsReque"
-  "st\032).ondewo.nlu.GetSessionsStatisticsRes"
-  "ponse\"8\202\323\344\223\0022\0220/v2/{parent=projects/*/ag"
-  "ent}:session_statistics\022\320\001\n\037GetSessionsS"
-  "tatisticsTimeSeries\0222.ondewo.nlu.GetSess"
-  "ionsStatisticsTimeSeriesRequest\0323.ondewo"
-  ".nlu.GetSessionsStatisticsTimeSeriesResp"
-  "onse\"D\202\323\344\223\002>\022</v2/{parent=projects/*/age"
-  "nt}:session_statistics_time_series\022w\n\016Se"
-  "tAgentStatus\022!.ondewo.nlu.SetAgentStatus"
-  "Request\032\021.ondewo.nlu.Agent\"/\202\323\344\223\002)\"$/v2/"
-  "{parent=projects/*/agent}:status:\001*\022{\n\014S"
-  "etResources\022\037.ondewo.nlu.SetResourcesReq"
-  "uest\032\026.google.protobuf.Empty\"2\202\323\344\223\002,\"\'/v"
-  "2/{parent=projects/*/agent}:resources:\001*"
-  "\022~\n\017DeleteResources\022\".ondewo.nlu.DeleteR"
-  "esourcesRequest\032\026.google.protobuf.Empty\""
-  "/\202\323\344\223\002)*\'/v2/{parent=projects/*/agent}:r"
-  "esources\022\216\001\n\017ExportResources\022\".ondewo.nl"
-  "u.ExportResourcesRequest\032#.ondewo.nlu.Ex"
-  "portResourcesResponse\"2\202\323\344\223\002,\"\'/v2/{pare"
-  "nt=projects/*/agent}:resources:\001*\022]\n\020Get"
-  "ModelStatuses\022#.ondewo.nlu.GetModelStatu"
-  "sesRequest\032$.ondewo.nlu.GetModelStatuses"
-  "Response\022X\n\022GetPlatformMapping\022%.ondewo."
-  "nlu.GetPlatformMappingRequest\032\033.ondewo.n"
-  "lu.PlatformMapping\022N\n\022SetPlatformMapping"
-  "\022\033.ondewo.nlu.PlatformMapping\032\033.ondewo.n"
-  "lu.PlatformMapping\022n\n\033GetFullTextSearchE"
-  "ntityType\022!.ondewo.nlu.FullTextSearchReq"
-  "uest\032,.ondewo.nlu.FullTextSearchResponse"
-  "EntityType\022f\n\027GetFullTextSearchEntity\022!."
-  "ondewo.nlu.FullTextSearchRequest\032(.ondew"
-  "o.nlu.FullTextSearchResponseEntity\022t\n\036Ge"
-  "tFullTextSearchEntitySynonym\022!.ondewo.nl"
-  "u.FullTextSearchRequest\032/.ondewo.nlu.Ful"
-  "lTextSearchResponseEntitySynonym\022f\n\027GetF"
-  "ullTextSearchIntent\022!.ondewo.nlu.FullTex"
-  "tSearchRequest\032(.ondewo.nlu.FullTextSear"
-  "chResponseIntent\022x\n GetFullTextSearchInt"
-  "entContextIn\022!.ondewo.nlu.FullTextSearch"
-  "Request\0321.ondewo.nlu.FullTextSearchRespo"
-  "nseIntentContextIn\022z\n!GetFullTextSearchI"
-  "ntentContextOut\022!.ondewo.nlu.FullTextSea"
-  "rchRequest\0322.ondewo.nlu.FullTextSearchRe"
-  "sponseIntentContextOut\022v\n\037GetFullTextSea"
-  "rchIntentUsersays\022!.ondewo.nlu.FullTextS"
-  "earchRequest\0320.ondewo.nlu.FullTextSearch"
-  "ResponseIntentUsersays\022n\n\033GetFullTextSea"
-  "rchIntentTags\022!.ondewo.nlu.FullTextSearc"
-  "hRequest\032,.ondewo.nlu.FullTextSearchResp"
-  "onseIntentTags\022v\n\037GetFullTextSearchInten"
-  "tResponse\022!.ondewo.nlu.FullTextSearchReq"
-  "uest\0320.ondewo.nlu.FullTextSearchResponse"
-  "IntentResponse\022z\n!GetFullTextSearchInten"
-  "tParameters\022!.ondewo.nlu.FullTextSearchR"
-  "equest\0322.ondewo.nlu.FullTextSearchRespon"
-  "seIntentParameters\022F\n\014ReindexAgent\022\037.ond"
-  "ewo.nlu.ReindexAgentRequest\032\025.ondewo.nlu"
-  ".Operation\022\265\001\n\032CreateProjectTechnicalUse"
-  "r\022-.ondewo.nlu.CreateProjectTechnicalUse"
-  "rRequest\032..ondewo.nlu.CreateProjectTechn"
-  "icalUserResponse\"8\202\323\344\223\0022\"-/v2/{parent=pr"
-  "ojects/*/agent}/technical_users:\001*\022\257\001\n\031L"
-  "istProjectTechnicalUsers\022,.ondewo.nlu.Li"
-  "stProjectTechnicalUsersRequest\032-.ondewo."
-  "nlu.ListProjectTechnicalUsersResponse\"5\202"
-  "\323\344\223\002/\022-/v2/{parent=projects/*/agent}/tec"
-  "hnical_users\022\246\001\n\032DeleteProjectTechnicalU"
-  "ser\022-.ondewo.nlu.DeleteProjectTechnicalU"
-  "serRequest\032\026.google.protobuf.Empty\"A\202\323\344\223"
-  "\002;*9/v2/{parent=projects/*/agent}/techni"
-  "cal_users/{user_id=*}\022\350\001\n\"RotateProjectT"
-  "echnicalUserPassword\0225.ondewo.nlu.Rotate"
-  "ProjectTechnicalUserPasswordRequest\0326.on"
-  "dewo.nlu.RotateProjectTechnicalUserPassw"
-  "ordResponse\"S\202\323\344\223\002M\"H/v2/{parent=project"
-  "s/*/agent}/technical_users/{user_id=*}:r"
-  "otatePassword:\001*b\006proto3"
+  "Tags\022v\n\037GetFullTextSearchIntentResponse\022"
+  "!.ondewo.nlu.FullTextSearchRequest\0320.ond"
+  "ewo.nlu.FullTextSearchResponseIntentResp"
+  "onse\022z\n!GetFullTextSearchIntentParameter"
+  "s\022!.ondewo.nlu.FullTextSearchRequest\0322.o"
+  "ndewo.nlu.FullTextSearchResponseIntentPa"
+  "rameters\022F\n\014ReindexAgent\022\037.ondewo.nlu.Re"
+  "indexAgentRequest\032\025.ondewo.nlu.Operation"
+  "\022\265\001\n\032CreateProjectTechnicalUser\022-.ondewo"
+  ".nlu.CreateProjectTechnicalUserRequest\032."
+  ".ondewo.nlu.CreateProjectTechnicalUserRe"
+  "sponse\"8\202\323\344\223\0022\"-/v2/{parent=projects/*/a"
+  "gent}/technical_users:\001*\022\257\001\n\031ListProject"
+  "TechnicalUsers\022,.ondewo.nlu.ListProjectT"
+  "echnicalUsersRequest\032-.ondewo.nlu.ListPr"
+  "ojectTechnicalUsersResponse\"5\202\323\344\223\002/\022-/v2"
+  "/{parent=projects/*/agent}/technical_use"
+  "rs\022\246\001\n\032DeleteProjectTechnicalUser\022-.onde"
+  "wo.nlu.DeleteProjectTechnicalUserRequest"
+  "\032\026.google.protobuf.Empty\"A\202\323\344\223\002;*9/v2/{p"
+  "arent=projects/*/agent}/technical_users/"
+  "{user_id=*}\022\350\001\n\"RotateProjectTechnicalUs"
+  "erPassword\0225.ondewo.nlu.RotateProjectTec"
+  "hnicalUserPasswordRequest\0326.ondewo.nlu.R"
+  "otateProjectTechnicalUserPasswordRespons"
+  "e\"S\202\323\344\223\002M\"H/v2/{parent=projects/*/agent}"
+  "/technical_users/{user_id=*}:rotatePassw"
+  "ord:\001*b\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_ondewo_2fnlu_2fagent_2eproto_deps[12] = {
   &::descriptor_table_google_2fapi_2fannotations_2eproto,
@@ -3151,7 +3154,7 @@ static const ::_pbi::DescriptorTable* const descriptor_table_ondewo_2fnlu_2fagen
 };
 static ::_pbi::once_flag descriptor_table_ondewo_2fnlu_2fagent_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_ondewo_2fnlu_2fagent_2eproto = {
-    false, false, 23504, descriptor_table_protodef_ondewo_2fnlu_2fagent_2eproto,
+    false, false, 23534, descriptor_table_protodef_ondewo_2fnlu_2fagent_2eproto,
     "ondewo/nlu/agent.proto",
     &descriptor_table_ondewo_2fnlu_2fagent_2eproto_once, descriptor_table_ondewo_2fnlu_2fagent_2eproto_deps, 12, 85,
     schemas, file_default_instances, TableStruct_ondewo_2fnlu_2fagent_2eproto::offsets,
@@ -5825,13 +5828,16 @@ CreateAgentRequest::CreateAgentRequest(const CreateAgentRequest& from)
   new (&_impl_) Impl_{
       decltype(_impl_.agent_){nullptr}
     , decltype(_impl_.agent_view_){}
+    , decltype(_impl_.skip_system_entities_){}
     , /*decltype(_impl_._cached_size_)*/{}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
   if (from._internal_has_agent()) {
     _this->_impl_.agent_ = new ::ondewo::nlu::Agent(*from._impl_.agent_);
   }
-  _this->_impl_.agent_view_ = from._impl_.agent_view_;
+  ::memcpy(&_impl_.agent_view_, &from._impl_.agent_view_,
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.skip_system_entities_) -
+    reinterpret_cast<char*>(&_impl_.agent_view_)) + sizeof(_impl_.skip_system_entities_));
   // @@protoc_insertion_point(copy_constructor:ondewo.nlu.CreateAgentRequest)
 }
 
@@ -5842,6 +5848,7 @@ inline void CreateAgentRequest::SharedCtor(
   new (&_impl_) Impl_{
       decltype(_impl_.agent_){nullptr}
     , decltype(_impl_.agent_view_){0}
+    , decltype(_impl_.skip_system_entities_){false}
     , /*decltype(_impl_._cached_size_)*/{}
   };
 }
@@ -5874,7 +5881,9 @@ void CreateAgentRequest::Clear() {
     delete _impl_.agent_;
   }
   _impl_.agent_ = nullptr;
-  _impl_.agent_view_ = 0;
+  ::memset(&_impl_.agent_view_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&_impl_.skip_system_entities_) -
+      reinterpret_cast<char*>(&_impl_.agent_view_)) + sizeof(_impl_.skip_system_entities_));
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -5898,6 +5907,14 @@ const char* CreateAgentRequest::_InternalParse(const char* ptr, ::_pbi::ParseCon
           uint64_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
           _internal_set_agent_view(static_cast<::ondewo::nlu::AgentView>(val));
+        } else
+          goto handle_unusual;
+        continue;
+      // bool skip_system_entities = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 24)) {
+          _impl_.skip_system_entities_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
         } else
           goto handle_unusual;
         continue;
@@ -5944,6 +5961,12 @@ uint8_t* CreateAgentRequest::_InternalSerialize(
       2, this->_internal_agent_view(), target);
   }
 
+  // bool skip_system_entities = 3;
+  if (this->_internal_skip_system_entities() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(3, this->_internal_skip_system_entities(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -5973,6 +5996,11 @@ size_t CreateAgentRequest::ByteSizeLong() const {
       ::_pbi::WireFormatLite::EnumSize(this->_internal_agent_view());
   }
 
+  // bool skip_system_entities = 3;
+  if (this->_internal_skip_system_entities() != 0) {
+    total_size += 1 + 1;
+  }
+
   return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
 }
 
@@ -5998,6 +6026,9 @@ void CreateAgentRequest::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, con
   if (from._internal_agent_view() != 0) {
     _this->_internal_set_agent_view(from._internal_agent_view());
   }
+  if (from._internal_skip_system_entities() != 0) {
+    _this->_internal_set_skip_system_entities(from._internal_skip_system_entities());
+  }
   _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
 
@@ -6016,8 +6047,8 @@ void CreateAgentRequest::InternalSwap(CreateAgentRequest* other) {
   using std::swap;
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(CreateAgentRequest, _impl_.agent_view_)
-      + sizeof(CreateAgentRequest::_impl_.agent_view_)
+      PROTOBUF_FIELD_OFFSET(CreateAgentRequest, _impl_.skip_system_entities_)
+      + sizeof(CreateAgentRequest::_impl_.skip_system_entities_)
       - PROTOBUF_FIELD_OFFSET(CreateAgentRequest, _impl_.agent_)>(
           reinterpret_cast<char*>(&_impl_.agent_),
           reinterpret_cast<char*>(&other->_impl_.agent_));

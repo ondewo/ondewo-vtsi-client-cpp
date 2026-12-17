@@ -465,6 +465,9 @@ extern SessionReviewStepDefaultTypeInternal _SessionReviewStep_default_instance_
 class SessionStep;
 struct SessionStepDefaultTypeInternal;
 extern SessionStepDefaultTypeInternal _SessionStep_default_instance_;
+class SessionStepInterruption;
+struct SessionStepInterruptionDefaultTypeInternal;
+extern SessionStepInterruptionDefaultTypeInternal _SessionStepInterruption_default_instance_;
 class StreamingDetectIntentRequest;
 struct StreamingDetectIntentRequestDefaultTypeInternal;
 extern StreamingDetectIntentRequestDefaultTypeInternal _StreamingDetectIntentRequest_default_instance_;
@@ -639,6 +642,7 @@ template<> ::ondewo::nlu::SessionInfo_ContextSteps* Arena::CreateMaybeMessage<::
 template<> ::ondewo::nlu::SessionReview* Arena::CreateMaybeMessage<::ondewo::nlu::SessionReview>(Arena*);
 template<> ::ondewo::nlu::SessionReviewStep* Arena::CreateMaybeMessage<::ondewo::nlu::SessionReviewStep>(Arena*);
 template<> ::ondewo::nlu::SessionStep* Arena::CreateMaybeMessage<::ondewo::nlu::SessionStep>(Arena*);
+template<> ::ondewo::nlu::SessionStepInterruption* Arena::CreateMaybeMessage<::ondewo::nlu::SessionStepInterruption>(Arena*);
 template<> ::ondewo::nlu::StreamingDetectIntentRequest* Arena::CreateMaybeMessage<::ondewo::nlu::StreamingDetectIntentRequest>(Arena*);
 template<> ::ondewo::nlu::StreamingDetectIntentResponse* Arena::CreateMaybeMessage<::ondewo::nlu::StreamingDetectIntentResponse>(Arena*);
 template<> ::ondewo::nlu::StreamingRecognitionResult* Arena::CreateMaybeMessage<::ondewo::nlu::StreamingRecognitionResult>(Arena*);
@@ -902,12 +906,14 @@ enum HeardTextPrecision : int {
   HEARD_TEXT_PRECISION_FULL = 2,
   HEARD_TEXT_PRECISION_ESTIMATED_SERVER = 3,
   HEARD_TEXT_PRECISION_PROPORTIONAL = 4,
+  HEARD_TEXT_PRECISION_SENTENCE_ALIGNED = 5,
+  HEARD_TEXT_PRECISION_WORD_TIMED = 6,
   HeardTextPrecision_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
   HeardTextPrecision_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
 };
 bool HeardTextPrecision_IsValid(int value);
 constexpr HeardTextPrecision HeardTextPrecision_MIN = HEARD_TEXT_PRECISION_UNSPECIFIED;
-constexpr HeardTextPrecision HeardTextPrecision_MAX = HEARD_TEXT_PRECISION_PROPORTIONAL;
+constexpr HeardTextPrecision HeardTextPrecision_MAX = HEARD_TEXT_PRECISION_WORD_TIMED;
 constexpr int HeardTextPrecision_ARRAYSIZE = HeardTextPrecision_MAX + 1;
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* HeardTextPrecision_descriptor();
@@ -1095,6 +1101,32 @@ inline bool AudioEncoding_Parse(
     ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, AudioEncoding* value) {
   return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<AudioEncoding>(
     AudioEncoding_descriptor(), name, value);
+}
+enum SessionStepInterruptionPhase : int {
+  SESSION_STEP_INTERRUPTION_PHASE_UNSPECIFIED = 0,
+  SESSION_STEP_INTERRUPTION_PHASE_GENERATING = 1,
+  SESSION_STEP_INTERRUPTION_PHASE_FINISHED = 2,
+  SessionStepInterruptionPhase_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
+  SessionStepInterruptionPhase_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
+};
+bool SessionStepInterruptionPhase_IsValid(int value);
+constexpr SessionStepInterruptionPhase SessionStepInterruptionPhase_MIN = SESSION_STEP_INTERRUPTION_PHASE_UNSPECIFIED;
+constexpr SessionStepInterruptionPhase SessionStepInterruptionPhase_MAX = SESSION_STEP_INTERRUPTION_PHASE_FINISHED;
+constexpr int SessionStepInterruptionPhase_ARRAYSIZE = SessionStepInterruptionPhase_MAX + 1;
+
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* SessionStepInterruptionPhase_descriptor();
+template<typename T>
+inline const std::string& SessionStepInterruptionPhase_Name(T enum_t_value) {
+  static_assert(::std::is_same<T, SessionStepInterruptionPhase>::value ||
+    ::std::is_integral<T>::value,
+    "Incorrect type passed to function SessionStepInterruptionPhase_Name.");
+  return ::PROTOBUF_NAMESPACE_ID::internal::NameOfEnum(
+    SessionStepInterruptionPhase_descriptor(), enum_t_value);
+}
+inline bool SessionStepInterruptionPhase_Parse(
+    ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, SessionStepInterruptionPhase* value) {
+  return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<SessionStepInterruptionPhase>(
+    SessionStepInterruptionPhase_descriptor(), name, value);
 }
 enum ComparisonOperator : int {
   EQUAL = 0,
@@ -15756,6 +15788,7 @@ class SessionStep final :
     kCreatedAtFieldNumber = 6,
     kModifiedAtFieldNumber = 7,
     kLlmTelemetryReportFieldNumber = 11,
+    kInterruptionFieldNumber = 12,
   };
   // repeated .ondewo.nlu.Context contexts = 4;
   int contexts_size() const;
@@ -15943,6 +15976,24 @@ class SessionStep final :
       ::ondewo::nlu::LlmTelemetryReport* llm_telemetry_report);
   ::ondewo::nlu::LlmTelemetryReport* unsafe_arena_release_llm_telemetry_report();
 
+  // .ondewo.nlu.SessionStepInterruption interruption = 12;
+  bool has_interruption() const;
+  private:
+  bool _internal_has_interruption() const;
+  public:
+  void clear_interruption();
+  const ::ondewo::nlu::SessionStepInterruption& interruption() const;
+  PROTOBUF_NODISCARD ::ondewo::nlu::SessionStepInterruption* release_interruption();
+  ::ondewo::nlu::SessionStepInterruption* mutable_interruption();
+  void set_allocated_interruption(::ondewo::nlu::SessionStepInterruption* interruption);
+  private:
+  const ::ondewo::nlu::SessionStepInterruption& _internal_interruption() const;
+  ::ondewo::nlu::SessionStepInterruption* _internal_mutable_interruption();
+  public:
+  void unsafe_arena_set_allocated_interruption(
+      ::ondewo::nlu::SessionStepInterruption* interruption);
+  ::ondewo::nlu::SessionStepInterruption* unsafe_arena_release_interruption();
+
   // @@protoc_insertion_point(class_scope:ondewo.nlu.SessionStep)
  private:
   class _Internal;
@@ -15962,6 +16013,296 @@ class SessionStep final :
     ::PROTOBUF_NAMESPACE_ID::Timestamp* created_at_;
     ::PROTOBUF_NAMESPACE_ID::Timestamp* modified_at_;
     ::ondewo::nlu::LlmTelemetryReport* llm_telemetry_report_;
+    ::ondewo::nlu::SessionStepInterruption* interruption_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_ondewo_2fnlu_2fsession_2eproto;
+};
+// -------------------------------------------------------------------
+
+class SessionStepInterruption final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:ondewo.nlu.SessionStepInterruption) */ {
+ public:
+  inline SessionStepInterruption() : SessionStepInterruption(nullptr) {}
+  ~SessionStepInterruption() override;
+  explicit PROTOBUF_CONSTEXPR SessionStepInterruption(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  SessionStepInterruption(const SessionStepInterruption& from);
+  SessionStepInterruption(SessionStepInterruption&& from) noexcept
+    : SessionStepInterruption() {
+    *this = ::std::move(from);
+  }
+
+  inline SessionStepInterruption& operator=(const SessionStepInterruption& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline SessionStepInterruption& operator=(SessionStepInterruption&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const SessionStepInterruption& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const SessionStepInterruption* internal_default_instance() {
+    return reinterpret_cast<const SessionStepInterruption*>(
+               &_SessionStepInterruption_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    58;
+
+  friend void swap(SessionStepInterruption& a, SessionStepInterruption& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(SessionStepInterruption* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(SessionStepInterruption* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  SessionStepInterruption* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<SessionStepInterruption>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const SessionStepInterruption& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const SessionStepInterruption& from) {
+    SessionStepInterruption::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(SessionStepInterruption* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "ondewo.nlu.SessionStepInterruption";
+  }
+  protected:
+  explicit SessionStepInterruption(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kToolsInFlightFieldNumber = 10,
+    kGeneratedTextFieldNumber = 9,
+    kInterruptedFieldNumber = 1,
+    kCancelledFieldNumber = 2,
+    kPhaseFieldNumber = 3,
+    kTurnInterruptionReasonFieldNumber = 4,
+    kHeardReportRevisionFieldNumber = 5,
+    kHeardTextPrecisionFieldNumber = 6,
+    kHeardCharCountFieldNumber = 7,
+    kTotalCharCountFieldNumber = 8,
+    kSkippedSipTriggerCountFieldNumber = 11,
+    kCallerOverlapDurationInSFieldNumber = 12,
+  };
+  // repeated string tools_in_flight = 10;
+  int tools_in_flight_size() const;
+  private:
+  int _internal_tools_in_flight_size() const;
+  public:
+  void clear_tools_in_flight();
+  const std::string& tools_in_flight(int index) const;
+  std::string* mutable_tools_in_flight(int index);
+  void set_tools_in_flight(int index, const std::string& value);
+  void set_tools_in_flight(int index, std::string&& value);
+  void set_tools_in_flight(int index, const char* value);
+  void set_tools_in_flight(int index, const char* value, size_t size);
+  std::string* add_tools_in_flight();
+  void add_tools_in_flight(const std::string& value);
+  void add_tools_in_flight(std::string&& value);
+  void add_tools_in_flight(const char* value);
+  void add_tools_in_flight(const char* value, size_t size);
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>& tools_in_flight() const;
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>* mutable_tools_in_flight();
+  private:
+  const std::string& _internal_tools_in_flight(int index) const;
+  std::string* _internal_add_tools_in_flight();
+  public:
+
+  // string generated_text = 9;
+  void clear_generated_text();
+  const std::string& generated_text() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_generated_text(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_generated_text();
+  PROTOBUF_NODISCARD std::string* release_generated_text();
+  void set_allocated_generated_text(std::string* generated_text);
+  private:
+  const std::string& _internal_generated_text() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_generated_text(const std::string& value);
+  std::string* _internal_mutable_generated_text();
+  public:
+
+  // bool interrupted = 1;
+  void clear_interrupted();
+  bool interrupted() const;
+  void set_interrupted(bool value);
+  private:
+  bool _internal_interrupted() const;
+  void _internal_set_interrupted(bool value);
+  public:
+
+  // bool cancelled = 2;
+  void clear_cancelled();
+  bool cancelled() const;
+  void set_cancelled(bool value);
+  private:
+  bool _internal_cancelled() const;
+  void _internal_set_cancelled(bool value);
+  public:
+
+  // .ondewo.nlu.SessionStepInterruptionPhase phase = 3;
+  void clear_phase();
+  ::ondewo::nlu::SessionStepInterruptionPhase phase() const;
+  void set_phase(::ondewo::nlu::SessionStepInterruptionPhase value);
+  private:
+  ::ondewo::nlu::SessionStepInterruptionPhase _internal_phase() const;
+  void _internal_set_phase(::ondewo::nlu::SessionStepInterruptionPhase value);
+  public:
+
+  // .ondewo.nlu.TurnInterruptionReason turn_interruption_reason = 4;
+  void clear_turn_interruption_reason();
+  ::ondewo::nlu::TurnInterruptionReason turn_interruption_reason() const;
+  void set_turn_interruption_reason(::ondewo::nlu::TurnInterruptionReason value);
+  private:
+  ::ondewo::nlu::TurnInterruptionReason _internal_turn_interruption_reason() const;
+  void _internal_set_turn_interruption_reason(::ondewo::nlu::TurnInterruptionReason value);
+  public:
+
+  // int32 heard_report_revision = 5;
+  void clear_heard_report_revision();
+  int32_t heard_report_revision() const;
+  void set_heard_report_revision(int32_t value);
+  private:
+  int32_t _internal_heard_report_revision() const;
+  void _internal_set_heard_report_revision(int32_t value);
+  public:
+
+  // .ondewo.nlu.HeardTextPrecision heard_text_precision = 6;
+  void clear_heard_text_precision();
+  ::ondewo::nlu::HeardTextPrecision heard_text_precision() const;
+  void set_heard_text_precision(::ondewo::nlu::HeardTextPrecision value);
+  private:
+  ::ondewo::nlu::HeardTextPrecision _internal_heard_text_precision() const;
+  void _internal_set_heard_text_precision(::ondewo::nlu::HeardTextPrecision value);
+  public:
+
+  // int32 heard_char_count = 7;
+  void clear_heard_char_count();
+  int32_t heard_char_count() const;
+  void set_heard_char_count(int32_t value);
+  private:
+  int32_t _internal_heard_char_count() const;
+  void _internal_set_heard_char_count(int32_t value);
+  public:
+
+  // int32 total_char_count = 8;
+  void clear_total_char_count();
+  int32_t total_char_count() const;
+  void set_total_char_count(int32_t value);
+  private:
+  int32_t _internal_total_char_count() const;
+  void _internal_set_total_char_count(int32_t value);
+  public:
+
+  // int32 skipped_sip_trigger_count = 11;
+  void clear_skipped_sip_trigger_count();
+  int32_t skipped_sip_trigger_count() const;
+  void set_skipped_sip_trigger_count(int32_t value);
+  private:
+  int32_t _internal_skipped_sip_trigger_count() const;
+  void _internal_set_skipped_sip_trigger_count(int32_t value);
+  public:
+
+  // float caller_overlap_duration_in_s = 12;
+  void clear_caller_overlap_duration_in_s();
+  float caller_overlap_duration_in_s() const;
+  void set_caller_overlap_duration_in_s(float value);
+  private:
+  float _internal_caller_overlap_duration_in_s() const;
+  void _internal_set_caller_overlap_duration_in_s(float value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:ondewo.nlu.SessionStepInterruption)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string> tools_in_flight_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr generated_text_;
+    bool interrupted_;
+    bool cancelled_;
+    int phase_;
+    int turn_interruption_reason_;
+    int32_t heard_report_revision_;
+    int heard_text_precision_;
+    int32_t heard_char_count_;
+    int32_t total_char_count_;
+    int32_t skipped_sip_trigger_count_;
+    float caller_overlap_duration_in_s_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -16017,7 +16358,7 @@ class GetSessionStepRequest final :
                &_GetSessionStepRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    58;
+    59;
 
   friend void swap(GetSessionStepRequest& a, GetSessionStepRequest& b) {
     a.Swap(&b);
@@ -16190,7 +16531,7 @@ class UpdateSessionStepRequest final :
                &_UpdateSessionStepRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    59;
+    60;
 
   friend void swap(UpdateSessionStepRequest& a, UpdateSessionStepRequest& b) {
     a.Swap(&b);
@@ -16387,7 +16728,7 @@ class DeleteSessionStepRequest final :
                &_DeleteSessionStepRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    60;
+    61;
 
   friend void swap(DeleteSessionStepRequest& a, DeleteSessionStepRequest& b) {
     a.Swap(&b);
@@ -16540,7 +16881,7 @@ class CreateSessionStepRequest final :
                &_CreateSessionStepRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    61;
+    62;
 
   friend void swap(CreateSessionStepRequest& a, CreateSessionStepRequest& b) {
     a.Swap(&b);
@@ -16733,7 +17074,7 @@ class ListSessionsRequest final :
                &_ListSessionsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    62;
+    63;
 
   friend void swap(ListSessionsRequest& a, ListSessionsRequest& b) {
     a.Swap(&b);
@@ -16953,7 +17294,7 @@ class ContextFilter final :
                &_ContextFilter_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    63;
+    64;
 
   friend void swap(ContextFilter& a, ContextFilter& b) {
     a.Swap(&b);
@@ -17149,7 +17490,7 @@ class SessionFilter final :
                &_SessionFilter_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    64;
+    65;
 
   friend void swap(SessionFilter& a, SessionFilter& b) {
     a.Swap(&b);
@@ -18070,7 +18411,7 @@ class SessionInfo_ContextSteps final :
                &_SessionInfo_ContextSteps_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    65;
+    66;
 
   friend void swap(SessionInfo_ContextSteps& a, SessionInfo_ContextSteps& b) {
     a.Swap(&b);
@@ -18227,7 +18568,7 @@ class SessionInfo final :
                &_SessionInfo_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    66;
+    67;
 
   friend void swap(SessionInfo& a, SessionInfo& b) {
     a.Swap(&b);
@@ -18943,7 +19284,7 @@ class ListSessionsResponse final :
                &_ListSessionsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    67;
+    68;
 
   friend void swap(ListSessionsResponse& a, ListSessionsResponse& b) {
     a.Swap(&b);
@@ -19116,7 +19457,7 @@ class GetSessionRequest final :
                &_GetSessionRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    68;
+    69;
 
   friend void swap(GetSessionRequest& a, GetSessionRequest& b) {
     a.Swap(&b);
@@ -19300,7 +19641,7 @@ class CreateSessionRequest final :
                &_CreateSessionRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    69;
+    70;
 
   friend void swap(CreateSessionRequest& a, CreateSessionRequest& b) {
     a.Swap(&b);
@@ -19515,7 +19856,7 @@ class DeleteSessionRequest final :
                &_DeleteSessionRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    70;
+    71;
 
   friend void swap(DeleteSessionRequest& a, DeleteSessionRequest& b) {
     a.Swap(&b);
@@ -19668,7 +20009,7 @@ class CreateSessionReviewRequest final :
                &_CreateSessionReviewRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    71;
+    72;
 
   friend void swap(CreateSessionReviewRequest& a, CreateSessionReviewRequest& b) {
     a.Swap(&b);
@@ -19868,7 +20209,7 @@ class SessionReview final :
                &_SessionReview_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    72;
+    73;
 
   friend void swap(SessionReview& a, SessionReview& b) {
     a.Swap(&b);
@@ -20145,7 +20486,7 @@ class SessionReviewStep final :
                &_SessionReviewStep_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    73;
+    74;
 
   friend void swap(SessionReviewStep& a, SessionReviewStep& b) {
     a.Swap(&b);
@@ -20542,7 +20883,7 @@ class DetectedIntent final :
                &_DetectedIntent_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    74;
+    75;
 
   friend void swap(DetectedIntent& a, DetectedIntent& b) {
     a.Swap(&b);
@@ -20757,7 +21098,7 @@ class ListSessionLabelsRequest final :
                &_ListSessionLabelsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    75;
+    76;
 
   friend void swap(ListSessionLabelsRequest& a, ListSessionLabelsRequest& b) {
     a.Swap(&b);
@@ -20910,7 +21251,7 @@ class ListSessionLabelsOfAllSessionsRequest final :
                &_ListSessionLabelsOfAllSessionsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    76;
+    77;
 
   friend void swap(ListSessionLabelsOfAllSessionsRequest& a, ListSessionLabelsOfAllSessionsRequest& b) {
     a.Swap(&b);
@@ -21103,7 +21444,7 @@ class ListSessionLabelsResponse final :
                &_ListSessionLabelsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    77;
+    78;
 
   friend void swap(ListSessionLabelsResponse& a, ListSessionLabelsResponse& b) {
     a.Swap(&b);
@@ -21266,7 +21607,7 @@ class ListLanguageCodesOfAllSessionsRequest final :
                &_ListLanguageCodesOfAllSessionsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    78;
+    79;
 
   friend void swap(ListLanguageCodesOfAllSessionsRequest& a, ListLanguageCodesOfAllSessionsRequest& b) {
     a.Swap(&b);
@@ -21459,7 +21800,7 @@ class ListLanguageCodesResponse final :
                &_ListLanguageCodesResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    79;
+    80;
 
   friend void swap(ListLanguageCodesResponse& a, ListLanguageCodesResponse& b) {
     a.Swap(&b);
@@ -21622,7 +21963,7 @@ class ListMatchedIntentsOfAllSessionsRequest final :
                &_ListMatchedIntentsOfAllSessionsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    80;
+    81;
 
   friend void swap(ListMatchedIntentsOfAllSessionsRequest& a, ListMatchedIntentsOfAllSessionsRequest& b) {
     a.Swap(&b);
@@ -21815,7 +22156,7 @@ class ListMatchedIntentsResponse final :
                &_ListMatchedIntentsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    81;
+    82;
 
   friend void swap(ListMatchedIntentsResponse& a, ListMatchedIntentsResponse& b) {
     a.Swap(&b);
@@ -21978,7 +22319,7 @@ class ListMatchedEntityTypesOfAllSessionsRequest final :
                &_ListMatchedEntityTypesOfAllSessionsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    82;
+    83;
 
   friend void swap(ListMatchedEntityTypesOfAllSessionsRequest& a, ListMatchedEntityTypesOfAllSessionsRequest& b) {
     a.Swap(&b);
@@ -22171,7 +22512,7 @@ class ListMatchedEntityTypesResponse final :
                &_ListMatchedEntityTypesResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    83;
+    84;
 
   friend void swap(ListMatchedEntityTypesResponse& a, ListMatchedEntityTypesResponse& b) {
     a.Swap(&b);
@@ -22334,7 +22675,7 @@ class ListUserIdsOfAllSessionsRequest final :
                &_ListUserIdsOfAllSessionsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    84;
+    85;
 
   friend void swap(ListUserIdsOfAllSessionsRequest& a, ListUserIdsOfAllSessionsRequest& b) {
     a.Swap(&b);
@@ -22527,7 +22868,7 @@ class ListUserIdsResponse final :
                &_ListUserIdsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    85;
+    86;
 
   friend void swap(ListUserIdsResponse& a, ListUserIdsResponse& b) {
     a.Swap(&b);
@@ -22690,7 +23031,7 @@ class ListIdentifiedUserIdsOfAllSessionsRequest final :
                &_ListIdentifiedUserIdsOfAllSessionsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    86;
+    87;
 
   friend void swap(ListIdentifiedUserIdsOfAllSessionsRequest& a, ListIdentifiedUserIdsOfAllSessionsRequest& b) {
     a.Swap(&b);
@@ -22883,7 +23224,7 @@ class ListIdentifiedUserIdsResponse final :
                &_ListIdentifiedUserIdsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    87;
+    88;
 
   friend void swap(ListIdentifiedUserIdsResponse& a, ListIdentifiedUserIdsResponse& b) {
     a.Swap(&b);
@@ -23046,7 +23387,7 @@ class ListTagsOfAllSessionsRequest final :
                &_ListTagsOfAllSessionsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    88;
+    89;
 
   friend void swap(ListTagsOfAllSessionsRequest& a, ListTagsOfAllSessionsRequest& b) {
     a.Swap(&b);
@@ -23239,7 +23580,7 @@ class ListTagsResponse final :
                &_ListTagsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    89;
+    90;
 
   friend void swap(ListTagsResponse& a, ListTagsResponse& b) {
     a.Swap(&b);
@@ -23402,7 +23743,7 @@ class ListInputContextsOfAllSessionsRequest final :
                &_ListInputContextsOfAllSessionsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    90;
+    91;
 
   friend void swap(ListInputContextsOfAllSessionsRequest& a, ListInputContextsOfAllSessionsRequest& b) {
     a.Swap(&b);
@@ -23595,7 +23936,7 @@ class ListInputContextsResponse final :
                &_ListInputContextsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    91;
+    92;
 
   friend void swap(ListInputContextsResponse& a, ListInputContextsResponse& b) {
     a.Swap(&b);
@@ -23758,7 +24099,7 @@ class ListOutputContextsOfAllSessionsRequest final :
                &_ListOutputContextsOfAllSessionsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    92;
+    93;
 
   friend void swap(ListOutputContextsOfAllSessionsRequest& a, ListOutputContextsOfAllSessionsRequest& b) {
     a.Swap(&b);
@@ -23951,7 +24292,7 @@ class ListOutputContextsResponse final :
                &_ListOutputContextsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    93;
+    94;
 
   friend void swap(ListOutputContextsResponse& a, ListOutputContextsResponse& b) {
     a.Swap(&b);
@@ -24114,7 +24455,7 @@ class ListPlatformsOfAllSessionsRequest final :
                &_ListPlatformsOfAllSessionsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    94;
+    95;
 
   friend void swap(ListPlatformsOfAllSessionsRequest& a, ListPlatformsOfAllSessionsRequest& b) {
     a.Swap(&b);
@@ -24307,7 +24648,7 @@ class ListPlatformsResponse final :
                &_ListPlatformsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    95;
+    96;
 
   friend void swap(ListPlatformsResponse& a, ListPlatformsResponse& b) {
     a.Swap(&b);
@@ -24470,7 +24811,7 @@ class ListAccountIdsOfAllSessionsRequest final :
                &_ListAccountIdsOfAllSessionsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    96;
+    97;
 
   friend void swap(ListAccountIdsOfAllSessionsRequest& a, ListAccountIdsOfAllSessionsRequest& b) {
     a.Swap(&b);
@@ -24663,7 +25004,7 @@ class ListAccountIdsResponse final :
                &_ListAccountIdsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    97;
+    98;
 
   friend void swap(ListAccountIdsResponse& a, ListAccountIdsResponse& b) {
     a.Swap(&b);
@@ -24826,7 +25167,7 @@ class ListPropertyIdsOfAllSessionsRequest final :
                &_ListPropertyIdsOfAllSessionsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    98;
+    99;
 
   friend void swap(ListPropertyIdsOfAllSessionsRequest& a, ListPropertyIdsOfAllSessionsRequest& b) {
     a.Swap(&b);
@@ -24999,7 +25340,7 @@ class ListPropertyIdsResponse final :
                &_ListPropertyIdsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    99;
+    100;
 
   friend void swap(ListPropertyIdsResponse& a, ListPropertyIdsResponse& b) {
     a.Swap(&b);
@@ -25162,7 +25503,7 @@ class ListDatastreamIdsOfAllSessionsRequest final :
                &_ListDatastreamIdsOfAllSessionsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    100;
+    101;
 
   friend void swap(ListDatastreamIdsOfAllSessionsRequest& a, ListDatastreamIdsOfAllSessionsRequest& b) {
     a.Swap(&b);
@@ -25335,7 +25676,7 @@ class ListDatastreamIdsResponse final :
                &_ListDatastreamIdsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    101;
+    102;
 
   friend void swap(ListDatastreamIdsResponse& a, ListDatastreamIdsResponse& b) {
     a.Swap(&b);
@@ -25498,7 +25839,7 @@ class ListOriginIdsOfAllSessionsRequest final :
                &_ListOriginIdsOfAllSessionsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    102;
+    103;
 
   friend void swap(ListOriginIdsOfAllSessionsRequest& a, ListOriginIdsOfAllSessionsRequest& b) {
     a.Swap(&b);
@@ -25691,7 +26032,7 @@ class ListOriginIdsResponse final :
                &_ListOriginIdsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    103;
+    104;
 
   friend void swap(ListOriginIdsResponse& a, ListOriginIdsResponse& b) {
     a.Swap(&b);
@@ -25854,7 +26195,7 @@ class AddSessionLabelsRequest final :
                &_AddSessionLabelsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    104;
+    105;
 
   friend void swap(AddSessionLabelsRequest& a, AddSessionLabelsRequest& b) {
     a.Swap(&b);
@@ -26033,7 +26374,7 @@ class DeleteSessionLabelsRequest final :
                &_DeleteSessionLabelsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    105;
+    106;
 
   friend void swap(DeleteSessionLabelsRequest& a, DeleteSessionLabelsRequest& b) {
     a.Swap(&b);
@@ -26212,7 +26553,7 @@ class AddSessionCommentRequest final :
                &_AddSessionCommentRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    106;
+    107;
 
   friend void swap(AddSessionCommentRequest& a, AddSessionCommentRequest& b) {
     a.Swap(&b);
@@ -26385,7 +26726,7 @@ class DeleteSessionCommentsRequest final :
                &_DeleteSessionCommentsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    107;
+    108;
 
   friend void swap(DeleteSessionCommentsRequest& a, DeleteSessionCommentsRequest& b) {
     a.Swap(&b);
@@ -26564,7 +26905,7 @@ class UpdateSessionCommentsRequest final :
                &_UpdateSessionCommentsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    108;
+    109;
 
   friend void swap(UpdateSessionCommentsRequest& a, UpdateSessionCommentsRequest& b) {
     a.Swap(&b);
@@ -26737,7 +27078,7 @@ class ListSessionCommentsRequest final :
                &_ListSessionCommentsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    109;
+    110;
 
   friend void swap(ListSessionCommentsRequest& a, ListSessionCommentsRequest& b) {
     a.Swap(&b);
@@ -26942,7 +27283,7 @@ class ListSessionCommentsOfAllSessionsRequest final :
                &_ListSessionCommentsOfAllSessionsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    110;
+    111;
 
   friend void swap(ListSessionCommentsOfAllSessionsRequest& a, ListSessionCommentsOfAllSessionsRequest& b) {
     a.Swap(&b);
@@ -27167,7 +27508,7 @@ class ListSessionCommentsResponse final :
                &_ListSessionCommentsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    111;
+    112;
 
   friend void swap(ListSessionCommentsResponse& a, ListSessionCommentsResponse& b) {
     a.Swap(&b);
@@ -27340,7 +27681,7 @@ class SessionFeedback final :
                &_SessionFeedback_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    112;
+    113;
 
   friend void swap(SessionFeedback& a, SessionFeedback& b) {
     a.Swap(&b);
@@ -27783,7 +28124,7 @@ class AddSessionFeedbackRequest final :
                &_AddSessionFeedbackRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    113;
+    114;
 
   friend void swap(AddSessionFeedbackRequest& a, AddSessionFeedbackRequest& b) {
     a.Swap(&b);
@@ -27956,7 +28297,7 @@ class AddSessionStepFeedbackRequest final :
                &_AddSessionStepFeedbackRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    114;
+    115;
 
   friend void swap(AddSessionStepFeedbackRequest& a, AddSessionStepFeedbackRequest& b) {
     a.Swap(&b);
@@ -28145,7 +28486,7 @@ class GetSessionFeedbackRequest final :
                &_GetSessionFeedbackRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    115;
+    116;
 
   friend void swap(GetSessionFeedbackRequest& a, GetSessionFeedbackRequest& b) {
     a.Swap(&b);
@@ -28318,7 +28659,7 @@ class UpdateSessionFeedbackRequest final :
                &_UpdateSessionFeedbackRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    116;
+    117;
 
   friend void swap(UpdateSessionFeedbackRequest& a, UpdateSessionFeedbackRequest& b) {
     a.Swap(&b);
@@ -28495,7 +28836,7 @@ class DeleteSessionFeedbackRequest final :
                &_DeleteSessionFeedbackRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    117;
+    118;
 
   friend void swap(DeleteSessionFeedbackRequest& a, DeleteSessionFeedbackRequest& b) {
     a.Swap(&b);
@@ -28648,7 +28989,7 @@ class ListSessionFeedbackRequest final :
                &_ListSessionFeedbackRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    118;
+    119;
 
   friend void swap(ListSessionFeedbackRequest& a, ListSessionFeedbackRequest& b) {
     a.Swap(&b);
@@ -28837,7 +29178,7 @@ class ListSessionFeedbackOfAllSessionsRequest final :
                &_ListSessionFeedbackOfAllSessionsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    119;
+    120;
 
   friend void swap(ListSessionFeedbackOfAllSessionsRequest& a, ListSessionFeedbackOfAllSessionsRequest& b) {
     a.Swap(&b);
@@ -29082,7 +29423,7 @@ class ListSessionFeedbackResponse final :
                &_ListSessionFeedbackResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    120;
+    121;
 
   friend void swap(ListSessionFeedbackResponse& a, ListSessionFeedbackResponse& b) {
     a.Swap(&b);
@@ -29266,7 +29607,7 @@ class FeedbackFilter final :
                &_FeedbackFilter_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    121;
+    122;
 
   friend void swap(FeedbackFilter& a, FeedbackFilter& b) {
     a.Swap(&b);
@@ -29644,7 +29985,7 @@ class FeedbackBreakdownBucket final :
                &_FeedbackBreakdownBucket_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    122;
+    123;
 
   friend void swap(FeedbackBreakdownBucket& a, FeedbackBreakdownBucket& b) {
     a.Swap(&b);
@@ -29830,7 +30171,7 @@ class FeedbackStatistics final :
                &_FeedbackStatistics_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    123;
+    124;
 
   friend void swap(FeedbackStatistics& a, FeedbackStatistics& b) {
     a.Swap(&b);
@@ -30188,7 +30529,7 @@ class GetFeedbackStatisticsRequest final :
                &_GetFeedbackStatisticsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    124;
+    125;
 
   friend void swap(GetFeedbackStatisticsRequest& a, GetFeedbackStatisticsRequest& b) {
     a.Swap(&b);
@@ -30412,7 +30753,7 @@ class GetFeedbackStatisticsResponse final :
                &_GetFeedbackStatisticsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    125;
+    126;
 
   friend void swap(GetFeedbackStatisticsResponse& a, GetFeedbackStatisticsResponse& b) {
     a.Swap(&b);
@@ -30569,7 +30910,7 @@ class FeedbackTimeSeriesBucket final :
                &_FeedbackTimeSeriesBucket_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    126;
+    127;
 
   friend void swap(FeedbackTimeSeriesBucket& a, FeedbackTimeSeriesBucket& b) {
     a.Swap(&b);
@@ -30779,7 +31120,7 @@ class GetFeedbackStatisticsTimeSeriesRequest final :
                &_GetFeedbackStatisticsTimeSeriesRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    127;
+    128;
 
   friend void swap(GetFeedbackStatisticsTimeSeriesRequest& a, GetFeedbackStatisticsTimeSeriesRequest& b) {
     a.Swap(&b);
@@ -31081,7 +31422,7 @@ class GetFeedbackStatisticsTimeSeriesResponse final :
                &_GetFeedbackStatisticsTimeSeriesResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    128;
+    129;
 
   friend void swap(GetFeedbackStatisticsTimeSeriesResponse& a, GetFeedbackStatisticsTimeSeriesResponse& b) {
     a.Swap(&b);
@@ -31238,7 +31579,7 @@ class ListSessionReviewsRequest final :
                &_ListSessionReviewsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    129;
+    130;
 
   friend void swap(ListSessionReviewsRequest& a, ListSessionReviewsRequest& b) {
     a.Swap(&b);
@@ -31418,7 +31759,7 @@ class ListSessionReviewsResponse final :
                &_ListSessionReviewsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    130;
+    131;
 
   friend void swap(ListSessionReviewsResponse& a, ListSessionReviewsResponse& b) {
     a.Swap(&b);
@@ -31591,7 +31932,7 @@ class GetSessionReviewRequest final :
                &_GetSessionReviewRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    131;
+    132;
 
   friend void swap(GetSessionReviewRequest& a, GetSessionReviewRequest& b) {
     a.Swap(&b);
@@ -31775,7 +32116,7 @@ class GetLatestSessionReviewRequest final :
                &_GetLatestSessionReviewRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    132;
+    133;
 
   friend void swap(GetLatestSessionReviewRequest& a, GetLatestSessionReviewRequest& b) {
     a.Swap(&b);
@@ -31967,7 +32308,7 @@ class FileResource final :
                &_FileResource_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    133;
+    134;
 
   friend void swap(FileResource& a, FileResource& b) {
     a.Swap(&b);
@@ -32199,7 +32540,7 @@ class DocumentFileResource final :
                &_DocumentFileResource_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    134;
+    135;
 
   friend void swap(DocumentFileResource& a, DocumentFileResource& b) {
     a.Swap(&b);
@@ -32456,7 +32797,7 @@ class ImageFileResource final :
                &_ImageFileResource_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    135;
+    136;
 
   friend void swap(ImageFileResource& a, ImageFileResource& b) {
     a.Swap(&b);
@@ -32713,7 +33054,7 @@ class AudioFileResource final :
                &_AudioFileResource_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    136;
+    137;
 
   friend void swap(AudioFileResource& a, AudioFileResource& b) {
     a.Swap(&b);
@@ -33039,7 +33380,7 @@ class VideoFileResource final :
                &_VideoFileResource_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    137;
+    138;
 
   friend void swap(VideoFileResource& a, VideoFileResource& b) {
     a.Swap(&b);
@@ -33334,7 +33675,7 @@ class GetAudioFilesRequest final :
                &_GetAudioFilesRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    138;
+    139;
 
   friend void swap(GetAudioFilesRequest& a, GetAudioFilesRequest& b) {
     a.Swap(&b);
@@ -33571,7 +33912,7 @@ class GetAudioFilesResponse final :
                &_GetAudioFilesResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    139;
+    140;
 
   friend void swap(GetAudioFilesResponse& a, GetAudioFilesResponse& b) {
     a.Swap(&b);
@@ -33760,7 +34101,7 @@ class AddAudioFilesRequest final :
                &_AddAudioFilesRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    140;
+    141;
 
   friend void swap(AddAudioFilesRequest& a, AddAudioFilesRequest& b) {
     a.Swap(&b);
@@ -33965,7 +34306,7 @@ class AddAudioFilesResponse final :
                &_AddAudioFilesResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    141;
+    142;
 
   friend void swap(AddAudioFilesResponse& a, AddAudioFilesResponse& b) {
     a.Swap(&b);
@@ -34138,7 +34479,7 @@ class DeleteAudioFilesRequest final :
                &_DeleteAudioFilesRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    142;
+    143;
 
   friend void swap(DeleteAudioFilesRequest& a, DeleteAudioFilesRequest& b) {
     a.Swap(&b);
@@ -34317,7 +34658,7 @@ class DeleteAudioFilesResponse final :
                &_DeleteAudioFilesResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    143;
+    144;
 
   friend void swap(DeleteAudioFilesResponse& a, DeleteAudioFilesResponse& b) {
     a.Swap(&b);
@@ -34496,7 +34837,7 @@ class ListAudioFilesRequest final :
                &_ListAudioFilesRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    144;
+    145;
 
   friend void swap(ListAudioFilesRequest& a, ListAudioFilesRequest& b) {
     a.Swap(&b);
@@ -34723,7 +35064,7 @@ class ListAudioFilesResponse final :
                &_ListAudioFilesResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    145;
+    146;
 
   friend void swap(ListAudioFilesResponse& a, ListAudioFilesResponse& b) {
     a.Swap(&b);
@@ -34912,7 +35253,7 @@ class GetAudioFileOfSessionRequest final :
                &_GetAudioFileOfSessionRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    146;
+    147;
 
   friend void swap(GetAudioFileOfSessionRequest& a, GetAudioFileOfSessionRequest& b) {
     a.Swap(&b);
@@ -55480,6 +55821,425 @@ inline void SessionStep::set_allocated_llm_telemetry_report(::ondewo::nlu::LlmTe
   }
   _impl_.llm_telemetry_report_ = llm_telemetry_report;
   // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.SessionStep.llm_telemetry_report)
+}
+
+// .ondewo.nlu.SessionStepInterruption interruption = 12;
+inline bool SessionStep::_internal_has_interruption() const {
+  return this != internal_default_instance() && _impl_.interruption_ != nullptr;
+}
+inline bool SessionStep::has_interruption() const {
+  return _internal_has_interruption();
+}
+inline void SessionStep::clear_interruption() {
+  if (GetArenaForAllocation() == nullptr && _impl_.interruption_ != nullptr) {
+    delete _impl_.interruption_;
+  }
+  _impl_.interruption_ = nullptr;
+}
+inline const ::ondewo::nlu::SessionStepInterruption& SessionStep::_internal_interruption() const {
+  const ::ondewo::nlu::SessionStepInterruption* p = _impl_.interruption_;
+  return p != nullptr ? *p : reinterpret_cast<const ::ondewo::nlu::SessionStepInterruption&>(
+      ::ondewo::nlu::_SessionStepInterruption_default_instance_);
+}
+inline const ::ondewo::nlu::SessionStepInterruption& SessionStep::interruption() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.SessionStep.interruption)
+  return _internal_interruption();
+}
+inline void SessionStep::unsafe_arena_set_allocated_interruption(
+    ::ondewo::nlu::SessionStepInterruption* interruption) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.interruption_);
+  }
+  _impl_.interruption_ = interruption;
+  if (interruption) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:ondewo.nlu.SessionStep.interruption)
+}
+inline ::ondewo::nlu::SessionStepInterruption* SessionStep::release_interruption() {
+  
+  ::ondewo::nlu::SessionStepInterruption* temp = _impl_.interruption_;
+  _impl_.interruption_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::ondewo::nlu::SessionStepInterruption* SessionStep::unsafe_arena_release_interruption() {
+  // @@protoc_insertion_point(field_release:ondewo.nlu.SessionStep.interruption)
+  
+  ::ondewo::nlu::SessionStepInterruption* temp = _impl_.interruption_;
+  _impl_.interruption_ = nullptr;
+  return temp;
+}
+inline ::ondewo::nlu::SessionStepInterruption* SessionStep::_internal_mutable_interruption() {
+  
+  if (_impl_.interruption_ == nullptr) {
+    auto* p = CreateMaybeMessage<::ondewo::nlu::SessionStepInterruption>(GetArenaForAllocation());
+    _impl_.interruption_ = p;
+  }
+  return _impl_.interruption_;
+}
+inline ::ondewo::nlu::SessionStepInterruption* SessionStep::mutable_interruption() {
+  ::ondewo::nlu::SessionStepInterruption* _msg = _internal_mutable_interruption();
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.SessionStep.interruption)
+  return _msg;
+}
+inline void SessionStep::set_allocated_interruption(::ondewo::nlu::SessionStepInterruption* interruption) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete _impl_.interruption_;
+  }
+  if (interruption) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(interruption);
+    if (message_arena != submessage_arena) {
+      interruption = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, interruption, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.interruption_ = interruption;
+  // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.SessionStep.interruption)
+}
+
+// -------------------------------------------------------------------
+
+// SessionStepInterruption
+
+// bool interrupted = 1;
+inline void SessionStepInterruption::clear_interrupted() {
+  _impl_.interrupted_ = false;
+}
+inline bool SessionStepInterruption::_internal_interrupted() const {
+  return _impl_.interrupted_;
+}
+inline bool SessionStepInterruption::interrupted() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.SessionStepInterruption.interrupted)
+  return _internal_interrupted();
+}
+inline void SessionStepInterruption::_internal_set_interrupted(bool value) {
+  
+  _impl_.interrupted_ = value;
+}
+inline void SessionStepInterruption::set_interrupted(bool value) {
+  _internal_set_interrupted(value);
+  // @@protoc_insertion_point(field_set:ondewo.nlu.SessionStepInterruption.interrupted)
+}
+
+// bool cancelled = 2;
+inline void SessionStepInterruption::clear_cancelled() {
+  _impl_.cancelled_ = false;
+}
+inline bool SessionStepInterruption::_internal_cancelled() const {
+  return _impl_.cancelled_;
+}
+inline bool SessionStepInterruption::cancelled() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.SessionStepInterruption.cancelled)
+  return _internal_cancelled();
+}
+inline void SessionStepInterruption::_internal_set_cancelled(bool value) {
+  
+  _impl_.cancelled_ = value;
+}
+inline void SessionStepInterruption::set_cancelled(bool value) {
+  _internal_set_cancelled(value);
+  // @@protoc_insertion_point(field_set:ondewo.nlu.SessionStepInterruption.cancelled)
+}
+
+// .ondewo.nlu.SessionStepInterruptionPhase phase = 3;
+inline void SessionStepInterruption::clear_phase() {
+  _impl_.phase_ = 0;
+}
+inline ::ondewo::nlu::SessionStepInterruptionPhase SessionStepInterruption::_internal_phase() const {
+  return static_cast< ::ondewo::nlu::SessionStepInterruptionPhase >(_impl_.phase_);
+}
+inline ::ondewo::nlu::SessionStepInterruptionPhase SessionStepInterruption::phase() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.SessionStepInterruption.phase)
+  return _internal_phase();
+}
+inline void SessionStepInterruption::_internal_set_phase(::ondewo::nlu::SessionStepInterruptionPhase value) {
+  
+  _impl_.phase_ = value;
+}
+inline void SessionStepInterruption::set_phase(::ondewo::nlu::SessionStepInterruptionPhase value) {
+  _internal_set_phase(value);
+  // @@protoc_insertion_point(field_set:ondewo.nlu.SessionStepInterruption.phase)
+}
+
+// .ondewo.nlu.TurnInterruptionReason turn_interruption_reason = 4;
+inline void SessionStepInterruption::clear_turn_interruption_reason() {
+  _impl_.turn_interruption_reason_ = 0;
+}
+inline ::ondewo::nlu::TurnInterruptionReason SessionStepInterruption::_internal_turn_interruption_reason() const {
+  return static_cast< ::ondewo::nlu::TurnInterruptionReason >(_impl_.turn_interruption_reason_);
+}
+inline ::ondewo::nlu::TurnInterruptionReason SessionStepInterruption::turn_interruption_reason() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.SessionStepInterruption.turn_interruption_reason)
+  return _internal_turn_interruption_reason();
+}
+inline void SessionStepInterruption::_internal_set_turn_interruption_reason(::ondewo::nlu::TurnInterruptionReason value) {
+  
+  _impl_.turn_interruption_reason_ = value;
+}
+inline void SessionStepInterruption::set_turn_interruption_reason(::ondewo::nlu::TurnInterruptionReason value) {
+  _internal_set_turn_interruption_reason(value);
+  // @@protoc_insertion_point(field_set:ondewo.nlu.SessionStepInterruption.turn_interruption_reason)
+}
+
+// int32 heard_report_revision = 5;
+inline void SessionStepInterruption::clear_heard_report_revision() {
+  _impl_.heard_report_revision_ = 0;
+}
+inline int32_t SessionStepInterruption::_internal_heard_report_revision() const {
+  return _impl_.heard_report_revision_;
+}
+inline int32_t SessionStepInterruption::heard_report_revision() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.SessionStepInterruption.heard_report_revision)
+  return _internal_heard_report_revision();
+}
+inline void SessionStepInterruption::_internal_set_heard_report_revision(int32_t value) {
+  
+  _impl_.heard_report_revision_ = value;
+}
+inline void SessionStepInterruption::set_heard_report_revision(int32_t value) {
+  _internal_set_heard_report_revision(value);
+  // @@protoc_insertion_point(field_set:ondewo.nlu.SessionStepInterruption.heard_report_revision)
+}
+
+// .ondewo.nlu.HeardTextPrecision heard_text_precision = 6;
+inline void SessionStepInterruption::clear_heard_text_precision() {
+  _impl_.heard_text_precision_ = 0;
+}
+inline ::ondewo::nlu::HeardTextPrecision SessionStepInterruption::_internal_heard_text_precision() const {
+  return static_cast< ::ondewo::nlu::HeardTextPrecision >(_impl_.heard_text_precision_);
+}
+inline ::ondewo::nlu::HeardTextPrecision SessionStepInterruption::heard_text_precision() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.SessionStepInterruption.heard_text_precision)
+  return _internal_heard_text_precision();
+}
+inline void SessionStepInterruption::_internal_set_heard_text_precision(::ondewo::nlu::HeardTextPrecision value) {
+  
+  _impl_.heard_text_precision_ = value;
+}
+inline void SessionStepInterruption::set_heard_text_precision(::ondewo::nlu::HeardTextPrecision value) {
+  _internal_set_heard_text_precision(value);
+  // @@protoc_insertion_point(field_set:ondewo.nlu.SessionStepInterruption.heard_text_precision)
+}
+
+// int32 heard_char_count = 7;
+inline void SessionStepInterruption::clear_heard_char_count() {
+  _impl_.heard_char_count_ = 0;
+}
+inline int32_t SessionStepInterruption::_internal_heard_char_count() const {
+  return _impl_.heard_char_count_;
+}
+inline int32_t SessionStepInterruption::heard_char_count() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.SessionStepInterruption.heard_char_count)
+  return _internal_heard_char_count();
+}
+inline void SessionStepInterruption::_internal_set_heard_char_count(int32_t value) {
+  
+  _impl_.heard_char_count_ = value;
+}
+inline void SessionStepInterruption::set_heard_char_count(int32_t value) {
+  _internal_set_heard_char_count(value);
+  // @@protoc_insertion_point(field_set:ondewo.nlu.SessionStepInterruption.heard_char_count)
+}
+
+// int32 total_char_count = 8;
+inline void SessionStepInterruption::clear_total_char_count() {
+  _impl_.total_char_count_ = 0;
+}
+inline int32_t SessionStepInterruption::_internal_total_char_count() const {
+  return _impl_.total_char_count_;
+}
+inline int32_t SessionStepInterruption::total_char_count() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.SessionStepInterruption.total_char_count)
+  return _internal_total_char_count();
+}
+inline void SessionStepInterruption::_internal_set_total_char_count(int32_t value) {
+  
+  _impl_.total_char_count_ = value;
+}
+inline void SessionStepInterruption::set_total_char_count(int32_t value) {
+  _internal_set_total_char_count(value);
+  // @@protoc_insertion_point(field_set:ondewo.nlu.SessionStepInterruption.total_char_count)
+}
+
+// string generated_text = 9;
+inline void SessionStepInterruption::clear_generated_text() {
+  _impl_.generated_text_.ClearToEmpty();
+}
+inline const std::string& SessionStepInterruption::generated_text() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.SessionStepInterruption.generated_text)
+  return _internal_generated_text();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void SessionStepInterruption::set_generated_text(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.generated_text_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.nlu.SessionStepInterruption.generated_text)
+}
+inline std::string* SessionStepInterruption::mutable_generated_text() {
+  std::string* _s = _internal_mutable_generated_text();
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.SessionStepInterruption.generated_text)
+  return _s;
+}
+inline const std::string& SessionStepInterruption::_internal_generated_text() const {
+  return _impl_.generated_text_.Get();
+}
+inline void SessionStepInterruption::_internal_set_generated_text(const std::string& value) {
+  
+  _impl_.generated_text_.Set(value, GetArenaForAllocation());
+}
+inline std::string* SessionStepInterruption::_internal_mutable_generated_text() {
+  
+  return _impl_.generated_text_.Mutable(GetArenaForAllocation());
+}
+inline std::string* SessionStepInterruption::release_generated_text() {
+  // @@protoc_insertion_point(field_release:ondewo.nlu.SessionStepInterruption.generated_text)
+  return _impl_.generated_text_.Release();
+}
+inline void SessionStepInterruption::set_allocated_generated_text(std::string* generated_text) {
+  if (generated_text != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.generated_text_.SetAllocated(generated_text, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.generated_text_.IsDefault()) {
+    _impl_.generated_text_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.nlu.SessionStepInterruption.generated_text)
+}
+
+// repeated string tools_in_flight = 10;
+inline int SessionStepInterruption::_internal_tools_in_flight_size() const {
+  return _impl_.tools_in_flight_.size();
+}
+inline int SessionStepInterruption::tools_in_flight_size() const {
+  return _internal_tools_in_flight_size();
+}
+inline void SessionStepInterruption::clear_tools_in_flight() {
+  _impl_.tools_in_flight_.Clear();
+}
+inline std::string* SessionStepInterruption::add_tools_in_flight() {
+  std::string* _s = _internal_add_tools_in_flight();
+  // @@protoc_insertion_point(field_add_mutable:ondewo.nlu.SessionStepInterruption.tools_in_flight)
+  return _s;
+}
+inline const std::string& SessionStepInterruption::_internal_tools_in_flight(int index) const {
+  return _impl_.tools_in_flight_.Get(index);
+}
+inline const std::string& SessionStepInterruption::tools_in_flight(int index) const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.SessionStepInterruption.tools_in_flight)
+  return _internal_tools_in_flight(index);
+}
+inline std::string* SessionStepInterruption::mutable_tools_in_flight(int index) {
+  // @@protoc_insertion_point(field_mutable:ondewo.nlu.SessionStepInterruption.tools_in_flight)
+  return _impl_.tools_in_flight_.Mutable(index);
+}
+inline void SessionStepInterruption::set_tools_in_flight(int index, const std::string& value) {
+  _impl_.tools_in_flight_.Mutable(index)->assign(value);
+  // @@protoc_insertion_point(field_set:ondewo.nlu.SessionStepInterruption.tools_in_flight)
+}
+inline void SessionStepInterruption::set_tools_in_flight(int index, std::string&& value) {
+  _impl_.tools_in_flight_.Mutable(index)->assign(std::move(value));
+  // @@protoc_insertion_point(field_set:ondewo.nlu.SessionStepInterruption.tools_in_flight)
+}
+inline void SessionStepInterruption::set_tools_in_flight(int index, const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _impl_.tools_in_flight_.Mutable(index)->assign(value);
+  // @@protoc_insertion_point(field_set_char:ondewo.nlu.SessionStepInterruption.tools_in_flight)
+}
+inline void SessionStepInterruption::set_tools_in_flight(int index, const char* value, size_t size) {
+  _impl_.tools_in_flight_.Mutable(index)->assign(
+    reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:ondewo.nlu.SessionStepInterruption.tools_in_flight)
+}
+inline std::string* SessionStepInterruption::_internal_add_tools_in_flight() {
+  return _impl_.tools_in_flight_.Add();
+}
+inline void SessionStepInterruption::add_tools_in_flight(const std::string& value) {
+  _impl_.tools_in_flight_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add:ondewo.nlu.SessionStepInterruption.tools_in_flight)
+}
+inline void SessionStepInterruption::add_tools_in_flight(std::string&& value) {
+  _impl_.tools_in_flight_.Add(std::move(value));
+  // @@protoc_insertion_point(field_add:ondewo.nlu.SessionStepInterruption.tools_in_flight)
+}
+inline void SessionStepInterruption::add_tools_in_flight(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _impl_.tools_in_flight_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add_char:ondewo.nlu.SessionStepInterruption.tools_in_flight)
+}
+inline void SessionStepInterruption::add_tools_in_flight(const char* value, size_t size) {
+  _impl_.tools_in_flight_.Add()->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_add_pointer:ondewo.nlu.SessionStepInterruption.tools_in_flight)
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>&
+SessionStepInterruption::tools_in_flight() const {
+  // @@protoc_insertion_point(field_list:ondewo.nlu.SessionStepInterruption.tools_in_flight)
+  return _impl_.tools_in_flight_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>*
+SessionStepInterruption::mutable_tools_in_flight() {
+  // @@protoc_insertion_point(field_mutable_list:ondewo.nlu.SessionStepInterruption.tools_in_flight)
+  return &_impl_.tools_in_flight_;
+}
+
+// int32 skipped_sip_trigger_count = 11;
+inline void SessionStepInterruption::clear_skipped_sip_trigger_count() {
+  _impl_.skipped_sip_trigger_count_ = 0;
+}
+inline int32_t SessionStepInterruption::_internal_skipped_sip_trigger_count() const {
+  return _impl_.skipped_sip_trigger_count_;
+}
+inline int32_t SessionStepInterruption::skipped_sip_trigger_count() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.SessionStepInterruption.skipped_sip_trigger_count)
+  return _internal_skipped_sip_trigger_count();
+}
+inline void SessionStepInterruption::_internal_set_skipped_sip_trigger_count(int32_t value) {
+  
+  _impl_.skipped_sip_trigger_count_ = value;
+}
+inline void SessionStepInterruption::set_skipped_sip_trigger_count(int32_t value) {
+  _internal_set_skipped_sip_trigger_count(value);
+  // @@protoc_insertion_point(field_set:ondewo.nlu.SessionStepInterruption.skipped_sip_trigger_count)
+}
+
+// float caller_overlap_duration_in_s = 12;
+inline void SessionStepInterruption::clear_caller_overlap_duration_in_s() {
+  _impl_.caller_overlap_duration_in_s_ = 0;
+}
+inline float SessionStepInterruption::_internal_caller_overlap_duration_in_s() const {
+  return _impl_.caller_overlap_duration_in_s_;
+}
+inline float SessionStepInterruption::caller_overlap_duration_in_s() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.SessionStepInterruption.caller_overlap_duration_in_s)
+  return _internal_caller_overlap_duration_in_s();
+}
+inline void SessionStepInterruption::_internal_set_caller_overlap_duration_in_s(float value) {
+  
+  _impl_.caller_overlap_duration_in_s_ = value;
+}
+inline void SessionStepInterruption::set_caller_overlap_duration_in_s(float value) {
+  _internal_set_caller_overlap_duration_in_s(value);
+  // @@protoc_insertion_point(field_set:ondewo.nlu.SessionStepInterruption.caller_overlap_duration_in_s)
 }
 
 // -------------------------------------------------------------------
@@ -77237,6 +77997,8 @@ inline void GetAudioFileOfSessionRequest::set_allocated_field_mask(::PROTOBUF_NA
 
 // -------------------------------------------------------------------
 
+// -------------------------------------------------------------------
+
 
 // @@protoc_insertion_point(namespace_scope)
 
@@ -77324,6 +78086,11 @@ template <> struct is_proto_enum< ::ondewo::nlu::AudioEncoding> : ::std::true_ty
 template <>
 inline const EnumDescriptor* GetEnumDescriptor< ::ondewo::nlu::AudioEncoding>() {
   return ::ondewo::nlu::AudioEncoding_descriptor();
+}
+template <> struct is_proto_enum< ::ondewo::nlu::SessionStepInterruptionPhase> : ::std::true_type {};
+template <>
+inline const EnumDescriptor* GetEnumDescriptor< ::ondewo::nlu::SessionStepInterruptionPhase>() {
+  return ::ondewo::nlu::SessionStepInterruptionPhase_descriptor();
 }
 template <> struct is_proto_enum< ::ondewo::nlu::ComparisonOperator> : ::std::true_type {};
 template <>

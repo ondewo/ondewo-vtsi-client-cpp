@@ -2277,6 +2277,7 @@ class CreateAgentRequest final :
   enum : int {
     kAgentFieldNumber = 1,
     kAgentViewFieldNumber = 2,
+    kSkipSystemEntitiesFieldNumber = 3,
   };
   // .ondewo.nlu.Agent agent = 1;
   bool has_agent() const;
@@ -2305,6 +2306,15 @@ class CreateAgentRequest final :
   void _internal_set_agent_view(::ondewo::nlu::AgentView value);
   public:
 
+  // bool skip_system_entities = 3;
+  void clear_skip_system_entities();
+  bool skip_system_entities() const;
+  void set_skip_system_entities(bool value);
+  private:
+  bool _internal_skip_system_entities() const;
+  void _internal_set_skip_system_entities(bool value);
+  public:
+
   // @@protoc_insertion_point(class_scope:ondewo.nlu.CreateAgentRequest)
  private:
   class _Internal;
@@ -2315,6 +2325,7 @@ class CreateAgentRequest final :
   struct Impl_ {
     ::ondewo::nlu::Agent* agent_;
     int agent_view_;
+    bool skip_system_entities_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -20843,6 +20854,26 @@ inline void CreateAgentRequest::_internal_set_agent_view(::ondewo::nlu::AgentVie
 inline void CreateAgentRequest::set_agent_view(::ondewo::nlu::AgentView value) {
   _internal_set_agent_view(value);
   // @@protoc_insertion_point(field_set:ondewo.nlu.CreateAgentRequest.agent_view)
+}
+
+// bool skip_system_entities = 3;
+inline void CreateAgentRequest::clear_skip_system_entities() {
+  _impl_.skip_system_entities_ = false;
+}
+inline bool CreateAgentRequest::_internal_skip_system_entities() const {
+  return _impl_.skip_system_entities_;
+}
+inline bool CreateAgentRequest::skip_system_entities() const {
+  // @@protoc_insertion_point(field_get:ondewo.nlu.CreateAgentRequest.skip_system_entities)
+  return _internal_skip_system_entities();
+}
+inline void CreateAgentRequest::_internal_set_skip_system_entities(bool value) {
+  
+  _impl_.skip_system_entities_ = value;
+}
+inline void CreateAgentRequest::set_skip_system_entities(bool value) {
+  _internal_set_skip_system_entities(value);
+  // @@protoc_insertion_point(field_set:ondewo.nlu.CreateAgentRequest.skip_system_entities)
 }
 
 // -------------------------------------------------------------------
